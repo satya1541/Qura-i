@@ -1,12 +1,31 @@
-import { MilestoneStubPage } from '@/components/ui/MilestoneStubPage';
+import type { Metadata } from 'next';
+import { getPagesContent } from '@/lib/content';
+import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const pages = getPagesContent();
+  return { title: pages.privacy.seo.title, description: pages.privacy.seo.description };
+}
 
 export default function PrivacyPage() {
+  const { privacy } = getPagesContent();
+
   return (
-    <MilestoneStubPage
-      eyebrow="Draft Legal Notice"
-      title="Privacy Policy [Draft — OWNER TO SUPPLY]"
-      description="Placeholder privacy policy page pending legal text from Thynx AI Private Limited."
-      milestone="Milestone 3"
-    />
+    <article className="bg-offwhite py-16 text-charcoal sm:py-24">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <PlaceholderBadge label={privacy.eyebrow} />
+        <h1 className="mt-4 font-heading text-3xl font-medium text-charcoal sm:text-4xl">
+          {privacy.heading}
+        </h1>
+        <div className="mt-10 space-y-8 border-t border-charcoal/[0.08] pt-8">
+          {privacy.sections.map((sec) => (
+            <section key={sec.title}>
+              <h2 className="font-heading text-lg font-medium text-charcoal">{sec.title}</h2>
+              <p className="mt-2 text-base leading-relaxed text-muted-light">{sec.body}</p>
+            </section>
+          ))}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -1,14 +1,126 @@
-import { getHomeContent } from '@/lib/content';
-import { MilestoneStubPage } from '@/components/ui/MilestoneStubPage';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { getHomeContent, getPromoContent, getServicesContent } from '@/lib/content';
+import { LabsPcbStage } from '@/components/3d/LabsPcbStage';
 
+export const metadata: Metadata = {
+  title: 'Thynx Labs | IoT, PCB & Embedded Product Engineering — ThynxAI',
+  description:
+    'Thynx Labs is the engineering division of Thynx AI Private Limited for IoT, AIoT, PCB design, embedded systems, and hardware prototyping.',
+};
+
+/**
+ * Thynx Labs landing page: 3D PCB Hero, dynamic promo slot, and 12 service category pages (PRD §8.1).
+ */
 export default function LabsPage() {
   const { labsSection } = getHomeContent();
+  const services = getServicesContent();
+  const promo = getPromoContent();
+
   return (
-    <MilestoneStubPage
-      eyebrow={labsSection.divisionBadge}
-      title={labsSection.heading}
-      description={labsSection.description}
-      milestone="Milestone 3"
-    />
+    <article className="bg-offwhite text-charcoal">
+      {/* 1. 3D PCB Hero */}
+      <section className="bg-navy py-16 text-white sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="font-mono text-xs text-pod-accent">{labsSection.divisionBadge}</p>
+              <h1 className="mt-3 font-heading text-4xl font-medium leading-[1.08] text-white sm:text-5xl">
+                {labsSection.heading}
+              </h1>
+              <p className="mt-4 text-base leading-relaxed text-muted-dark">
+                {labsSection.description}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="#labs-services"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy hover:bg-white"
+                >
+                  <span>Browse 12 service categories</span>
+                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+                </a>
+                <Link
+                  href="/contact?product=labs"
+                  className="inline-flex h-11 items-center rounded-lg border border-white/15 px-5 font-heading text-sm font-medium text-white hover:border-pod-accent"
+                >
+                  Start consultation
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <LabsPcbStage
+                posterSrc="/posters/labs-pcb.png"
+                posterAlt="Concept 3D PCB hardware assembly with mounted ThynxAI edge compute enclosure"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Active Promo Slot read from content/promo.json (PRD §8.2) */}
+      {promo && (
+        <section
+          data-testid="labs-promo-slot"
+          className="border-b border-charcoal/[0.08] bg-surface-light py-12"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+            <div className="max-w-2xl">
+              <span className="font-mono text-xs text-electric">Featured engineering programme</span>
+              <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
+                {promo.heading}
+              </h2>
+              <p className="mt-2 text-sm text-muted-light sm:text-base">{promo.supportingText}</p>
+            </div>
+            <Link
+              href={promo.ctaUrl}
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-navy px-5 font-heading text-sm font-medium text-white hover:bg-electric"
+            >
+              <span>{promo.ctaLabel}</span>
+              <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* 3. All 12 Service Categories linking to dedicated pages (PRD §8.1) */}
+      <section id="labs-services" className="bg-offwhite py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs text-electric">Service catalogue (12 disciplines)</p>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+              Hardware, embedded, and IoT engineering services
+            </h2>
+            <p className="mt-3 text-base text-muted-light">
+              Select any capability to inspect stages, technical focus areas, and deliverables.
+            </p>
+          </div>
+
+          <div className="mt-10 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+            {services.map((service, idx) => (
+              <Link
+                key={service.slug}
+                href={`/labs/${service.slug}`}
+                className="group grid items-center gap-3 py-5 transition-colors duration-150 hover:bg-surface-light sm:grid-cols-12 sm:px-3"
+              >
+                <div className="flex items-baseline gap-3 sm:col-span-5">
+                  <span className="font-mono text-xs tabular-nums text-electric">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="font-heading text-base font-medium text-charcoal group-hover:text-electric">
+                    {service.title}
+                  </h3>
+                </div>
+                <p className="text-sm text-muted-light sm:col-span-5">{service.description}</p>
+                <span className="font-mono text-xs text-electric sm:col-span-2 sm:text-right">
+                  Inspect →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </article>
   );
 }

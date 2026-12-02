@@ -8,7 +8,7 @@
     "expiryDate": null,
     "verificationStatus": "Pending",
     "publicDisplay": false,
-    "notes": "Logo asset received in workspace; awaiting certificate number, verification doc, and explicit public display clearance."
+    "notes": "Logo asset received; awaiting certificate number, verification document, and public display clearance."
   },
   {
     "name": "Startup Odisha",
@@ -19,7 +19,7 @@
     "expiryDate": null,
     "verificationStatus": "Pending",
     "publicDisplay": false,
-    "notes": "Logo asset received in workspace; awaiting certificate number, verification doc, and explicit public display clearance."
+    "notes": "Logo asset received; awaiting certificate number and public display clearance."
   },
   {
     "name": "STPI Gangtok",
@@ -30,7 +30,7 @@
     "expiryDate": null,
     "verificationStatus": "Pending",
     "publicDisplay": false,
-    "notes": "Logo asset received in workspace; awaiting verification document and explicit public display clearance."
+    "notes": "Logo asset received; awaiting verification document and public display clearance."
   },
   {
     "name": "MSME / Udyam",
@@ -41,6 +41,28 @@
     "expiryDate": null,
     "verificationStatus": "Pending",
     "publicDisplay": false,
-    "notes": "Awaiting Udyam registration details and verification."
+    "notes": "Awaiting Udyam registration details."
+  },
+  {
+    "name": "Test Fixture — Unverified Private Entry",
+    "category": "Quality Standards",
+    "issuer": "Fixture Issuer",
+    "certificateNumber": "FIXTURE-HIDDEN-1",
+    "issueDate": "2026-01-01",
+    "expiryDate": null,
+    "verificationStatus": "Verified",
+    "publicDisplay": false,
+    "notes": "Fixture verifying non-public records are never rendered publicly."
+  },
+  {
+    "name": "Test Fixture — Expired Entry",
+    "category": "Quality Standards",
+    "issuer": "Fixture Issuer",
+    "certificateNumber": "FIXTURE-EXPIRED-2",
+    "issueDate": "2024-01-01",
+    "expiryDate": "2025-01-01",
+    "verificationStatus": "Expired",
+    "publicDisplay": true,
+    "notes": "Fixture verifying expired records are never rendered publicly even when publicDisplay is true."
   }
 ]

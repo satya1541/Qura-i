@@ -59,6 +59,18 @@ async function main() {
     await page.waitForTimeout(1000);
     await orbitEl.screenshot({ path: path.join(outDir, 'pod-orbit.png') });
     console.log('Generated poster: pod-orbit.png');
+
+    // 4. Thynx Labs PCB Hero Poster
+    await page.goto(`${BASE_URL}/labs?tier=high&poster=1`, { waitUntil: 'networkidle' });
+    const pcbViewport = page.locator('#labs-pcb-viewport');
+    await pcbViewport.waitFor({ state: 'visible', timeout: 15000 });
+    await page.waitForFunction(
+      () => document.querySelector('#labs-pcb-viewport')?.getAttribute('data-canvas-ready') === 'true',
+      { timeout: 20000 },
+    );
+    await page.waitForTimeout(1000);
+    await pcbViewport.screenshot({ path: path.join(outDir, 'labs-pcb.png') });
+    console.log('Generated poster: labs-pcb.png');
   } finally {
     await browser.close();
   }

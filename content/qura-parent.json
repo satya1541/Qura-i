@@ -1,0 +1,96 @@
+{
+  "seo": {
+    "title": "QurA-I | Healthcare Intelligence Platform — ThynxAI",
+    "description": "QurA-I is Thynx AI Private Limited's parent healthcare intelligence platform uniting QurA-Pod infrastructure and QurA-Connect SaaS."
+  },
+  "hero": {
+    "eyebrow": "Healthcare Intelligence Platform · Thynx AI Private Limited",
+    "heading": "QurA-I — Intelligent Healthcare Infrastructure.",
+    "description": "An integrated healthcare platform uniting modular physical clinical facilities (QurA-Pod) and non-disruptive provider integration software (QurA-Connect) around hybrid AI workflows.",
+    "primaryCta": { "label": "Explore QurA-Pod", "href": "/qura/pod" },
+    "secondaryCta": { "label": "Explore QurA-Connect", "href": "/qura/connect" }
+  },
+  "challenges": {
+    "eyebrow": "02 · Healthcare challenges addressed",
+    "heading": "Bridging infrastructure gaps and fragmented clinical workflows",
+    "items": [
+      { "title": "Last-mile facility deficit", "detail": "Underserved regions often lack standardized, powered, climate-controlled consultation and diagnostic rooms." },
+      { "title": "Constrained backhaul connectivity", "detail": "Clinical sites outside metro fiber zones require workflows that remain dependable when bandwidth fluctuates." },
+      { "title": "Isolated clinical tooling", "detail": "Hospitals and clinics need intelligent triage and monitoring without discarding existing software infrastructure." }
+    ]
+  },
+  "architecture": {
+    "eyebrow": "03 · QurA-I solution architecture",
+    "heading": "Physical facility meets interoperable SaaS layer",
+    "description": "QurA-I pairs modular sub-centre hardware and local edge telemetry with cloud-assisted teleconsultation and provider dashboards.",
+    "layers": [
+      { "layer": "Edge & device layer", "role": "Local signal ingestion, vital monitoring bridge, and store-and-forward buffering." },
+      { "layer": "Clinical workflow layer", "role": "Guided arrival check-in, structured symptom triage, and live teleconsultation rooms." },
+      { "layer": "Hybrid intelligence layer", "role": "Coordinated on-device preprocessing and centralized provider oversight dashboards." }
+    ]
+  },
+  "podIntro": {
+    "eyebrow": "04 · Physical infrastructure offering",
+    "heading": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
+    "summary": "Container-based smart sub-centres engineered with solar power provisions, backup UPS bays, connectivity mounts, and clinical consultation/diagnostic spaces.",
+    "visualSrc": "/images/generated/pod-hero-twilight.jpg",
+    "visualAlt": "Concept render of the modular QurA-Pod container healthcare facility",
+    "cta": { "label": "Open QurA-Pod showcase", "href": "/qura/pod" }
+  },
+  "connectIntro": {
+    "eyebrow": "05 · Healthcare SaaS & integrations offering",
+    "heading": "Connect Healthcare. Amplify Intelligence.",
+    "summary": "Cloud and hybrid-AI software ecosystem engineered to sit alongside existing hospitals, clinics, and digital platforms.",
+    "visualSrc": "/images/product/qura-monitor-ui.png",
+    "visualAlt": "QurA-I live patient monitor and ECG waveform interface",
+    "cta": { "label": "Open QurA-Connect", "href": "/qura/connect" }
+  },
+  "hybridAi": {
+    "eyebrow": "06 · Hybrid AI capabilities",
+    "heading": "Resilient inference across edge and cloud",
+    "description": "Time-sensitive pre-processing and triage assistance execute locally at the point of care while cloud synchronization supports multi-site supervision and longitudinal trends.",
+    "note": "[OWNER TO SUPPLY: Approved clinical model validation benchmarks]"
+  },
+  "edgeIntelligence": {
+    "eyebrow": "07 · Edge intelligence",
+    "heading": "Dedicated compute inside every clinical node",
+    "description": "Hardware-level telemetry bridges capture multiparameter monitor streams and diagnostic outputs reliably onto local compute enclosures.",
+    "visualSrc": "/images/product/hardware-edge-node.jpg",
+    "visualAlt": "Compact white and cyan ThynxAI ventilated edge compute unit"
+  },
+  "workflows": {
+    "eyebrow": "08 · Healthcare workflow capabilities",
+    "heading": "End-to-end guided consultation flow",
+    "steps": [
+      "Guided patient check-in and multilingual symptom capture",
+      "Real-time vital signs and waveform aggregation",
+      "Live specialist audio-video teleconsultation",
+      "Structured visit summary and prescription document export"
+    ]
+  },
+  "deploymentModels": {
+    "eyebrow": "09 · Deployment models",
+    "heading": "Flexible deployment paths for institutions and providers",
+    "models": [
+      { "title": "Turnkey physical + software", "detail": "QurA-Pod container unit bundled with local edge node and QurA-Connect cloud console." },
+      { "title": "Software-only integration", "detail": "QurA-Connect deployed directly atop existing clinic and hospital workflows." },
+      { "title": "Institutional fleet rollout", "detail": "[OWNER TO SUPPLY: District/institutional deployment terms]" }
+    ]
+  },
+  "partnerships": {
+    "eyebrow": "10 · Partnerships and integrations",
+    "heading": "Verified institutional & platform ecosystem",
+    "status": "[OWNER TO SUPPLY: Authorized partners and verified third-party integrations]"
+  },
+  "caseStudies": {
+    "eyebrow": "11 · Case studies",
+    "heading": "Field pilots & documented outcomes",
+    "status": "[OWNER TO SUPPLY: Owner-approved deployment case studies]"
+  },
+  "enquiry": {
+    "eyebrow": "12 · Platform enquiry",
+    "heading": "Discuss a QurA-I deployment",
+    "description": "Connect with our platform engineering team to review infrastructure or software integration requirements.",
+    "cta": { "label": "Open QurA-I enquiry", "href": "/contact?product=qura" }
+  }
+}

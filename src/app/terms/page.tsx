@@ -1,12 +1,31 @@
-import { MilestoneStubPage } from '@/components/ui/MilestoneStubPage';
+import type { Metadata } from 'next';
+import { getPagesContent } from '@/lib/content';
+import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const pages = getPagesContent();
+  return { title: pages.terms.seo.title, description: pages.terms.seo.description };
+}
 
 export default function TermsPage() {
+  const { terms } = getPagesContent();
+
   return (
-    <MilestoneStubPage
-      eyebrow="Draft Legal Notice"
-      title="Terms & Conditions [Draft — OWNER TO SUPPLY]"
-      description="Placeholder terms and conditions page pending legal text from Thynx AI Private Limited."
-      milestone="Milestone 3"
-    />
+    <article className="bg-offwhite py-16 text-charcoal sm:py-24">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <PlaceholderBadge label={terms.eyebrow} />
+        <h1 className="mt-4 font-heading text-3xl font-medium text-charcoal sm:text-4xl">
+          {terms.heading}
+        </h1>
+        <div className="mt-10 space-y-8 border-t border-charcoal/[0.08] pt-8">
+          {terms.sections.map((sec) => (
+            <section key={sec.title}>
+              <h2 className="font-heading text-lg font-medium text-charcoal">{sec.title}</h2>
+              <p className="mt-2 text-base leading-relaxed text-muted-light">{sec.body}</p>
+            </section>
+          ))}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -3,7 +3,11 @@ import path from 'node:path';
 import {
   getHomeContent,
   getInsightPosts,
+  getPagesContent,
   getProductsContent,
+  getPromoContent,
+  getQuraConnectContent,
+  getQuraParentContent,
   getQuraPodContent,
   getRecognitionsContent,
   getServicesContent,
@@ -25,17 +29,20 @@ function walkFiles(dir: string, exts: string[]): string[] {
 }
 
 function main() {
-  // 1. Validate all typed content files with Zod
   const site = getSiteContent();
   const home = getHomeContent();
   const products = getProductsContent();
   const quraPod = getQuraPodContent();
+  const quraParent = getQuraParentContent();
+  const quraConnect = getQuraConnectContent();
   const services = getServicesContent();
+  const promo = getPromoContent();
+  const pages = getPagesContent();
   const recognitions = getRecognitionsContent();
   const posts = getInsightPosts();
 
   console.log(
-    `Content valid: site (${site.navigation.length} nav), home (${home.technologySection.capabilities.length} tech caps), products (${products.length}), qura-pod (${quraPod.scrollStages.length} stages), services (${services.length}), recognitions (${recognitions.length}), posts (${posts.length})`,
+    `Content valid: site (${site.navigation.length} nav), home (${home.technologySection.capabilities.length} tech caps), products (${products.length}), qura-parent (${quraParent.deploymentModels.models.length} models), qura-pod (${quraPod.scrollStages.length} stages), qura-connect (${quraConnect.apiArchitecture.nodes.length} nodes), services (${services.length}), promo (${promo ? 'active' : 'inactive'}), pages (${Object.keys(pages).length}), recognitions (${recognitions.length}), posts (${posts.length})`,
   );
 
   if (services.length !== 12) {
@@ -45,21 +52,23 @@ function main() {
     throw new Error('Unexpected product found outside QurA-I, QurA-Pod, QurA-Connect.');
   }
 
-  // 2. Ensure zero "SRI" product references in src/ and content/
   const filesToScan = [
     ...walkFiles(path.join(process.cwd(), 'src'), ['.ts', '.tsx', '.css']),
     ...walkFiles(path.join(process.cwd(), 'content'), ['.json', '.mdx', '.ts']),
   ];
   const sriRegex = /\bSRI\b/i;
+  const hipaaCertRegex = /HIPAA\s+Certified/i;
   for (const file of filesToScan) {
     const text = fs.readFileSync(file, 'utf8');
     if (sriRegex.test(text)) {
       throw new Error(`Disallowed "SRI" reference found in ${file}`);
     }
+    if (hipaaCertRegex.test(text)) {
+      throw new Error(`Disallowed "HIPAA Certified" phrase found in ${file}`);
+    }
   }
-  console.log('SRI product check passed: 0 matches in src/ and content/.');
+  console.log('Compliance check passed: 0 "SRI" and 0 "HIPAA Certified" matches in src/ and content/.');
 
-  // 3. Ensure no hard-coded hex colors appear outside src/styles/tokens.ts
   const codeFiles = walkFiles(path.join(process.cwd(), 'src'), ['.ts', '.tsx', '.css']).filter(
     (f) => !f.endsWith(`${path.sep}tokens.ts`),
   );

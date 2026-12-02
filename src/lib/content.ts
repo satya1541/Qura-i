@@ -320,6 +320,200 @@ export const QuraPodPageSchema = z.object({
   }),
 });
 
+export const QuraParentPageSchema = z.object({
+  seo: z.object({ title: z.string(), description: z.string() }),
+  hero: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    primaryCta: LinkSchema,
+    secondaryCta: LinkSchema,
+  }),
+  challenges: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    items: z.array(z.object({ title: z.string(), detail: z.string() })),
+  }),
+  architecture: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    layers: z.array(z.object({ layer: z.string(), role: z.string() })),
+  }),
+  podIntro: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    summary: z.string(),
+    visualSrc: z.string(),
+    visualAlt: z.string(),
+    cta: LinkSchema,
+  }),
+  connectIntro: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    summary: z.string(),
+    visualSrc: z.string(),
+    visualAlt: z.string(),
+    cta: LinkSchema,
+  }),
+  hybridAi: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    note: z.string(),
+  }),
+  edgeIntelligence: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    visualSrc: z.string(),
+    visualAlt: z.string(),
+  }),
+  workflows: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    steps: z.array(z.string()),
+  }),
+  deploymentModels: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    models: z.array(z.object({ title: z.string(), detail: z.string() })),
+  }),
+  partnerships: z.object({ eyebrow: z.string(), heading: z.string(), status: z.string() }),
+  caseStudies: z.object({ eyebrow: z.string(), heading: z.string(), status: z.string() }),
+  enquiry: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    cta: LinkSchema,
+  }),
+});
+
+export const QuraConnectPageSchema = z.object({
+  seo: z.object({ title: z.string(), description: z.string() }),
+  parentAssociation: z.string(),
+  hero: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    primaryCta: LinkSchema,
+    secondaryCta: LinkSchema,
+  }),
+  overview: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    screens: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string() })),
+  }),
+  providerIntegration: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    points: z.array(z.object({ title: z.string(), detail: z.string() })),
+  }),
+  apiArchitecture: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    nodes: z.array(
+      z.object({ id: z.string(), label: z.string(), role: z.string(), detail: z.string() }),
+    ),
+  }),
+  interoperability: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    warningNote: z.string(),
+    verifiedPlatforms: z.string(),
+  }),
+  workflowIntegration: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    steps: z.array(z.object({ step: z.string(), title: z.string(), detail: z.string() })),
+  }),
+  hybridAi: z.object({ eyebrow: z.string(), heading: z.string(), description: z.string() }),
+  subscriptionModels: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    tiers: z.array(z.object({ name: z.string(), detail: z.string() })),
+  }),
+  partnerEcosystem: z.object({ eyebrow: z.string(), heading: z.string(), status: z.string() }),
+  useCases: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    items: z.array(z.object({ title: z.string(), detail: z.string() })),
+  }),
+  documentation: z.object({ eyebrow: z.string(), heading: z.string(), status: z.string() }),
+  enquiry: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    cta: LinkSchema,
+  }),
+});
+
+export const PromoSchema = z.object({
+  active: z.boolean(),
+  heading: z.string(),
+  supportingText: z.string(),
+  ctaLabel: z.string(),
+  ctaUrl: z.string(),
+  startDate: z.string(),
+  endDate: z.string(),
+});
+
+export const PagesContentSchema = z.object({
+  technology: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+  }),
+  about: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    pillars: z.array(z.object({ title: z.string(), detail: z.string() })),
+    leadershipNote: z.string(),
+  }),
+  recognition: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    emptyStateTitle: z.string(),
+    emptyStateBody: z.string(),
+    complianceNote: z.string(),
+  }),
+  insights: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+  }),
+  contact: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+  }),
+  privacy: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    eyebrow: z.string(),
+    heading: z.string(),
+    sections: z.array(z.object({ title: z.string(), body: z.string() })),
+  }),
+  terms: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    eyebrow: z.string(),
+    heading: z.string(),
+    sections: z.array(z.object({ title: z.string(), body: z.string() })),
+  }),
+});
+
+export type QuraParentContent = z.infer<typeof QuraParentPageSchema>;
+export type QuraConnectContent = z.infer<typeof QuraConnectPageSchema>;
+export type PromoContent = z.infer<typeof PromoSchema>;
+export type PagesContent = z.infer<typeof PagesContentSchema>;
 export type SiteContent = z.infer<typeof SiteContentSchema>;
 export type HomeContent = z.infer<typeof HomeContentSchema>;
 export type ProductContent = z.infer<typeof ProductSchema>;
@@ -351,6 +545,26 @@ export function getProductsContent(): ProductContent[] {
 
 export function getQuraPodContent(): QuraPodContent {
   return readJsonFile('qura-pod.json', QuraPodPageSchema);
+}
+
+export function getQuraParentContent(): QuraParentContent {
+  return readJsonFile('qura-parent.json', QuraParentPageSchema);
+}
+
+export function getQuraConnectContent(): QuraConnectContent {
+  return readJsonFile('qura-connect.json', QuraConnectPageSchema);
+}
+
+export function getPromoContent(): PromoContent | null {
+  const promo = readJsonFile('promo.json', PromoSchema);
+  if (!promo.active) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  if (today < promo.startDate || today > promo.endDate) return null;
+  return promo;
+}
+
+export function getPagesContent(): PagesContent {
+  return readJsonFile('pages.json', PagesContentSchema);
 }
 
 export function getServicesContent(): ServiceContent[] {

@@ -1,0 +1,98 @@
+{
+  "seo": {
+    "title": "QurA-Connect | Healthcare SaaS & Integration Ecosystem — QurA-I",
+    "description": "Connect Healthcare. Amplify Intelligence. An intelligent healthcare SaaS ecosystem built to integrate with existing healthcare providers without replacing existing infrastructure."
+  },
+  "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
+  "hero": {
+    "eyebrow": "QurA-Connect · Healthcare SaaS & Integration Ecosystem",
+    "heading": "Connect Healthcare. Amplify Intelligence.",
+    "description": "An intelligent healthcare SaaS ecosystem designed to integrate with existing healthcare providers and digital platforms, enabling connected workflows and intelligent capabilities without replacing existing infrastructure.",
+    "primaryCta": { "label": "Request partnership brief", "href": "#connect-enquiry" },
+    "secondaryCta": { "label": "Inspect API architecture", "href": "#api-architecture" }
+  },
+  "overview": {
+    "eyebrow": "02 · SaaS ecosystem overview",
+    "heading": "Intelligence layered onto the software providers already run",
+    "description": "QurA-Connect operates strictly as a modular integration and clinical intelligence layer. Rather than forcing hospitals or clinics to rip-and-replace existing systems, it connects alongside current workflows via structured APIs and browser consoles.",
+    "screens": [
+      { "src": "/images/product/qura-monitor-ui.png", "alt": "QurA-Connect real-time patient waveform and doctor call console", "caption": "Live clinical monitoring & specialist call view" },
+      { "src": "/images/product/qura-dashboard-ui.png", "alt": "QurA-Connect ward triage and patient risk score trend interface", "caption": "Multi-patient ward monitoring & risk trend view" }
+    ]
+  },
+  "providerIntegration": {
+    "eyebrow": "03 · Existing healthcare provider integration",
+    "heading": "Augment clinical teams without disrupting day-to-day operations",
+    "points": [
+      { "title": "Side-by-side clinician console", "detail": "Browser-accessible monitoring, triage review, and teleconsultation views usable alongside existing systems." },
+      { "title": "Modular data ingestion", "detail": "Designed to bridge bedside telemetry and guided intake notes into unified episode timelines." },
+      { "title": "Zero rip-and-replace mandate", "detail": "Existing scheduling, billing, or hospital record software stays intact." }
+    ]
+  },
+  "apiArchitecture": {
+    "eyebrow": "04 · API architecture",
+    "heading": "Interactive integration topology",
+    "description": "Select any architectural node below to inspect how QurA-Connect coordinates provider inputs, hybrid intelligence, and clinician interfaces.",
+    "nodes": [
+      { "id": "providers", "label": "Provider Systems", "role": "Existing clinic/hospital portals & clinical intake streams", "detail": "Integration adapters ingest authorized clinical events without replacing core host software." },
+      { "id": "gateway", "label": "QurA-Connect API Gateway", "role": "Authenticated REST & telemetry ingestion layer", "detail": "Rate-limited, schema-validated endpoints enforcing consent and data-minimization rules." },
+      { "id": "hybrid-ai", "label": "Hybrid AI Engine", "role": "Triage structuring & multi-vital trend synthesis", "detail": "Coordinates local edge pre-processing with cloud clinical decision support." },
+      { "id": "console", "label": "Clinician & Network Console", "role": "Live monitoring, specialist calls & fleet oversight", "detail": "Unified browser interface displaying waveform grids, AI summaries, and consult outputs." }
+    ]
+  },
+  "interoperability": {
+    "eyebrow": "05 · Interoperability capabilities",
+    "heading": "Verified compatibility & integration status",
+    "warningNote": "Compatibility with any specific third-party EHR, LIS, or digital health platform is published only after integration verification is complete.",
+    "verifiedPlatforms": "[OWNER TO SUPPLY: List of built and verified third-party integrations]"
+  },
+  "workflowIntegration": {
+    "eyebrow": "06 · Healthcare workflow integration",
+    "heading": "Coordinated steps from patient intake to specialist summary",
+    "steps": [
+      { "step": "01", "title": "Symptom & vitals intake", "detail": "Guided check-in captures structured history and connected vital readings." },
+      { "step": "02", "title": "Intelligent prioritization", "detail": "Hybrid AI summarizes key vital deltas and flags anomalies for clinician review." },
+      { "step": "03", "title": "Remote specialist consult", "detail": "Clinicians review live traces and speak directly with the patient care team." },
+      { "step": "04", "title": "Structured summary export", "detail": "Visit notes and recommendations are formatted cleanly for follow-up care." }
+    ]
+  },
+  "hybridAi": {
+    "eyebrow": "07 · Hybrid AI capabilities",
+    "heading": "Coordinated local speed with cloud-scale oversight",
+    "description": "Edge-assisted signal structuring handles real-time monitoring streams at the clinic edge while cloud intelligence aggregates longitudinal risk trends across connected sites."
+  },
+  "subscriptionModels": {
+    "eyebrow": "08 · Subscription and deployment models",
+    "heading": "Commercial packaging & deployment tiers",
+    "tiers": [
+      { "name": "Clinic & Outpatient Tier", "detail": "[OWNER TO SUPPLY: Verified pricing & seat terms]" },
+      { "name": "Multi-Site Network Tier", "detail": "[OWNER TO SUPPLY: Verified enterprise SLA & volume terms]" },
+      { "name": "QurA-Pod Bundled Cloud", "detail": "[OWNER TO SUPPLY: Bundled pod SaaS license terms]" }
+    ]
+  },
+  "partnerEcosystem": {
+    "eyebrow": "09 · Partner ecosystem",
+    "heading": "Clinical networks & technology partners",
+    "status": "[OWNER TO SUPPLY: Authorized partner organizations]"
+  },
+  "useCases": {
+    "eyebrow": "10 · Integration use cases",
+    "heading": "Where QurA-Connect extends existing care networks",
+    "items": [
+      { "title": "Hub-and-spoke specialist teleconsultation", "detail": "Connecting remote clinical rooms directly to metropolitan cardiology or primary care specialists." },
+      { "title": "Continuous bedside vital aggregation", "detail": "Streaming live ECG, SpO2, respiratory, and NIBP readings into unified remote monitoring consoles." },
+      { "title": "Standardized multi-clinic visibility", "detail": "[OWNER TO SUPPLY: Owner-verified network deployment scenarios]" }
+    ]
+  },
+  "documentation": {
+    "eyebrow": "11 · Technical documentation",
+    "heading": "API references & integration guides",
+    "status": "[OWNER TO SUPPLY: Public developer docs / OpenAPI specification links]"
+  },
+  "enquiry": {
+    "eyebrow": "12 · Partnership enquiry",
+    "heading": "Integrate QurA-Connect with your healthcare platform",
+    "description": "Share your platform stack and integration goals with the QurA-I engineering team.",
+    "cta": { "label": "Open QurA-Connect enquiry", "href": "/contact?product=qura-connect" }
+  }
+}

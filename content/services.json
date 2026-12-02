@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "iot-aiot-product-development",
+    "title": "IoT and AIoT Product Development",
+    "description": "End-to-end architecture and engineering of connected sensors, edge gateways, and intelligent IoT devices.",
+    "capabilities": ["Connected sensor architecture", "Edge-to-cloud telemetry", "AIoT system integration"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Concept", "Architecture", "Prototype", "Validation"],
+    "cta": { "label": "Discuss IoT Project", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "IoT and AIoT Product Development | Thynx Labs",
+      "description": "End-to-end IoT and AIoT product engineering services by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "pcb-design-electronics-engineering",
+    "title": "PCB Design and Electronics Engineering",
+    "description": "Multi-layer schematic capture, mixed-signal PCB layout, and power subsystem engineering.",
+    "capabilities": ["Schematic design", "Multi-layer PCB layout", "Power & signal integrity"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Schematic", "Layout", "DFM Review", "Bring-up"],
+    "cta": { "label": "Discuss PCB Design", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "PCB Design and Electronics Engineering | Thynx Labs",
+      "description": "Custom PCB layout and electronics engineering by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "embedded-systems-development",
+    "title": "Embedded Systems Development",
+    "description": "Bare-metal, RTOS, and embedded Linux systems engineered for reliability in field environments.",
+    "capabilities": ["MCU & SoC bring-up", "Embedded Linux", "Device driver integration"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Board bring-up", "HAL", "System integration"],
+    "cta": { "label": "Discuss Embedded Systems", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Embedded Systems Development | Thynx Labs",
+      "description": "Embedded systems engineering by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "firmware-development",
+    "title": "Firmware Development",
+    "description": "Deterministic device firmware supporting secure telemetry, OTA updates, and peripheral protocols.",
+    "capabilities": ["Low-power firmware", "Protocol stacks", "OTA architecture"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Architecture", "Implementation", "Bench testing"],
+    "cta": { "label": "Discuss Firmware", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Firmware Development | Thynx Labs",
+      "description": "Production firmware engineering by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "hardware-prototyping",
+    "title": "Hardware Prototyping",
+    "description": "Rapid engineering prototypes combining electronics, mechanical enclosures, and test software.",
+    "capabilities": ["Functional bench builds", "Enclosure integration", "Rapid iteration"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Specification", "Assembly", "Functional demo"],
+    "cta": { "label": "Start a Prototype", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Hardware Prototyping | Thynx Labs",
+      "description": "Hardware prototyping services by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "industrial-iot-solutions",
+    "title": "Industrial IoT Solutions",
+    "description": "Ruggedized monitoring gateways, field protocols, and operational telemetry systems.",
+    "capabilities": ["Industrial telemetry", "Field gateways", "Resilient connectivity"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Site survey", "Gateway engineering", "Field pilot"],
+    "cta": { "label": "Discuss Industrial IoT", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Industrial IoT Solutions | Thynx Labs",
+      "description": "Industrial IoT hardware and telemetry engineering by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "edge-ai-development",
+    "title": "Edge AI Development",
+    "description": "On-device AI inference pipelines engineered for compact edge compute hardware.",
+    "capabilities": ["Edge compute integration", "Local model deployment", "Low-latency pipelines"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Benchmarking", "Optimization", "Hardware deployment"],
+    "cta": { "label": "Discuss Edge AI", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Edge AI Development | Thynx Labs",
+      "description": "On-device Edge AI engineering services by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "proof-of-concept-development",
+    "title": "Proof of Concept Development",
+    "description": "Focused feasibility builds validating technical hypotheses before full product investment.",
+    "capabilities": ["Feasibility engineering", "Subsystem validation", "Technical risk reduction"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Discovery", "PoC build", "Readout"],
+    "cta": { "label": "Build a PoC", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Proof of Concept Development | Thynx Labs",
+      "description": "Hardware and IoT Proof of Concept engineering by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "product-engineering-consultation",
+    "title": "Product Engineering Consultation",
+    "description": "Structured technical advisory across system architecture, BOM selection, and roadmap execution.",
+    "capabilities": ["System tradeoffs", "Component selection", "Architecture review"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Review", "Recommendations", "Execution plan"],
+    "cta": { "label": "Book Consultation", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Product Engineering Consultation | Thynx Labs",
+      "description": "Product engineering consultation by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "product-testing-and-validation",
+    "title": "Product Testing and Validation",
+    "description": "Verification plans, functional test harnesses, and pre-compliance engineering checks.",
+    "capabilities": ["Test harness engineering", "Subsystem verification", "Reliability validation"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Test planning", "Execution", "Sign-off report"],
+    "cta": { "label": "Discuss Validation", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Product Testing and Validation | Thynx Labs",
+      "description": "Hardware testing and validation services by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "manufacturing-readiness-consultation",
+    "title": "Manufacturing Readiness Consultation",
+    "description": "DFM, DFT, and production handover readiness across electronics and mechanical assemblies.",
+    "capabilities": ["DFM/DFT audits", "BOM resilience", "Production tooling support"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Design audit", "Pilot run prep", "Manufacturing handover"],
+    "cta": { "label": "Prepare for Production", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Manufacturing Readiness Consultation | Thynx Labs",
+      "description": "Manufacturing readiness and DFM engineering consultation by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  },
+  {
+    "slug": "technical-architecture-consultation",
+    "title": "Technical Architecture Consultation",
+    "description": "End-to-end hardware, embedded, connectivity, and cloud system architecture design.",
+    "capabilities": ["End-to-end system blueprints", "Protocol design", "Security & scalability review"],
+    "deliverables": ["[OWNER TO SUPPLY]"],
+    "stages": ["Assessment", "Blueprint", "Architecture sign-off"],
+    "cta": { "label": "Review Architecture", "href": "/labs#enquiry" },
+    "seo": {
+      "title": "Technical Architecture Consultation | Thynx Labs",
+      "description": "Technical architecture consultation by Thynx Labs."
+    },
+    "relatedCaseStudies": []
+  }
+]

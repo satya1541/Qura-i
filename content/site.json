@@ -1,0 +1,67 @@
+{
+  "company": {
+    "name": "ThynxAI",
+    "legalName": "Thynx AI Private Limited",
+    "tagline": "Building Intelligence. Engineering the Future.",
+    "domain": "www.thynxai.com",
+    "logoDarkSrc": "/images/logos/thynxai-dark.png",
+    "logoDarkAlt": "ThynxAI — Engineering & Healthcare Technology",
+    "copyright": "© 2026 Thynx AI Private Limited. All rights reserved.",
+    "address": "[OWNER TO SUPPLY: Registered office address]",
+    "email": "[OWNER TO SUPPLY: Official corporate email]",
+    "phone": "[OWNER TO SUPPLY: Official contact number]"
+  },
+  "navigation": [
+    { "label": "Home", "href": "/" },
+    {
+      "label": "Products",
+      "href": "/qura",
+      "children": [
+        {
+          "label": "QurA-I",
+          "href": "/qura",
+          "summary": "Parent Healthcare Intelligence Platform"
+        },
+        {
+          "label": "QurA-Pod",
+          "href": "/qura/pod",
+          "summary": "Modular container-based healthcare infrastructure"
+        },
+        {
+          "label": "QurA-Connect",
+          "href": "/qura/connect",
+          "summary": "Healthcare SaaS and integration ecosystem"
+        }
+      ]
+    },
+    { "label": "Thynx Labs", "href": "/labs" },
+    { "label": "Technology", "href": "/technology" },
+    { "label": "About Us", "href": "/about" },
+    { "label": "Recognition", "href": "/recognition" },
+    { "label": "Insights", "href": "/insights" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footer": {
+    "productLinks": [
+      { "label": "QurA-I Platform", "href": "/qura" },
+      { "label": "QurA-Pod Infrastructure", "href": "/qura/pod" },
+      { "label": "QurA-Connect SaaS", "href": "/qura/connect" }
+    ],
+    "labsLinks": [
+      { "label": "Thynx Labs", "href": "/labs" },
+      { "label": "Technology", "href": "/technology" },
+      { "label": "About Us", "href": "/about" },
+      { "label": "Recognition", "href": "/recognition" },
+      { "label": "Insights", "href": "/insights" }
+    ],
+    "socialLinks": [
+      { "label": "LinkedIn [OWNER TO SUPPLY]", "href": "/contact" },
+      { "label": "X / Twitter [OWNER TO SUPPLY]", "href": "/contact" },
+      { "label": "YouTube [OWNER TO SUPPLY]", "href": "/contact" }
+    ],
+    "legalLinks": [
+      { "label": "Privacy Policy", "href": "/privacy" },
+      { "label": "Terms & Conditions", "href": "/terms" }
+    ]
+  }
+}

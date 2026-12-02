@@ -1,0 +1,89 @@
+[
+  {
+    "name": "QurA-I",
+    "slug": "qura",
+    "href": "/qura",
+    "parentAssociation": "Flagship Healthcare Intelligence Platform by Thynx AI Private Limited",
+    "tagline": "Intelligent Healthcare Infrastructure.",
+    "heroHeadline": "Intelligent Healthcare Infrastructure.",
+    "summary": "The parent healthcare technology platform unifying physical last-mile facility architecture and connected clinical software ecosystems.",
+    "features": [
+      "Parent architecture uniting QurA-Pod and QurA-Connect",
+      "Hybrid AI and local edge telemetry workflows",
+      "Teleconsultation and digital workflow orchestration"
+    ],
+    "specifications": [
+      { "label": "Platform Pillars", "value": "QurA-Pod & QurA-Connect" },
+      { "label": "Clinical Deployment Specs", "value": "[OWNER TO SUPPLY]" }
+    ],
+    "applications": [
+      "Smart healthcare sub-centres",
+      "Provider & clinic digital integration"
+    ],
+    "documents": [],
+    "seo": {
+      "title": "QurA-I | Healthcare Intelligence Platform — ThynxAI",
+      "description": "QurA-I is ThynxAI's healthcare intelligence platform unifying QurA-Pod modular infrastructure and QurA-Connect SaaS."
+    },
+    "status": "published"
+  },
+  {
+    "name": "QurA-Pod",
+    "slug": "qura-pod",
+    "href": "/qura/pod",
+    "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
+    "tagline": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
+    "heroHeadline": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
+    "summary": "An intelligent, modular healthcare infrastructure solution designed to establish connected healthcare facilities in underserved regions through integrated digital health technology and hybrid AI capabilities.",
+    "features": [
+      "Modular container-based smart sub-centre architecture",
+      "Solar roof, power/UPS bay, and connectivity hardware slots",
+      "Dedicated consultation, edge compute, and diagnostics bays"
+    ],
+    "specifications": [
+      { "label": "Exterior Dimensions", "value": "[OWNER TO SUPPLY]" },
+      { "label": "Container Grade", "value": "[OWNER TO SUPPLY]" },
+      { "label": "Power & Solar Rating", "value": "[OWNER TO SUPPLY]" },
+      { "label": "Diagnostic Equipment List", "value": "[OWNER TO SUPPLY]" }
+    ],
+    "applications": [
+      "Smart healthcare sub-centres",
+      "Remote and last-mile clinical access"
+    ],
+    "documents": [],
+    "seo": {
+      "title": "QurA-Pod | Modular Healthcare Infrastructure — QurA-I by ThynxAI",
+      "description": "QurA-Pod is an intelligent modular container-based healthcare facility engineered for last-mile clinical delivery."
+    },
+    "status": "published"
+  },
+  {
+    "name": "QurA-Connect",
+    "slug": "qura-connect",
+    "href": "/qura/connect",
+    "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
+    "tagline": "Connect Healthcare. Amplify Intelligence.",
+    "heroHeadline": "Connect Healthcare. Amplify Intelligence.",
+    "summary": "An intelligent healthcare SaaS ecosystem designed to integrate with existing healthcare providers and digital platforms, enabling connected workflows and intelligent capabilities without replacing existing infrastructure.",
+    "features": [
+      "Non-disruptive integration alongside existing provider workflows",
+      "Hybrid AI and cloud workflow orchestration",
+      "Provider consultation, triage, and monitoring interfaces"
+    ],
+    "specifications": [
+      { "label": "Verified Platform Integrations", "value": "[OWNER TO SUPPLY]" },
+      { "label": "API & Interoperability Docs", "value": "[OWNER TO SUPPLY]" },
+      { "label": "Subscription Models", "value": "[OWNER TO SUPPLY]" }
+    ],
+    "applications": [
+      "Hospital & clinic workflow integration",
+      "Digital health network connectivity"
+    ],
+    "documents": [],
+    "seo": {
+      "title": "QurA-Connect | Healthcare SaaS & Integration Ecosystem — QurA-I",
+      "description": "QurA-Connect is a healthcare SaaS ecosystem engineered to integrate with existing healthcare providers and digital platforms."
+    },
+    "status": "published"
+  }
+]

@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: var(--token-navy);
+  --color-navy-deep: var(--token-navy-deep);
+  --color-navy-elevated: var(--token-navy-elevated);
+  --color-graphite: var(--token-graphite);
+  --color-graphite-border: var(--token-graphite-border);
+  --color-electric: var(--token-electric);
+  --color-electric-hover: var(--token-electric-hover);
+  --color-electric-soft: var(--token-electric-soft);
+  --color-offwhite: var(--token-offwhite);
+  --color-surface-light: var(--token-surface-light);
+  --color-surface-border-light: var(--token-surface-border-light);
+  --color-charcoal: var(--token-charcoal);
+  --color-white: var(--token-white);
+  --color-muted-dark: var(--token-muted-dark);
+  --color-muted-light: var(--token-muted-light);
+  --color-pod-accent: var(--token-pod-accent);
+  --color-pod-accent-text: var(--token-pod-accent-text);
+  --color-pod-accent-soft: var(--token-pod-accent-soft);
+  --color-connect-accent: var(--token-connect-accent);
+  --color-connect-accent-soft: var(--token-connect-accent-soft);
+
+  --font-heading: var(--font-sora), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--token-navy);
+    color: var(--token-charcoal);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--token-offwhite);
+    color: var(--token-charcoal);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sora), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--token-electric);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes subtleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes posterPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.reveal-section {
+  animation: subtleReveal var(--token-reveal-ms) var(--token-ease) both;
+}
+
+.poster-fade {
+  transition: opacity var(--token-reveal-ms) var(--token-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    animation: none;
+  }
+  .poster-fade {
+    transition: none;
+  }
+}

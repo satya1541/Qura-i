@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Startup India",
+    "category": "Registrations & Ecosystem Affiliations",
+    "issuer": "DPIIT, Government of India",
+    "certificateNumber": "[OWNER TO SUPPLY]",
+    "issueDate": "[OWNER TO SUPPLY]",
+    "expiryDate": null,
+    "verificationStatus": "Pending",
+    "publicDisplay": false,
+    "notes": "Logo asset received in workspace; awaiting certificate number, verification doc, and explicit public display clearance."
+  },
+  {
+    "name": "Startup Odisha",
+    "category": "Registrations & Ecosystem Affiliations",
+    "issuer": "Startup Odisha",
+    "certificateNumber": "[OWNER TO SUPPLY]",
+    "issueDate": "[OWNER TO SUPPLY]",
+    "expiryDate": null,
+    "verificationStatus": "Pending",
+    "publicDisplay": false,
+    "notes": "Logo asset received in workspace; awaiting certificate number, verification doc, and explicit public display clearance."
+  },
+  {
+    "name": "STPI Gangtok",
+    "category": "Registrations & Ecosystem Affiliations",
+    "issuer": "Software Technology Parks of India",
+    "certificateNumber": "[OWNER TO SUPPLY]",
+    "issueDate": "[OWNER TO SUPPLY]",
+    "expiryDate": null,
+    "verificationStatus": "Pending",
+    "publicDisplay": false,
+    "notes": "Logo asset received in workspace; awaiting verification document and explicit public display clearance."
+  },
+  {
+    "name": "MSME / Udyam",
+    "category": "Registrations & Ecosystem Affiliations",
+    "issuer": "Ministry of MSME, Government of India",
+    "certificateNumber": "[OWNER TO SUPPLY]",
+    "issueDate": "[OWNER TO SUPPLY]",
+    "expiryDate": null,
+    "verificationStatus": "Pending",
+    "publicDisplay": false,
+    "notes": "Awaiting Udyam registration details and verification."
+  }
+]

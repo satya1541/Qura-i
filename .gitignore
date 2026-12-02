@@ -13,6 +13,7 @@ playwright-report/
 test-results/
 .lighthouseci/
 *.tsbuildinfo
+storage/
 
 # Env files
 .env

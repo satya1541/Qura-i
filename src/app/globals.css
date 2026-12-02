@@ -21,6 +21,8 @@
   --color-pod-accent-soft: var(--token-pod-accent-soft);
   --color-connect-accent: var(--token-connect-accent);
   --color-connect-accent-soft: var(--token-connect-accent-soft);
+  --color-danger: var(--token-danger);
+  --color-danger-soft: var(--token-danger-soft);
 
   --font-heading: var(--font-sora), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;

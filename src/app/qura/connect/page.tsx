@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getQuraConnectContent } from '@/lib/content';
+import { getFormsContent, getQuraConnectContent } from '@/lib/content';
 import { ConnectArchitectureSvg } from '@/components/ui/ConnectArchitectureSvg';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = getQuraConnectContent();
@@ -17,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default function QuraConnectPage() {
   const data = getQuraConnectContent();
+  const forms = getFormsContent();
 
   return (
     <article className="bg-surface-light text-charcoal">
@@ -258,21 +260,17 @@ export default function QuraConnectPage() {
 
       {/* 12. Partnership enquiry */}
       <section id="connect-enquiry" className="bg-connect-accent py-16 text-white sm:py-24">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-end lg:px-8">
-          <div className="max-w-xl">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
             <p className="font-mono text-xs text-white/80">{data.enquiry.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
               {data.enquiry.heading}
             </h2>
             <p className="mt-3 text-base text-white/85">{data.enquiry.description}</p>
           </div>
-          <Link
-            href={data.enquiry.cta.href}
-            className="inline-flex h-12 shrink-0 items-center gap-2 rounded-lg bg-surface-light px-6 font-heading text-sm font-medium text-connect-accent hover:bg-white"
-          >
-            <span>{data.enquiry.cta.label}</span>
-            <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-          </Link>
+          <div className="lg:col-span-7">
+            <ProductEnquiryForm track="qura-connect" forms={forms} />
+          </div>
         </div>
       </section>
     </article>

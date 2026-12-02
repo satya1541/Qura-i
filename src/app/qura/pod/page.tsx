@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
-import { getQuraPodContent, getSiteContent } from '@/lib/content';
+import { getFormsContent, getQuraPodContent, getSiteContent } from '@/lib/content';
 import { hasSuppliedPodGlb } from '@/lib/pod-asset';
 import { PodSequenceStage } from '@/components/3d/PodSequenceStage';
 import { PodOrbitViewer } from '@/components/3d/PodOrbitViewer';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pod = getQuraPodContent();
@@ -19,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function QuraPodPage() {
   const pod = getQuraPodContent();
   const site = getSiteContent();
+  const forms = getFormsContent();
   const hasCustomGlb = hasSuppliedPodGlb();
 
   return (
@@ -460,26 +462,22 @@ export default function QuraPodPage() {
         </div>
       </section>
 
-      {/* 13. Deployment enquiry section (PRD §7.2 #13 — interactive form wired in M4) */}
+      {/* 13. Deployment enquiry section (PRD §7.2 #13) */}
       <section id="deployment-enquiry" className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-end lg:px-8">
-          <div className="max-w-2xl">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
             <p className="font-mono text-xs text-pod-accent">{pod.enquirySection.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
               {pod.enquirySection.heading}
             </h2>
             <p className="mt-3 text-base text-muted-dark">{pod.enquirySection.description}</p>
-            <p className="mt-3 font-mono text-xs text-muted-dark">
+            <p className="mt-4 font-mono text-xs text-muted-dark">
               {pod.enquirySection.privacyNote} · {site.company.legalName}
             </p>
           </div>
-          <Link
-            href="/contact?product=qura-pod"
-            className="inline-flex h-12 shrink-0 items-center gap-2 rounded-lg bg-offwhite px-6 font-heading text-sm font-medium text-navy transition-colors duration-150 hover:bg-white"
-          >
-            <span>Open QurA-Pod deployment enquiry</span>
-            <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-          </Link>
+          <div className="lg:col-span-7">
+            <ProductEnquiryForm track="qura-pod" forms={forms} />
+          </div>
         </div>
       </section>
     </article>

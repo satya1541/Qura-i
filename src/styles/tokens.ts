@@ -27,6 +27,8 @@ export const TOKENS = {
     podAccentSoft: '#E0F7FA',
     connectAccent: '#4F46E5',
     connectAccentSoft: '#EEF2FF',
+    danger: '#B91C1C',
+    dangerSoft: '#FEF2F2',
 
     // 3D architectural container pod & studio lighting tokens
     podShellWhite: '#ECF1F8',
@@ -76,6 +78,8 @@ const CSS_VAR_MAP: Array<[string, string]> = [
   ['--token-pod-accent-soft', TOKENS.colors.podAccentSoft],
   ['--token-connect-accent', TOKENS.colors.connectAccent],
   ['--token-connect-accent-soft', TOKENS.colors.connectAccentSoft],
+  ['--token-danger', TOKENS.colors.danger],
+  ['--token-danger-soft', TOKENS.colors.dangerSoft],
   ['--token-ease', TOKENS.motion.easeCss],
   ['--token-ui-ms', `${TOKENS.motion.uiMs}ms`],
   ['--token-reveal-ms', `${TOKENS.motion.revealMs}ms`],

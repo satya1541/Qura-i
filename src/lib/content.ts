@@ -510,6 +510,38 @@ export const PagesContentSchema = z.object({
   }),
 });
 
+export const FormsContentSchema = z.object({
+  upload: z.object({
+    maxFileSizeMb: z.number(),
+    allowedExtensions: z.array(z.string()),
+    allowedMimeTypes: z.array(z.string()),
+    zipEnabled: z.boolean(),
+    zipNotice: z.string(),
+  }),
+  privacyNotice: z.string(),
+  labs: z.object({
+    steps: z.array(z.object({ step: z.number(), title: z.string() })),
+    projectStages: z.array(z.string()),
+    budgetOptions: z.array(z.string()),
+    timelineOptions: z.array(z.string()),
+    communicationMethods: z.array(z.string()),
+  }),
+  qura: z.object({
+    tracks: z.array(z.string()),
+    facilityTypes: z.array(z.string()),
+  }),
+  pod: z.object({
+    deploymentEnvironments: z.array(z.string()),
+    powerConditions: z.array(z.string()),
+    unitRanges: z.array(z.string()),
+  }),
+  connect: z.object({
+    organizationTypes: z.array(z.string()),
+    integrationGoals: z.array(z.string()),
+  }),
+});
+
+export type FormsContent = z.infer<typeof FormsContentSchema>;
 export type QuraParentContent = z.infer<typeof QuraParentPageSchema>;
 export type QuraConnectContent = z.infer<typeof QuraConnectPageSchema>;
 export type PromoContent = z.infer<typeof PromoSchema>;
@@ -565,6 +597,10 @@ export function getPromoContent(): PromoContent | null {
 
 export function getPagesContent(): PagesContent {
   return readJsonFile('pages.json', PagesContentSchema);
+}
+
+export function getFormsContent(): FormsContent {
+  return readJsonFile('forms.json', FormsContentSchema);
 }
 
 export function getServicesContent(): ServiceContent[] {

@@ -1,0 +1,93 @@
+{
+  "upload": {
+    "maxFileSizeMb": 20,
+    "allowedExtensions": [".pdf", ".jpg", ".jpeg", ".png", ".doc", ".docx"],
+    "allowedMimeTypes": [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ],
+    "zipEnabled": false,
+    "zipNotice": "ZIP uploads are disabled until server-side malware scanning is configured. Upload PDF, JPG, PNG, DOC, or DOCX up to 20 MB."
+  },
+  "privacyNotice": "I consent to Thynx AI Private Limited processing my business contact and project enquiry details in accordance with the Privacy Policy. I confirm this submission contains no patient health records.",
+  "labs": {
+    "steps": [
+      { "step": 1, "title": "Personal and organization details" },
+      { "step": 2, "title": "Project requirements" },
+      { "step": 3, "title": "Project stage" },
+      { "step": 4, "title": "Budget and timeline" },
+      { "step": 5, "title": "Document uploads" },
+      { "step": 6, "title": "Additional requirements" },
+      { "step": 7, "title": "Confirmation" }
+    ],
+    "projectStages": [
+      "Idea / Concept",
+      "Research and feasibility",
+      "Initial design",
+      "Prototype required",
+      "Existing prototype",
+      "Product development",
+      "Manufacturing readiness"
+    ],
+    "budgetOptions": [
+      "Below ₹50,000",
+      "₹50,000–₹2,00,000",
+      "₹2,00,000–₹5,00,000",
+      "₹5,00,000–₹10,00,000",
+      "Above ₹10,00,000",
+      "Consultation required"
+    ],
+    "timelineOptions": [
+      "Immediate",
+      "Within 30 days",
+      "1–3 months",
+      "3–6 months",
+      "Flexible"
+    ],
+    "communicationMethods": ["Email", "Phone", "Video call"]
+  },
+  "qura": {
+    "tracks": [
+      "Complete QurA-I platform (Infrastructure + SaaS)",
+      "Pilot evaluation",
+      "Institutional partnership"
+    ],
+    "facilityTypes": [
+      "State / Public health programme",
+      "Hospital network",
+      "Institutional / CSR healthcare",
+      "Other organization"
+    ]
+  },
+  "pod": {
+    "deploymentEnvironments": [
+      "Rural / Last-mile primary centre",
+      "Industrial / Campus medical station",
+      "Emergency / Rapid-response site",
+      "Other"
+    ],
+    "powerConditions": [
+      "Off-grid (solar + battery primary)",
+      "Hybrid grid + solar backup",
+      "Reliable grid available"
+    ],
+    "unitRanges": ["1 prototype unit", "2–5 units", "6–20 units", "20+ institutional rollout"]
+  },
+  "connect": {
+    "organizationTypes": [
+      "Hospital / Multi-specialty centre",
+      "Clinic chain / Outpatient facility",
+      "Digital health / Telemedicine platform",
+      "Diagnostics provider"
+    ],
+    "integrationGoals": [
+      "Side-by-side clinician monitoring console",
+      "API workflow & telemetry integration",
+      "Multi-site specialist teleconsultation",
+      "Platform evaluation"
+    ]
+  }
+}

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getHomeContent, getPromoContent, getServicesContent } from '@/lib/content';
+import { getFormsContent, getHomeContent, getPromoContent, getServicesContent } from '@/lib/content';
 import { LabsPcbStage } from '@/components/3d/LabsPcbStage';
+import { LabsEnquiryForm } from '@/components/forms/LabsEnquiryForm';
 
 export const metadata: Metadata = {
   title: 'Thynx Labs | IoT, PCB & Embedded Product Engineering — ThynxAI',
@@ -17,6 +18,7 @@ export default function LabsPage() {
   const { labsSection } = getHomeContent();
   const services = getServicesContent();
   const promo = getPromoContent();
+  const forms = getFormsContent();
 
   return (
     <article className="bg-offwhite text-charcoal">
@@ -40,12 +42,12 @@ export default function LabsPage() {
                   <span>Browse 12 service categories</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
                 </a>
-                <Link
-                  href="/contact?product=labs"
+                <a
+                  href="#enquiry"
                   className="inline-flex h-11 items-center rounded-lg border border-white/15 px-5 font-heading text-sm font-medium text-white hover:border-pod-accent"
                 >
                   Start consultation
-                </Link>
+                </a>
               </div>
             </div>
 
@@ -118,6 +120,28 @@ export default function LabsPage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. 7-step Thynx Labs Consultation & Technical Enquiry (PRD §8.3) */}
+      <section
+        id="enquiry"
+        className="border-t border-charcoal/[0.08] bg-surface-light py-16 sm:py-24"
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs text-electric">Project scoping · 7 steps</p>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+              Start a Thynx Labs hardware or embedded programme
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+              Share your engineering brief, target service discipline, budget envelope, and
+              supporting schematics or specifications. NDA preference is recorded upfront.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <LabsEnquiryForm forms={forms} services={services} />
           </div>
         </div>
       </section>

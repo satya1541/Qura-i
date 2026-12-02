@@ -9,6 +9,9 @@ interface SiteHeaderProps {
   site: SiteContent;
 }
 
+/**
+ * Quiet architectural top navigation (PRD §6.1 + unslop chrome restraint).
+ */
 export function SiteHeader({ site }: SiteHeaderProps) {
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -35,16 +38,14 @@ export function SiteHeader({ site }: SiteHeaderProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-graphite-border/60 bg-navy/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-navy/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-3 text-white focus-visible:rounded"
+          className="flex shrink-0 items-center font-heading text-base font-medium tracking-wide text-white focus-visible:rounded"
           aria-label={`${site.company.name} — Home`}
         >
-          <span className="font-heading text-lg font-bold tracking-wider text-white">
-            THYNX<span className="text-electric">AI</span>
-          </span>
+          THYNX<span className="text-electric">AI</span>
         </Link>
 
         {/* Desktop navigation (PRD §6.1) */}
@@ -64,31 +65,29 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                     aria-expanded={productsOpen}
                     aria-haspopup="menu"
                     onClick={() => setProductsOpen((prev) => !prev)}
-                    className="inline-flex items-center gap-1 whitespace-nowrap rounded px-2.5 py-2 text-sm font-medium text-muted-dark transition-colors duration-200 hover:text-white xl:px-3"
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-normal text-muted-dark transition-colors duration-150 hover:text-white"
                   >
                     <span>{item.label}</span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-200 ${
+                      strokeWidth={1.5}
+                      className={`h-4 w-4 transition-transform duration-150 ${
                         productsOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
 
                   {productsOpen && (
-                    <div
-                      role="menu"
-                      className="absolute left-0 top-full w-72 pt-2"
-                    >
-                      <div className="rounded-xl border border-graphite-border bg-navy-elevated p-2 shadow-2xl">
+                    <div role="menu" className="absolute left-0 top-full w-72 pt-2">
+                      <div className="rounded-xl border border-white/10 bg-navy-elevated p-2 shadow-2xl">
                         {item.children.map((child) => (
                           <Link
                             key={child.href}
                             href={child.href}
                             role="menuitem"
                             onClick={() => setProductsOpen(false)}
-                            className="block rounded-lg px-3 py-2.5 transition-colors duration-200 hover:bg-graphite/60"
+                            className="block rounded-lg px-3 py-2.5 transition-colors duration-150 hover:bg-white/[0.06]"
                           >
-                            <div className="font-heading text-sm font-semibold text-white">
+                            <div className="font-heading text-sm font-medium text-white">
                               {child.label}
                             </div>
                             <div className="mt-0.5 text-xs text-muted-dark">
@@ -107,7 +106,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded px-2.5 py-2 text-sm font-medium text-muted-dark transition-colors duration-200 hover:text-white xl:px-3"
+                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-normal text-muted-dark transition-colors duration-150 hover:text-white"
               >
                 {item.label}
               </Link>
@@ -118,7 +117,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
         <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/contact"
-            className="hidden whitespace-nowrap rounded-lg bg-electric px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-electric-hover sm:inline-flex"
+            className="hidden h-9 items-center whitespace-nowrap rounded-lg bg-offwhite px-4 text-sm font-medium text-navy transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] sm:inline-flex"
           >
             Work With Us
           </Link>
@@ -128,9 +127,9 @@ export function SiteHeader({ site }: SiteHeaderProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-graphite-border text-white lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X strokeWidth={1.5} className="h-5 w-5" /> : <Menu strokeWidth={1.5} className="h-5 w-5" />}
           </button>
         </div>
       </div>
@@ -139,7 +138,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-graphite-border bg-navy px-4 py-4 lg:hidden"
+          className="border-t border-white/[0.08] bg-navy px-4 py-4 lg:hidden"
         >
           <ul className="space-y-1">
             {site.navigation.map((item) => (
@@ -147,12 +146,12 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 font-heading text-base font-medium text-white hover:bg-navy-elevated"
+                  className="block rounded-lg px-3 py-2.5 font-heading text-base font-medium text-white hover:bg-white/[0.06]"
                 >
                   {item.label}
                 </Link>
                 {item.children && (
-                  <ul className="mt-1 space-y-1 border-l border-graphite-border pl-4 ml-3">
+                  <ul className="ml-3 mt-1 space-y-1 border-l border-white/10 pl-4">
                     {item.children.map((child) => (
                       <li key={child.href}>
                         <Link
@@ -160,7 +159,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                           onClick={() => setMobileOpen(false)}
                           className="block rounded-lg px-3 py-2 text-sm text-muted-dark hover:text-white"
                         >
-                          <span className="font-semibold text-white">{child.label}</span>
+                          <span className="font-medium text-white">{child.label}</span>
                           <span className="block text-xs text-muted-dark">{child.summary}</span>
                         </Link>
                       </li>
@@ -170,11 +169,11 @@ export function SiteHeader({ site }: SiteHeaderProps) {
               </li>
             ))}
           </ul>
-          <div className="mt-4 border-t border-graphite-border pt-4">
+          <div className="mt-4 border-t border-white/[0.08] pt-4">
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center rounded-lg bg-electric px-4 py-2.5 text-sm font-semibold text-white"
+              className="flex h-10 w-full items-center justify-center rounded-lg bg-offwhite px-4 text-sm font-medium text-navy"
             >
               Work With Us
             </Link>

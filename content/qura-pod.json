@@ -1,0 +1,208 @@
+{
+  "seo": {
+    "title": "QurA-Pod | Modular Healthcare Infrastructure — QurA-I by ThynxAI",
+    "description": "An intelligent, modular container-based healthcare facility engineered for smart sub-centres and last-mile clinical delivery."
+  },
+  "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
+  "conceptCaption": "Concept visualisation — QurA-Pod architectural container assembly",
+  "hero": {
+    "eyebrow": "QurA-Pod · Modular Healthcare Infrastructure",
+    "heading": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
+    "description": "An intelligent, modular healthcare infrastructure solution designed to establish connected healthcare facilities in underserved regions through integrated digital health technology and hybrid AI capabilities.",
+    "primaryCta": { "label": "Request deployment brief", "href": "#deployment-enquiry" },
+    "secondaryCta": { "label": "Inspect 3D orbit", "href": "#pod-orbit-viewer" }
+  },
+  "scrollStages": [
+    {
+      "id": "exterior",
+      "step": "01",
+      "title": "Exterior container architecture",
+      "summary": "Blue and white 20-ft modular steel container envelope with insulated cladding, solar roof framing, rear satellite dish mount, and twin glazed clinical entry doors.",
+      "posterSrc": "/posters/pod-stage-1.png",
+      "posterAlt": "Concept visualisation of QurA-Pod closed exterior container architecture",
+      "theme": "dark"
+    },
+    {
+      "id": "exploded",
+      "step": "02",
+      "title": "Exploded infrastructure subsystems",
+      "summary": "Roof photovoltaic array, backhaul dish, left-end glass UPS battery bay, HVAC condenser, and insulated shell separate to expose modular serviceability.",
+      "posterSrc": "/posters/pod-stage-2.png",
+      "posterAlt": "Concept visualisation of QurA-Pod exploded modular subsystems",
+      "theme": "light"
+    },
+    {
+      "id": "interior",
+      "step": "03",
+      "title": "Interior consultation & diagnostics bay",
+      "summary": "Zoned layout pairing a teleconsultation station, patient examination bed, multiparameter monitoring cart with edge compute node, and frosted-glass diagnostics bench.",
+      "posterSrc": "/posters/pod-stage-3.png",
+      "posterAlt": "Concept visualisation of QurA-Pod interior consultation and diagnostic layout",
+      "theme": "light"
+    },
+    {
+      "id": "deployment",
+      "step": "04",
+      "title": "Last-mile deployment readiness",
+      "summary": "Self-contained sub-centre footprint engineered for rapid crane/flatbed placement onto prepared plinths in underserved regions.",
+      "posterSrc": "/posters/pod-stage-4.png",
+      "posterAlt": "Concept visualisation of QurA-Pod deployed on architectural plinth",
+      "theme": "dark"
+    }
+  ],
+  "overview": {
+    "eyebrow": "02 · Product overview",
+    "heading": "A self-contained smart sub-centre engineered for rapid field commissioning",
+    "body": "QurA-Pod packages clinical ergonomics, local edge AI compute, and off-grid power provisions into a transportable modular enclosure. Rather than constructing conventional brick-and-mortar clinics from scratch, institutions can deploy standardized infrastructure ready for teleconsultation and point-of-care diagnostics.",
+    "highlights": [
+      { "label": "Form factor", "value": "Modular container sub-centre ([OWNER TO SUPPLY: exact ISO grade])" },
+      { "label": "Footprint", "value": "[OWNER TO SUPPLY: verified sq ft / m²]" },
+      { "label": "Power architecture", "value": "Solar roof + side UPS battery rack ([OWNER TO SUPPLY: kW / kWh])" }
+    ]
+  },
+  "containerInfra": {
+    "eyebrow": "03 · Container-based infrastructure",
+    "heading": "Factory-integrated enclosure built for road transport and field longevity",
+    "description": "Every subsystem—electrical distribution, HVAC routing, interior partitions, and exterior signage mounts—is pre-wired and factory-checked prior to site delivery.",
+    "visualSrc": "/images/generated/pod-hero-twilight.jpg",
+    "visualAlt": "Architectural concept render of the blue and white QurA-Pod container healthcare unit",
+    "points": [
+      "Structural steel perimeter chassis with corner ISO lifting castings",
+      "Thermal-insulated composite wall panels and cleanable clinical floor surfaces",
+      "Side-access glass-fronted power distribution and UPS cabinet for exterior inspection"
+    ]
+  },
+  "visualizationGallery": {
+    "eyebrow": "04 · Exterior and interior visualization",
+    "heading": "Architectural perspectives across shell, exploded layers, and clinical interior",
+    "items": [
+      {
+        "title": "Twilight container deployment",
+        "caption": "Concept visualisation — exterior solar roof, satellite mount, and glazed doors",
+        "src": "/images/generated/pod-hero-twilight.jpg",
+        "alt": "QurA-Pod modular exterior twilight concept render"
+      },
+      {
+        "title": "Exploded subsystem anatomy",
+        "caption": "Concept visualisation — separated power, connectivity, shell, and clinical bays",
+        "src": "/images/generated/pod-exploded-studio.jpg",
+        "alt": "QurA-Pod exploded architectural studio concept render"
+      },
+      {
+        "title": "Consultation & lab room interior",
+        "caption": "Concept visualisation — zoned clinical consultation and diagnostics layout",
+        "src": "/images/generated/pod-interior-studio.jpg",
+        "alt": "QurA-Pod sterile modular consultation and diagnostics interior render"
+      }
+    ]
+  },
+  "orbitSection": {
+    "eyebrow": "05 · Interactive 3D & infrastructure components",
+    "heading": "Inspect every modular subsystem in 3D",
+    "description": "Drag horizontally or select any keyboard-focusable hotspot below to focus the camera on individual QurA-Pod subsystems. Vertical page scroll remains unobstructed.",
+    "posterSrc": "/posters/pod-orbit.png",
+    "posterAlt": "Concept visualisation of QurA-Pod interactive 3D orbit view"
+  },
+  "equipmentSection": {
+    "eyebrow": "06 · Healthcare equipment",
+    "heading": "Clinical monitoring, edge compute, and diagnostic bays",
+    "description": "Equipment configurations adapt to sub-centre requirements. Confirmed specifications and approved device lists are populated strictly from owner documentation.",
+    "hardwarePhotos": [
+      {
+        "title": "Patient monitoring interface prototype",
+        "caption": "Prototype bench setup showing multiparameter monitor integration (sample data masked)",
+        "src": "/images/product/hardware-biolight-monitor.jpg",
+        "alt": "Clinical patient monitor displaying sample ECG and SpO2 waveforms with mounted webcam"
+      },
+      {
+        "title": "ThynxAI local edge compute enclosure",
+        "caption": "Prototype white and cyan ventilated edge AI node enclosure",
+        "src": "/images/product/hardware-edge-node.jpg",
+        "alt": "Compact white and cyan Thynx AI ventilated edge compute hardware unit"
+      }
+    ],
+    "items": [
+      { "zone": "Consultation desk", "equipment": "Dual-display teleconsultation terminal, camera & audio array", "status": "[OWNER TO SUPPLY: approved hardware BOM]" },
+      { "zone": "Vital signs bay", "equipment": "Clinical examination bed and multiparameter vital signs monitor", "status": "[OWNER TO SUPPLY: approved clinical device list]" },
+      { "zone": "Diagnostics bench", "equipment": "Frosted-glass partitioned lab counter for point-of-care analyzers", "status": "[OWNER TO SUPPLY: supported analyzer models]" }
+    ]
+  },
+  "workflowSection": {
+    "eyebrow": "07 · Digital consultation workflow",
+    "heading": "Structured patient check-in through remote specialist handover",
+    "description": "Screens captured from the QurA-I interface prototype illustrate the guided clinical flow inside the pod.",
+    "steps": [
+      { "step": "01", "title": "Guided arrival & triage", "detail": "On-site operator or patient initiates check-in and symptom capture at the kiosk." },
+      { "step": "02", "title": "Vitals & waveform capture", "detail": "Local edge node buffers vital sign streams and diagnostic readings cleanly." },
+      { "step": "03", "title": "Remote specialist teleconsultation", "detail": "Live video consult connects the sub-centre room with an off-site clinician." },
+      { "step": "04", "title": "Consultation summary handover", "detail": "Structured visit output and follow-up plan generated for the local operator." }
+    ],
+    "screens": [
+      { "src": "/images/product/qura-kiosk-ui.png", "alt": "QurA-I kiosk start screen Ready for your Health Check", "label": "Arrival kiosk" },
+      { "src": "/images/product/qura-consult-ui.png", "alt": "QurA-I consultation output summary screen", "label": "Consultation summary" }
+    ]
+  },
+  "edgeAiSection": {
+    "eyebrow": "08 · Hybrid AI and edge computing",
+    "heading": "Local intelligence at the sub-centre, synchronized with cloud workflows",
+    "description": "On-site edge compute keeps local signal processing and data buffering operational during intermittent backhaul, synchronizing securely with cloud dashboards when connected.",
+    "visualSrc": "/images/generated/labs-edge-pcb.jpg",
+    "visualAlt": "Unbranded white and cyan edge compute node resting on a dark multilayer PCB"
+  },
+  "connectivitySection": {
+    "eyebrow": "09 · Connectivity architecture",
+    "heading": "Designed for resilient last-mile backhaul",
+    "description": "Primary satellite or cellular links pair with local store-and-forward edge buffering so clinical workflows stay dependable beyond metro fiber footprints.",
+    "layers": [
+      { "layer": "Backhaul tier", "detail": "Roof-mounted directional dish / cellular MIMO mount ([OWNER TO SUPPLY: modem & bandwidth specs])" },
+      { "layer": "Local LAN", "detail": "Wired Ethernet backbone linking consultation desk, monitor cart, and lab bench" },
+      { "layer": "Power continuity", "detail": "Dedicated side UPS & battery cabinet bridging grid outages and solar generation" }
+    ]
+  },
+  "deploymentScenarios": {
+    "eyebrow": "10 · Deployment scenarios",
+    "heading": "Configurable footprint for public, institutional, and remote healthcare",
+    "scenarios": [
+      { "title": "Rural & remote smart sub-centres", "detail": "[OWNER TO SUPPLY: verified primary care deployment scenario details]" },
+      { "title": "Industrial & campus medical stations", "detail": "[OWNER TO SUPPLY: enterprise occupational clinic specifications]" },
+      { "title": "Temporary & disaster-response clinics", "detail": "[OWNER TO SUPPLY: rapid-relocation readiness specifications]" }
+    ]
+  },
+  "specificationsSection": {
+    "eyebrow": "11 · Technical specifications",
+    "heading": "Engineering parameters & documentation",
+    "description": "Parameters marked [OWNER TO SUPPLY] will be replaced directly as finalized engineering drawings and certifications are cleared.",
+    "rows": [
+      { "parameter": "Exterior dimensions (L × W × H)", "value": "[OWNER TO SUPPLY]" },
+      { "parameter": "Usable interior floor area", "value": "[OWNER TO SUPPLY]" },
+      { "parameter": "Structural container specification", "value": "[OWNER TO SUPPLY]" },
+      { "parameter": "Solar array peak output", "value": "[OWNER TO SUPPLY]" },
+      { "parameter": "Battery backup autonomy", "value": "[OWNER TO SUPPLY]" },
+      { "parameter": "HVAC thermal envelope", "value": "[OWNER TO SUPPLY]" },
+      { "parameter": "Connectivity interfaces", "value": "[OWNER TO SUPPLY]" },
+      { "parameter": "Weight & crane/transport rating", "value": "[OWNER TO SUPPLY]" }
+    ],
+    "brochure": {
+      "label": "Download QurA-Pod Technical Brochure (PDF)",
+      "available": false,
+      "href": "",
+      "unavailableNote": "[OWNER TO SUPPLY] — Brochure PDF pending final engineering sign-off"
+    }
+  },
+  "institutionalSection": {
+    "eyebrow": "12 · Government and institutional applications",
+    "heading": "Built for health systems, state missions, CSR programmes, and hospital networks",
+    "description": "Standardized modular engineering simplifies procurement, site preparation, and multi-site rollout oversight for institutional buyers.",
+    "points": [
+      "Repeatable pod bill of materials across multi-district deployments",
+      "Integrated QurA-I software layer for centralized fleet visibility",
+      "Serviceable exterior power/UPS compartment isolating maintenance from sterile clinical bays"
+    ]
+  },
+  "enquirySection": {
+    "eyebrow": "13 · Deployment enquiry",
+    "heading": "Plan a QurA-Pod deployment",
+    "description": "Share your target region, site readiness, and infrastructure scope with the ThynxAI team.",
+    "privacyNote": "Marketing enquiries must not include patient health records. Privacy consent is mandatory."
+  }
+}

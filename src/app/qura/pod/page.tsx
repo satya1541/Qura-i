@@ -1,14 +1,487 @@
-import { getProductsContent } from '@/lib/content';
-import { MilestoneStubPage } from '@/components/ui/MilestoneStubPage';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Download } from 'lucide-react';
+import { getQuraPodContent, getSiteContent } from '@/lib/content';
+import { hasSuppliedPodGlb } from '@/lib/pod-asset';
+import { PodSequenceStage } from '@/components/3d/PodSequenceStage';
+import { PodOrbitViewer } from '@/components/3d/PodOrbitViewer';
+import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const pod = getQuraPodContent();
+  return {
+    title: pod.seo.title,
+    description: pod.seo.description,
+  };
+}
 
 export default function QuraPodPage() {
-  const product = getProductsContent().find((p) => p.slug === 'qura-pod');
+  const pod = getQuraPodContent();
+  const site = getSiteContent();
+  const hasCustomGlb = hasSuppliedPodGlb();
+
   return (
-    <MilestoneStubPage
-      eyebrow="QurA-Pod · Modular Healthcare Infrastructure"
-      title={product?.heroHeadline ?? 'QurA-Pod'}
-      description={product?.summary ?? '4-stage 3D scroll showcase and orbit viewer scheduled for Milestone 2.'}
-      milestone="Milestone 2"
-    />
+    <article className="bg-offwhite text-charcoal">
+      {/* 1. Hero + 4-stage interactive 3D scroll sequence (PRD §7.2 #1) */}
+      <section className="bg-navy text-white">
+        <div className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8 lg:pt-20">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <Link
+              href="/qura"
+              className="inline-flex items-center gap-3 text-xs text-muted-dark transition-colors duration-150 hover:text-white"
+            >
+              <Image
+                src="/images/logos/qura-white.png"
+                alt="QurA-I official logo"
+                width={112}
+                height={32}
+                className="h-6 w-auto object-contain"
+              />
+              <span className="h-3.5 w-px bg-white/15" />
+              <span>{pod.parentAssociation}</span>
+            </Link>
+            <span className="font-mono text-xs text-pod-accent">{pod.hero.eyebrow}</span>
+          </div>
+
+          <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <h1 className="font-heading text-4xl font-medium leading-[1.06] text-white sm:text-5xl lg:text-6xl">
+                {pod.hero.heading}
+              </h1>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-sm leading-relaxed text-muted-dark sm:text-base">
+                {pod.hero.description}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={pod.hero.primaryCta.href}
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy transition-colors duration-150 hover:bg-white"
+                >
+                  <span>{pod.hero.primaryCta.label}</span>
+                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+                </a>
+                <a
+                  href={pod.hero.secondaryCta.href}
+                  className="inline-flex h-11 items-center rounded-lg border border-white/15 px-4 font-heading text-sm font-medium text-white transition-colors duration-150 hover:border-pod-accent"
+                >
+                  {pod.hero.secondaryCta.label}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <PodSequenceStage
+          stages={pod.scrollStages}
+          conceptCaption={pod.conceptCaption}
+          hasCustomGlb={hasCustomGlb}
+        />
+      </section>
+
+      {/* 2. Product overview (PRD §7.2 #2) */}
+      <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs text-pod-accent-text">{pod.overview.eyebrow}</p>
+            <h2 className="mt-2 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
+              {pod.overview.heading}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-light">{pod.overview.body}</p>
+          </div>
+          <div className="divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08] lg:col-span-5">
+            {pod.overview.highlights.map((item) => (
+              <div key={item.label} className="py-4">
+                <span className="block font-mono text-xs text-muted-light">{item.label}</span>
+                <span className="mt-1 block font-heading text-base font-medium text-charcoal">
+                  {item.value}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Container-based infrastructure (PRD §7.2 #3) */}
+      <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs text-pod-accent-text">{pod.containerInfra.eyebrow}</p>
+            <h2 className="mt-2 font-heading text-3xl font-medium leading-tight text-charcoal">
+              {pod.containerInfra.heading}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-light">
+              {pod.containerInfra.description}
+            </p>
+            <ul className="mt-6 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+              {pod.containerInfra.points.map((pt) => (
+                <li key={pt} className="py-3 text-sm text-charcoal">
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-navy">
+              <Image
+                src={pod.containerInfra.visualSrc}
+                alt={pod.containerInfra.visualAlt}
+                width={1408}
+                height={768}
+                loading="eager"
+                className="h-auto w-full object-cover"
+              />
+            </div>
+            <p className="mt-2 font-mono text-xs text-muted-light">{pod.conceptCaption}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Exterior and interior visualization (PRD §7.2 #4) */}
+      <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-mono text-xs text-pod-accent-text">
+            {pod.visualizationGallery.eyebrow}
+          </p>
+          <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
+            {pod.visualizationGallery.heading}
+          </h2>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-3">
+            {pod.visualizationGallery.items.map((item) => (
+              <figure key={item.title} className="space-y-3">
+                <div className="aspect-[16/10] overflow-hidden rounded-xl border border-charcoal/10 bg-surface-light">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={1280}
+                    height={800}
+                    loading="eager"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <figcaption>
+                  <div className="font-heading text-base font-medium text-charcoal">
+                    {item.title}
+                  </div>
+                  <div className="mt-0.5 font-mono text-xs text-muted-light">{item.caption}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Infrastructure components — Interactive 3D Orbit Viewer with hotspots (PRD §7.2 #5) */}
+      <section className="bg-navy py-16 text-white sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 max-w-2xl">
+            <p className="font-mono text-xs text-pod-accent">{pod.orbitSection.eyebrow}</p>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
+              {pod.orbitSection.heading}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-dark sm:text-base">
+              {pod.orbitSection.description}
+            </p>
+          </div>
+
+          <PodOrbitViewer
+            posterSrc={pod.orbitSection.posterSrc}
+            posterAlt={pod.orbitSection.posterAlt}
+            conceptCaption={pod.conceptCaption}
+            hasCustomGlb={hasCustomGlb}
+          />
+        </div>
+      </section>
+
+      {/* 6. Healthcare equipment (PRD §7.2 #6) */}
+      <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs text-pod-accent-text">{pod.equipmentSection.eyebrow}</p>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+              {pod.equipmentSection.heading}
+            </h2>
+            <p className="mt-3 text-base text-muted-light">{pod.equipmentSection.description}</p>
+          </div>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
+            {pod.equipmentSection.hardwarePhotos.map((photo) => (
+              <figure key={photo.title} className="space-y-3">
+                <div className="aspect-[16/10] overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={1200}
+                    height={900}
+                    loading="eager"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <figcaption>
+                  <div className="font-heading text-base font-medium text-charcoal">
+                    {photo.title}
+                  </div>
+                  <div className="mt-0.5 text-xs text-muted-light">{photo.caption}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className="mt-10 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+            {pod.equipmentSection.items.map((item) => (
+              <div key={item.zone} className="grid gap-3 py-4 sm:grid-cols-12 sm:items-center">
+                <div className="font-heading text-sm font-medium text-charcoal sm:col-span-3">
+                  {item.zone}
+                </div>
+                <div className="text-sm text-muted-light sm:col-span-5">{item.equipment}</div>
+                <div className="sm:col-span-4 sm:text-right">
+                  <PlaceholderBadge label={item.status} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Digital consultation workflow (PRD §7.2 #7) */}
+      <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="font-mono text-xs text-pod-accent-text">
+                {pod.workflowSection.eyebrow}
+              </p>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+                {pod.workflowSection.heading}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+                {pod.workflowSection.description}
+              </p>
+              <div className="mt-8 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+                {pod.workflowSection.steps.map((s) => (
+                  <div key={s.step} className="py-4">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs tabular-nums text-pod-accent-text">
+                        {s.step}
+                      </span>
+                      <h3 className="font-heading text-base font-medium text-charcoal">
+                        {s.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1 pl-7 text-sm text-muted-light">{s.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-6 lg:col-span-7">
+              {pod.workflowSection.screens.map((screen) => (
+                <figure key={screen.label} className="space-y-2">
+                  <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-surface-light shadow-sm">
+                    <Image
+                      src={screen.src}
+                      alt={screen.alt}
+                      width={1280}
+                      height={720}
+                      loading="eager"
+                      className="h-auto w-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="font-mono text-xs text-muted-light">
+                    {screen.label}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Hybrid AI and edge computing (PRD §7.2 #8) */}
+      <section className="relative overflow-hidden bg-navy py-16 text-white sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-6">
+            <p className="font-mono text-xs text-pod-accent">{pod.edgeAiSection.eyebrow}</p>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
+              {pod.edgeAiSection.heading}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-dark">
+              {pod.edgeAiSection.description}
+            </p>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-navy-deep">
+              <Image
+                src={pod.edgeAiSection.visualSrc}
+                alt={pod.edgeAiSection.visualAlt}
+                width={1408}
+                height={768}
+                loading="eager"
+                className="h-auto w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Connectivity architecture (PRD §7.2 #9) */}
+      <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs text-pod-accent-text">
+              {pod.connectivitySection.eyebrow}
+            </p>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+              {pod.connectivitySection.heading}
+            </h2>
+            <p className="mt-3 text-base text-muted-light">
+              {pod.connectivitySection.description}
+            </p>
+          </div>
+          <div className="divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08] lg:col-span-7">
+            {pod.connectivitySection.layers.map((l) => (
+              <div key={l.layer} className="grid gap-3 py-4 sm:grid-cols-12">
+                <div className="font-heading text-sm font-medium text-charcoal sm:col-span-4">
+                  {l.layer}
+                </div>
+                <div className="text-sm text-muted-light sm:col-span-8">{l.detail}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Deployment scenarios (PRD §7.2 #10) */}
+      <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="font-mono text-xs text-pod-accent-text">
+            {pod.deploymentScenarios.eyebrow}
+          </p>
+          <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
+            {pod.deploymentScenarios.heading}
+          </h2>
+          <div className="mt-8 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+            {pod.deploymentScenarios.scenarios.map((s) => (
+              <div key={s.title} className="grid gap-3 py-5 sm:grid-cols-12 sm:items-center">
+                <h3 className="font-heading text-base font-medium text-charcoal sm:col-span-5">
+                  {s.title}
+                </h3>
+                <div className="sm:col-span-7">
+                  <PlaceholderBadge label={s.detail} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Technical specifications & disabled brochure slot (PRD §7.2 #11) */}
+      <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs text-pod-accent-text">
+                {pod.specificationsSection.eyebrow}
+              </p>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+                {pod.specificationsSection.heading}
+              </h2>
+              <p className="mt-3 text-sm text-muted-light sm:text-base">
+                {pod.specificationsSection.description}
+              </p>
+            </div>
+
+            <div className="shrink-0">
+              <button
+                type="button"
+                disabled={!pod.specificationsSection.brochure.available}
+                data-testid="brochure-download-btn"
+                title={pod.specificationsSection.brochure.unavailableNote}
+                className="inline-flex h-11 cursor-not-allowed items-center gap-2 rounded-lg border border-charcoal/15 bg-offwhite px-4 font-heading text-sm font-medium text-muted-light opacity-75"
+              >
+                <Download strokeWidth={1.5} className="h-4 w-4" />
+                <span>{pod.specificationsSection.brochure.label}</span>
+              </button>
+              <p className="mt-1.5 font-mono text-[11px] text-muted-light">
+                {pod.specificationsSection.brochure.unavailableNote}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 overflow-x-auto">
+            <table
+              data-testid="pod-specs-table"
+              className="w-full border-collapse text-left text-sm"
+            >
+              <thead>
+                <tr className="border-b border-charcoal/15 font-mono text-xs text-muted-light">
+                  <th className="py-3 pr-4 font-normal">Specification parameter</th>
+                  <th className="py-3 pl-4 font-normal text-right">Confirmed value</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-charcoal/[0.08]">
+                {pod.specificationsSection.rows.map((row) => (
+                  <tr key={row.parameter}>
+                    <td className="py-3.5 pr-4 font-medium text-charcoal">{row.parameter}</td>
+                    <td className="py-3.5 pl-4 text-right">
+                      <PlaceholderBadge label={row.value} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Government and institutional applications (PRD §7.2 #12) */}
+      <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs text-pod-accent-text">
+              {pod.institutionalSection.eyebrow}
+            </p>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+              {pod.institutionalSection.heading}
+            </h2>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="text-base text-muted-light">{pod.institutionalSection.description}</p>
+            <ul className="mt-6 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+              {pod.institutionalSection.points.map((pt) => (
+                <li key={pt} className="py-3 text-sm text-charcoal">
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 13. Deployment enquiry section (PRD §7.2 #13 — interactive form wired in M4) */}
+      <section id="deployment-enquiry" className="bg-navy py-16 text-white sm:py-24">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-end lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs text-pod-accent">{pod.enquirySection.eyebrow}</p>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
+              {pod.enquirySection.heading}
+            </h2>
+            <p className="mt-3 text-base text-muted-dark">{pod.enquirySection.description}</p>
+            <p className="mt-3 font-mono text-xs text-muted-dark">
+              {pod.enquirySection.privacyNote} · {site.company.legalName}
+            </p>
+          </div>
+          <Link
+            href="/contact?product=qura-pod"
+            className="inline-flex h-12 shrink-0 items-center gap-2 rounded-lg bg-offwhite px-6 font-heading text-sm font-medium text-navy transition-colors duration-150 hover:bg-white"
+          >
+            <span>Open QurA-Pod deployment enquiry</span>
+            <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+    </article>
   );
 }

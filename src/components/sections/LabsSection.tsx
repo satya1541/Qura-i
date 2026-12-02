@@ -1,5 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Cpu } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { HomeContent, ServiceContent } from '@/lib/content';
 
 interface LabsSectionProps {
@@ -8,61 +9,82 @@ interface LabsSectionProps {
 }
 
 /**
- * Homepage Section 4: Thynx Labs (engineering division of Thynx AI Private Limited).
+ * Homepage Section 4: Thynx Labs full-bleed dark hardware showcase with
+ * macro photography of the ThynxAI edge compute box on a multilayer PCB.
  */
 export function LabsSection({ section, services }: LabsSectionProps) {
   const featuredServices = services.slice(0, 6);
 
   return (
-    <section className="bg-navy py-16 text-white sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric">
-              {section.eyebrow}
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-bold leading-tight text-white sm:text-4xl">
+    <section className="relative overflow-hidden bg-navy text-white">
+      {/* Full-bleed edge-to-edge macro hardware photography blended into deep navy */}
+      <div className="relative min-h-[460px] lg:min-h-[540px]">
+        <div className="relative h-64 w-full sm:h-80 lg:absolute lg:inset-0 lg:h-full">
+          <Image
+            src={section.visualSrc}
+            alt={section.visualAlt}
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover object-right"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-navy via-navy/85 to-transparent lg:block lg:w-3/5"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy to-transparent"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-24">
+          <div className="max-w-xl">
+            <p className="text-xs font-medium text-pod-accent">{section.eyebrow}</p>
+            <h2 className="mt-3 font-heading text-3xl font-medium leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
               {section.heading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-dark">
               {section.description}
             </p>
-            <p className="mt-4 rounded-lg border border-graphite-border bg-navy-elevated px-3.5 py-2.5 font-mono text-xs text-muted-dark">
+            <p className="mt-3 font-mono text-xs text-muted-dark">
               {section.divisionBadge}
             </p>
-
             <div className="mt-7">
               <Link
                 href={section.cta.href}
-                className="inline-flex items-center gap-2 rounded-lg bg-electric px-5 py-3 font-heading text-sm font-semibold text-white transition-colors duration-200 hover:bg-electric-hover"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
               >
                 <span>{section.cta.label}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
               </Link>
             </div>
           </div>
+        </div>
+      </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {featuredServices.map((service, idx) => (
-              <div
-                key={service.slug}
-                className="rounded-xl border border-graphite-border bg-navy-elevated/80 p-5 transition-colors duration-200 hover:border-electric/60"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-pod-accent">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <Cpu className="h-4 w-4 text-electric" />
-                </div>
-                <h3 className="mt-3 font-heading text-base font-bold text-white">
+      {/* Quiet hairline specification index (no uniform rounded box grid) */}
+      <div className="border-t border-white/[0.08]">
+        <div className="mx-auto grid max-w-7xl divide-y divide-white/[0.08] px-4 sm:px-6 md:grid-cols-2 md:divide-y-0 lg:grid-cols-3 lg:px-8">
+          {featuredServices.map((service, idx) => (
+            <Link
+              key={service.slug}
+              href="/labs"
+              className="group block border-white/[0.08] py-6 transition-colors duration-150 hover:bg-white/[0.02] md:border-b md:px-4 md:first:pl-0"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs tabular-nums text-pod-accent">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 className="font-heading text-base font-medium text-white group-hover:text-pod-accent">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-dark">
-                  {service.description}
-                </p>
               </div>
-            ))}
-          </div>
+              <p className="mt-2 pl-7 text-sm leading-relaxed text-muted-dark">
+                {service.description}
+              </p>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

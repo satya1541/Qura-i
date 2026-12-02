@@ -1,18 +1,26 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { POD_CONFIG } from '@content/pod.config';
 import { TOKENS } from '@/styles/tokens';
 import type { CapabilityTier } from './capability-tier';
 
+export type PodSceneMode = 'hero' | 'sequence' | 'orbit';
+
 interface ProceduralPodProps {
   tier: Exclude<CapabilityTier, 'static'>;
+  mode?: PodSceneMode;
   scrollProgressRef: React.MutableRefObject<number>;
-  pointerRef: React.MutableRefObject<{ x: number; y: number }>;
+  pointerRef?: React.MutableRefObject<{ x: number; y: number }>;
   instantAssemble?: boolean;
+  /** Deterministic stage 0..3 for poster screenshots */
+  forcedStage?: number;
+  /** Explode override for orbit inspection */
+  orbitExploded?: boolean;
   onAssemblyProgress?: (progress: number) => void;
+  onSequenceStageChange?: (stageIndex: number) => void;
 }
 
 function easeOutCubic(x: number): number {
@@ -20,17 +28,25 @@ function easeOutCubic(x: number): number {
   return 1 - Math.pow(1 - clamped, 3);
 }
 
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 /**
- * Procedural 3D model of the blue/white 20-ft modular QurA-Pod container unit.
- * Driven by POD_CONFIG.dimensionsMeters and TOKENS.colors; uses instancing and single-pass
- * glazed materials to keep draw calls well under 100 on both High and Mid tiers.
+ * Shared procedural 3D QurA-Pod model and material set used by Home Hero,
+ * QurA-Pod 4-stage scroll sequence, and QurA-Pod orbit viewer (Spec § Asset approach #4).
  */
 export function ProceduralPod({
   tier,
+  mode = 'hero',
   scrollProgressRef,
   pointerRef,
   instantAssemble = false,
+  forcedStage,
+  orbitExploded = false,
   onAssemblyProgress,
+  onSequenceStageChange,
 }: ProceduralPodProps) {
   const { length: L, width: W, height: H } = POD_CONFIG.dimensionsMeters;
   const halfL = L / 2;
@@ -40,6 +56,8 @@ export function ProceduralPod({
   const rootRef = useRef<THREE.Group>(null);
   const chassisRef = useRef<THREE.Group>(null);
   const shellRef = useRef<THREE.Group>(null);
+  const frontFacadeRef = useRef<THREE.Group>(null);
+  const roofDeckRef = useRef<THREE.Group>(null);
   const roofSolarRef = useRef<THREE.Group>(null);
   const satDishRef = useRef<THREE.Group>(null);
   const powerBayRef = useRef<THREE.Group>(null);
@@ -53,8 +71,26 @@ export function ProceduralPod({
   const ceilingLightsRef = useRef<THREE.InstancedMesh>(null);
   const floorDotsRef = useRef<THREE.InstancedMesh>(null);
 
-  const assembleClockRef = useRef(instantAssemble ? 1.0 : 0);
+  const assembleClockRef = useRef(instantAssemble || mode !== 'hero' ? 1.0 : 0);
   const lastStageReported = useRef(-1);
+  const lastSeqReported = useRef(-1);
+
+  const { size, camera } = useThree();
+  const desktopOffsetX = mode === 'hero' && size.width >= 1024 ? 2.15 : 0;
+
+  useEffect(() => {
+    if (mode === 'hero') {
+      if (size.width < 640) {
+        camera.position.set(-5.4, 2.65, 10.2);
+      } else if (size.width < 1024) {
+        camera.position.set(-5.0, 2.4, 8.8);
+      } else {
+        camera.position.set(-4.6, 2.35, 8.1);
+      }
+      camera.lookAt(size.width >= 1024 ? 0.55 : 0, -0.1, 0);
+      camera.updateProjectionMatrix();
+    }
+  }, [size.width, camera, mode]);
 
   const [logoTexture, setLogoTexture] = useState<THREE.Texture | null>(null);
 
@@ -74,7 +110,7 @@ export function ProceduralPod({
       },
       undefined,
       () => {
-        // Fallback silently to plain signboard material
+        // Silent fallback to dark header band
       },
     );
     return () => {
@@ -110,7 +146,6 @@ export function ProceduralPod({
         metalness: 0.65,
         roughness: 0.32,
       }),
-      // Single-pass clearcoat glass avoids Three.js multi-pass transmission draw-call doubling
       glass: new THREE.MeshPhysicalMaterial({
         color: TOKENS.colors.podGlass,
         metalness: 0.1,
@@ -282,62 +317,170 @@ export function ProceduralPod({
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
-    if (!instantAssemble && assembleClockRef.current < 1.0) {
-      assembleClockRef.current = Math.min(1.0, assembleClockRef.current + dt);
+
+    if (mode === 'hero') {
+      if (!instantAssemble && assembleClockRef.current < 1.0) {
+        assembleClockRef.current = Math.min(1.0, assembleClockRef.current + dt);
+      }
+
+      const t = assembleClockRef.current;
+      const scroll = scrollProgressRef.current;
+      const scrollExpand = scroll * 0.3;
+
+      const pChassis = easeOutCubic(t / 0.45);
+      const pShell = easeOutCubic((t - 0.1) / 0.52);
+      const pInterior = easeOutCubic((t - 0.16) / 0.54);
+      const pSides = easeOutCubic((t - 0.25) / 0.54);
+      const pRoof = easeOutCubic((t - 0.35) / 0.65);
+
+      const activeStep = t < 0.2 ? 0 : t < 0.45 ? 1 : t < 0.68 ? 2 : t < 0.85 ? 3 : 4;
+      if (activeStep !== lastStageReported.current) {
+        lastStageReported.current = activeStep;
+        onAssemblyProgress?.(activeStep);
+      }
+
+      if (chassisRef.current) {
+        chassisRef.current.position.y = THREE.MathUtils.lerp(-0.8, 0, pChassis) - scrollExpand * 0.32;
+      }
+      if (shellRef.current) {
+        shellRef.current.position.y = THREE.MathUtils.lerp(0.75, 0, pShell);
+      }
+      if (frontFacadeRef.current) {
+        frontFacadeRef.current.position.set(0, 0, 0);
+      }
+      if (roofDeckRef.current) {
+        roofDeckRef.current.position.set(0, 0, 0);
+      }
+      if (interiorRef.current) {
+        interiorRef.current.position.y = THREE.MathUtils.lerp(0.5, 0, pInterior);
+      }
+      if (powerBayRef.current) {
+        powerBayRef.current.position.x = THREE.MathUtils.lerp(-1.2, 0, pSides) - scrollExpand * 1.1;
+      }
+      if (hvacRef.current) {
+        hvacRef.current.position.x = THREE.MathUtils.lerp(1.15, 0, pSides) + scrollExpand * 1.0;
+      }
+      if (roofSolarRef.current) {
+        roofSolarRef.current.position.y = THREE.MathUtils.lerp(1.25, 0, pRoof) + scrollExpand * 1.3;
+      }
+      if (satDishRef.current) {
+        satDishRef.current.position.y = THREE.MathUtils.lerp(1.55, 0, pRoof) + scrollExpand * 1.55;
+        satDishRef.current.position.x = scrollExpand * 0.6;
+      }
+
+      if (rootRef.current) {
+        const idleDrift = instantAssemble ? 0 : Math.sin(state.clock.elapsedTime * 0.45) * 0.03;
+        const px = pointerRef?.current.x ?? 0;
+        const py = pointerRef?.current.y ?? 0;
+        const targetRotY = -0.22 + px * 0.14 + scroll * 0.45 + idleDrift;
+        const targetRotX = 0.04 + py * 0.05 + scroll * 0.16;
+        rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetRotY, 0.08);
+        rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetRotX, 0.08);
+        rootRef.current.position.x = THREE.MathUtils.lerp(rootRef.current.position.x, desktopOffsetX, 0.12);
+        rootRef.current.position.y = THREE.MathUtils.lerp(rootRef.current.position.y, -0.22 - scroll * 0.25, 0.08);
+      }
+      return;
     }
 
-    const t = assembleClockRef.current;
-    const scroll = scrollProgressRef.current;
-    const scrollExpand = scroll * 0.3;
+    if (mode === 'sequence') {
+      const stageProgress =
+        typeof forcedStage === 'number'
+          ? [0.08, 0.4, 0.68, 0.92][Math.max(0, Math.min(3, forcedStage))]
+          : scrollProgressRef.current;
 
-    const pChassis = easeOutCubic(t / 0.45);
-    const pShell = easeOutCubic((t - 0.1) / 0.52);
-    const pInterior = easeOutCubic((t - 0.16) / 0.54);
-    const pSides = easeOutCubic((t - 0.25) / 0.54);
-    const pRoof = easeOutCubic((t - 0.35) / 0.65);
+      const stageIdx =
+        stageProgress < 0.25 ? 0 : stageProgress < 0.56 ? 1 : stageProgress < 0.8 ? 2 : 3;
+      if (stageIdx !== lastSeqReported.current) {
+        lastSeqReported.current = stageIdx;
+        onSequenceStageChange?.(stageIdx);
+      }
 
-    const activeStep = t < 0.2 ? 0 : t < 0.45 ? 1 : t < 0.68 ? 2 : t < 0.85 ? 3 : 4;
-    if (activeStep !== lastStageReported.current) {
-      lastStageReported.current = activeStep;
-      onAssemblyProgress?.(activeStep);
+      // Exploded curve peaks in stage 2 (0.25 -> 0.56)
+      const explodeIn = smoothstep(0.18, 0.36, stageProgress);
+      const explodeOut = 1 - smoothstep(0.55, 0.72, stageProgress);
+      const explodeFactor = explodeIn * explodeOut;
+
+      // Interior lift peaks in stage 3 (0.56 -> 0.80)
+      const interiorIn = smoothstep(0.52, 0.65, stageProgress);
+      const interiorOut = 1 - smoothstep(0.76, 0.88, stageProgress);
+      const interiorPeek = interiorIn * interiorOut;
+
+      if (chassisRef.current) {
+        chassisRef.current.position.y = -explodeFactor * 0.42;
+      }
+      if (frontFacadeRef.current) {
+        frontFacadeRef.current.position.z = explodeFactor * 1.15;
+        frontFacadeRef.current.position.y = interiorPeek * 2.75;
+      }
+      if (roofDeckRef.current) {
+        roofDeckRef.current.position.y = explodeFactor * 0.65 + interiorPeek * 1.85;
+      }
+      if (roofSolarRef.current) {
+        roofSolarRef.current.position.y = explodeFactor * 1.35 + interiorPeek * 2.15;
+      }
+      if (satDishRef.current) {
+        satDishRef.current.position.y = explodeFactor * 1.55 + interiorPeek * 2.15;
+        satDishRef.current.position.x = explodeFactor * 0.65;
+      }
+      if (powerBayRef.current) {
+        powerBayRef.current.position.x = -explodeFactor * 1.25;
+      }
+      if (hvacRef.current) {
+        hvacRef.current.position.x = explodeFactor * 1.15;
+      }
+
+      // 4-stage camera trajectory
+      const camX = THREE.MathUtils.lerp(
+        THREE.MathUtils.lerp(-4.8, 0.0, smoothstep(0.2, 0.65, stageProgress)),
+        4.8,
+        smoothstep(0.72, 0.96, stageProgress),
+      );
+      const camY = THREE.MathUtils.lerp(
+        THREE.MathUtils.lerp(2.2, 3.3, explodeFactor),
+        1.15,
+        interiorPeek,
+      );
+      const camZ = THREE.MathUtils.lerp(
+        THREE.MathUtils.lerp(8.0, 9.2, explodeFactor),
+        4.4,
+        interiorPeek,
+      );
+      const lookY = THREE.MathUtils.lerp(-0.1, -0.25, interiorPeek);
+
+      if (typeof forcedStage === 'number') {
+        camera.position.set(camX, camY, camZ);
+        camera.lookAt(0, lookY, 0);
+      } else {
+        camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.12);
+        camera.lookAt(0, lookY, 0);
+      }
+      return;
     }
 
-    if (chassisRef.current) {
-      chassisRef.current.position.y = THREE.MathUtils.lerp(-0.8, 0, pChassis) - scrollExpand * 0.32;
-    }
-    if (shellRef.current) {
-      shellRef.current.position.y = THREE.MathUtils.lerp(0.75, 0, pShell);
-    }
-    if (interiorRef.current) {
-      interiorRef.current.position.y = THREE.MathUtils.lerp(0.5, 0, pInterior);
-    }
-    if (powerBayRef.current) {
-      powerBayRef.current.position.x = THREE.MathUtils.lerp(-1.2, 0, pSides) - scrollExpand * 1.1;
-    }
-    if (hvacRef.current) {
-      hvacRef.current.position.x = THREE.MathUtils.lerp(1.15, 0, pSides) + scrollExpand * 1.0;
+    // Orbit viewer mode: optional explode toggle
+    const targetExplode = orbitExploded ? 1 : 0;
+    if (roofDeckRef.current) {
+      roofDeckRef.current.position.y = THREE.MathUtils.lerp(roofDeckRef.current.position.y, targetExplode * 0.55, 0.1);
     }
     if (roofSolarRef.current) {
-      roofSolarRef.current.position.y = THREE.MathUtils.lerp(1.25, 0, pRoof) + scrollExpand * 1.3;
+      roofSolarRef.current.position.y = THREE.MathUtils.lerp(roofSolarRef.current.position.y, targetExplode * 1.2, 0.1);
     }
     if (satDishRef.current) {
-      satDishRef.current.position.y = THREE.MathUtils.lerp(1.55, 0, pRoof) + scrollExpand * 1.55;
-      satDishRef.current.position.x = scrollExpand * 0.6;
+      satDishRef.current.position.y = THREE.MathUtils.lerp(satDishRef.current.position.y, targetExplode * 1.4, 0.1);
     }
-
-    if (rootRef.current) {
-      const idleDrift = instantAssemble ? 0 : Math.sin(state.clock.elapsedTime * 0.45) * 0.03;
-      // Oriented so both the glazed front facade (+Z) and left glass Power/UPS cabinet (-X) face the camera
-      const targetRotY = -0.18 + pointerRef.current.x * 0.14 + scroll * 0.48 + idleDrift;
-      const targetRotX = 0.04 + pointerRef.current.y * 0.05 + scroll * 0.16;
-      rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetRotY, 0.08);
-      rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetRotX, 0.08);
-      rootRef.current.position.y = THREE.MathUtils.lerp(rootRef.current.position.y, -0.22 - scroll * 0.25, 0.08);
+    if (powerBayRef.current) {
+      powerBayRef.current.position.x = THREE.MathUtils.lerp(powerBayRef.current.position.x, -targetExplode * 1.0, 0.1);
+    }
+    if (hvacRef.current) {
+      hvacRef.current.position.x = THREE.MathUtils.lerp(hvacRef.current.position.x, targetExplode * 0.9, 0.1);
+    }
+    if (frontFacadeRef.current) {
+      frontFacadeRef.current.position.z = THREE.MathUtils.lerp(frontFacadeRef.current.position.z, targetExplode * 0.85, 0.1);
     }
   });
 
   return (
-    <group ref={rootRef} rotation={[0.04, -0.18, 0]} position={[0, -0.22, 0]}>
+    <group ref={rootRef} rotation={mode === 'hero' ? [0.04, -0.22, 0] : [0, 0, 0]} position={[desktopOffsetX, mode === 'hero' ? -0.22 : 0, 0]}>
       {/* Blueprint Grid Floor */}
       <group>
         <mesh position={[0, -halfH - 0.14, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow={tier === 'high'} material={materials.floorDark}>
@@ -386,9 +529,11 @@ export function ProceduralPod({
         </mesh>
 
         {/* Roof deck */}
-        <mesh position={[0, halfH - 0.02, 0]} castShadow={tier === 'high'} material={materials.shellWhite}>
-          <boxGeometry args={[L - 0.08, 0.08, W - 0.08]} />
-        </mesh>
+        <group ref={roofDeckRef}>
+          <mesh position={[0, halfH - 0.02, 0]} castShadow={tier === 'high'} material={materials.shellWhite}>
+            <boxGeometry args={[L - 0.08, 0.08, W - 0.08]} />
+          </mesh>
+        </group>
 
         {/* Rear insulated wall + corrugated ribs */}
         <mesh position={[0, 0, -halfW + 0.06]} castShadow={tier === 'high'} material={materials.shellWhite}>
@@ -398,7 +543,7 @@ export function ProceduralPod({
           <boxGeometry args={[0.11, H - 0.24, 0.04]} />
         </instancedMesh>
 
-        {/* Left end back panel (adjacent to glass UPS cabinet) & Right end wall */}
+        {/* Left end back panel & Right end wall */}
         <mesh position={[-halfL + 0.06, 0, -0.62]} material={materials.shellWhite}>
           <boxGeometry args={[0.06, H - 0.2, 1.04]} />
         </mesh>
@@ -406,55 +551,51 @@ export function ProceduralPod({
           <boxGeometry args={[0.06, H - 0.2, W - 0.16]} />
         </mesh>
 
-        {/* Front facade side panels + lower dado */}
-        <mesh position={[-2.42, 0, halfW - 0.05]} material={materials.shellWhite}>
-          <boxGeometry args={[1.0, H - 0.2, 0.06]} />
-        </mesh>
-        <mesh position={[2.42, 0, halfW - 0.05]} material={materials.shellWhite}>
-          <boxGeometry args={[1.0, H - 0.2, 0.06]} />
-        </mesh>
-        <mesh position={[-1.38, -0.78, halfW - 0.05]} material={materials.shellWhite}>
-          <boxGeometry args={[1.06, 0.84, 0.06]} />
-        </mesh>
-        <mesh position={[1.38, -0.78, halfW - 0.05]} material={materials.shellWhite}>
-          <boxGeometry args={[1.06, 0.84, 0.06]} />
-        </mesh>
-
-        {/* Glazed clinical windows & central sliding doors */}
-        <mesh position={[-1.38, 0.24, halfW - 0.05]} material={materials.glass}>
-          <boxGeometry args={[1.0, 1.12, 0.03]} />
-        </mesh>
-        <mesh position={[1.38, 0.24, halfW - 0.05]} material={materials.glass}>
-          <boxGeometry args={[1.0, 1.12, 0.03]} />
-        </mesh>
-        <mesh position={[0, -0.1, halfW - 0.05]} material={materials.glass}>
-          <boxGeometry args={[1.55, 2.04, 0.03]} />
-        </mesh>
-        <mesh position={[-0.78, -0.1, halfW - 0.04]} material={materials.graphite}>
-          <boxGeometry args={[0.05, 2.08, 0.06]} />
-        </mesh>
-        <mesh position={[0.78, -0.1, halfW - 0.04]} material={materials.graphite}>
-          <boxGeometry args={[0.05, 2.08, 0.06]} />
-        </mesh>
-
-        {/* Front exterior architectural LED sconces */}
-        <mesh position={[-1.98, 0.35, halfW + 0.01]} material={materials.ledCyan}>
-          <boxGeometry args={[0.05, 0.32, 0.04]} />
-        </mesh>
-        <mesh position={[1.98, 0.35, halfW + 0.01]} material={materials.ledCyan}>
-          <boxGeometry args={[0.05, 0.32, 0.04]} />
-        </mesh>
-
-        {/* Front Header Signboard with official unmodified QurA-I white logo */}
-        <mesh position={[0, halfH - 0.25, halfW + 0.01]} material={materials.graphite}>
-          <boxGeometry args={[1.82, 0.34, 0.04]} />
-        </mesh>
-        {logoTexture && (
-          <mesh position={[0, halfH - 0.25, halfW + 0.035]}>
-            <planeGeometry args={[1.56, 0.26]} />
-            <meshBasicMaterial map={logoTexture} transparent />
+        {/* Removable Front Facade & Glazed Sliding Entrance */}
+        <group ref={frontFacadeRef}>
+          <mesh position={[-2.42, 0, halfW - 0.05]} material={materials.shellWhite}>
+            <boxGeometry args={[1.0, H - 0.2, 0.06]} />
           </mesh>
-        )}
+          <mesh position={[2.42, 0, halfW - 0.05]} material={materials.shellWhite}>
+            <boxGeometry args={[1.0, H - 0.2, 0.06]} />
+          </mesh>
+          <mesh position={[-1.38, -0.78, halfW - 0.05]} material={materials.shellWhite}>
+            <boxGeometry args={[1.06, 0.84, 0.06]} />
+          </mesh>
+          <mesh position={[1.38, -0.78, halfW - 0.05]} material={materials.shellWhite}>
+            <boxGeometry args={[1.06, 0.84, 0.06]} />
+          </mesh>
+          <mesh position={[-1.38, 0.24, halfW - 0.05]} material={materials.glass}>
+            <boxGeometry args={[1.0, 1.12, 0.03]} />
+          </mesh>
+          <mesh position={[1.38, 0.24, halfW - 0.05]} material={materials.glass}>
+            <boxGeometry args={[1.0, 1.12, 0.03]} />
+          </mesh>
+          <mesh position={[0, -0.1, halfW - 0.05]} material={materials.glass}>
+            <boxGeometry args={[1.55, 2.04, 0.03]} />
+          </mesh>
+          <mesh position={[-0.78, -0.1, halfW - 0.04]} material={materials.graphite}>
+            <boxGeometry args={[0.05, 2.08, 0.06]} />
+          </mesh>
+          <mesh position={[0.78, -0.1, halfW - 0.04]} material={materials.graphite}>
+            <boxGeometry args={[0.05, 2.08, 0.06]} />
+          </mesh>
+          <mesh position={[-1.98, 0.35, halfW + 0.01]} material={materials.ledCyan}>
+            <boxGeometry args={[0.05, 0.32, 0.04]} />
+          </mesh>
+          <mesh position={[1.98, 0.35, halfW + 0.01]} material={materials.ledCyan}>
+            <boxGeometry args={[0.05, 0.32, 0.04]} />
+          </mesh>
+          <mesh position={[0, halfH - 0.25, halfW + 0.01]} material={materials.graphite}>
+            <boxGeometry args={[1.82, 0.34, 0.04]} />
+          </mesh>
+          {logoTexture && (
+            <mesh position={[0, halfH - 0.25, halfW + 0.035]}>
+              <planeGeometry args={[1.56, 0.26]} />
+              <meshBasicMaterial map={logoTexture} transparent />
+            </mesh>
+          )}
+        </group>
       </group>
 
       {/* Module 3: Interior Consultation, Edge Node & Diagnostics Lab */}
@@ -465,8 +606,6 @@ export function ProceduralPod({
         <mesh position={[0.92, -0.05, 0]} material={materials.glass}>
           <boxGeometry args={[0.03, 2.1, W - 0.38]} />
         </mesh>
-
-        {/* Teleconsultation desk & screen */}
         <mesh position={[-1.78, -0.58, -0.25]} material={materials.shellWhite}>
           <boxGeometry args={[1.1, 0.06, 0.62]} />
         </mesh>
@@ -476,16 +615,12 @@ export function ProceduralPod({
         <mesh position={[-1.78, -0.28, -0.375]} material={materials.electricAccent}>
           <planeGeometry args={[0.5, 0.28]} />
         </mesh>
-
-        {/* Exam bed + clean linen */}
         <mesh position={[-0.18, -0.78, -0.45]} material={materials.rackMetal}>
           <boxGeometry args={[1.55, 0.38, 0.72]} />
         </mesh>
         <mesh position={[-0.18, -0.53, -0.45]} material={materials.bedLinen}>
           <boxGeometry args={[1.5, 0.14, 0.68]} />
         </mesh>
-
-        {/* Medical monitor cart + ThynxAI Edge Node */}
         <mesh position={[0.54, -0.62, -0.08]} material={materials.shellWhite}>
           <boxGeometry args={[0.38, 0.92, 0.34]} />
         </mesh>
@@ -501,8 +636,6 @@ export function ProceduralPod({
         <mesh position={[0.54, -0.14, 0.16]} material={materials.ledCyan}>
           <boxGeometry args={[0.165, 0.03, 0.165]} />
         </mesh>
-
-        {/* Diagnostics Lab bench & analyzer modules */}
         <mesh position={[1.95, -0.62, -0.45]} material={materials.shellWhite}>
           <boxGeometry args={[1.55, 0.84, 0.62]} />
         </mesh>
@@ -517,7 +650,7 @@ export function ProceduralPod({
         </mesh>
       </group>
 
-      {/* Module 4: Left-End Glass Power & UPS Telemetry Cabinet (-X facing camera) */}
+      {/* Module 4: Left-End Glass Power & UPS Telemetry Cabinet */}
       <group ref={powerBayRef}>
         <mesh position={[-halfL + 0.16, 0, 0.42]} material={materials.rackMetal}>
           <boxGeometry args={[0.26, H - 0.35, 1.18]} />

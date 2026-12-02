@@ -13,14 +13,6 @@ const LazyPodHeroCanvas = dynamic(() => import('./PodHeroCanvas'), {
   loading: () => null,
 });
 
-const SUBSYSTEM_STEPS = [
-  '01 Chassis',
-  '02 Shell',
-  '03 Interior',
-  '04 Power & HVAC',
-  '05 Solar & Link',
-];
-
 interface PodHeroStageProps {
   posterSrc: string;
   posterAlt: string;
@@ -29,11 +21,9 @@ interface PodHeroStageProps {
 }
 
 /**
- * Progressive 3D hero stage.
- * - Immediately paints the static poster image (never blocks LCP).
- * - Resolves High / Mid / Static tier after first paint.
- * - Mounts zero WebGL canvas when tier is Static or reduced motion is enabled.
- * - Attaches GSAP ScrollTrigger scrub dynamically for scroll hand-off without trapping scroll.
+ * Full-bleed edge-to-edge 3D hero viewport.
+ * No card box, no floating status HUDs—renders seamless poster on first paint / Static tier
+ * and mounts Three.js WebGL2 canvas cleanly over the scene on High / Mid tiers.
  */
 export function PodHeroStage({
   posterSrc,
@@ -44,9 +34,6 @@ export function PodHeroStage({
   const [tier, setTier] = useState<CapabilityTier | null>(null);
   const [canvasReady, setCanvasReady] = useState(false);
   const [instantMode, setInstantMode] = useState(false);
-  const [posterCaptureMode, setPosterCaptureMode] = useState(false);
-  const [activeStep, setActiveStep] = useState(0);
-  const [posterMissing, setPosterMissing] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef(0);
@@ -58,14 +45,7 @@ export function PodHeroStage({
       if (params.get('instant') === '1') {
         setInstantMode(true);
       }
-      if (params.get('poster') === '1') {
-        setPosterCaptureMode(true);
-      }
-      const resolved = resolveCapabilityTier();
-      setTier(resolved);
-      if (resolved === 'static') {
-        setActiveStep(4);
-      }
+      setTier(resolveCapabilityTier());
     });
 
     return () => {
@@ -73,7 +53,6 @@ export function PodHeroStage({
     };
   }, []);
 
-  // Scroll-scrub hand-off via GSAP ScrollTrigger (loaded only when interactive 3D is active)
   useEffect(() => {
     if (!tier || tier === 'static') return;
 
@@ -141,38 +120,10 @@ export function PodHeroStage({
       data-canvas-ready={canvasReady ? 'true' : 'false'}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-graphite-border/80 bg-navy-deep shadow-2xl"
+      className="relative h-full w-full overflow-hidden bg-navy"
       role="region"
       aria-label={getHeroSceneAccessibleDescription()}
     >
-      {/* Left architectural step rail */}
-      {!posterCaptureMode && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-3 z-30 hidden flex-col gap-1.5 rounded-lg border border-graphite-border/70 bg-navy/85 px-2.5 py-2 backdrop-blur-sm sm:flex"
-        >
-          {SUBSYSTEM_STEPS.map((label, idx) => {
-            const completed = idx <= activeStep;
-            return (
-              <div key={label} className="flex items-center gap-2">
-                <span
-                  className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-                    completed ? 'bg-pod-accent' : 'bg-graphite-border'
-                  }`}
-                />
-                <span
-                  className={`font-mono text-[10px] tracking-wider ${
-                    completed ? 'text-white' : 'text-muted-dark/60'
-                  }`}
-                >
-                  {label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
       {/* Live WebGL2 Canvas mounted strictly after first paint and never on Static tier */}
       {showCanvas && (
         <div className="absolute inset-0 z-10">
@@ -183,55 +134,35 @@ export function PodHeroStage({
             pointerRef={pointerRef}
             instantAssemble={instantMode}
             onFirstFrame={handleFirstFrame}
-            onAssemblyStep={setActiveStep}
           />
         </div>
       )}
 
-      {/* Pre-rendered Poster (LCP-safe & Static tier fallback, zero CLS) */}
+      {/* Pre-rendered Poster (LCP-safe & Static tier fallback, seamless edge blend) */}
       <div
         className={`poster-fade pointer-events-none absolute inset-0 z-20 ${
           canvasReady && showCanvas ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        {!posterMissing ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={posterSrc}
-            alt={posterAlt}
-            fetchPriority="high"
-            onError={() => setPosterMissing(true)}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-navy-deep p-6 text-center">
-            <div className="h-24 w-44 rounded-lg border border-pod-accent/50 bg-navy-elevated/80 p-3 shadow-inner">
-              <div className="h-2 w-12 rounded bg-pod-accent/70" />
-              <div className="mt-3 grid grid-cols-3 gap-1.5">
-                <div className="h-10 rounded border border-graphite-border bg-navy" />
-                <div className="h-10 rounded border border-pod-accent/40 bg-navy" />
-                <div className="h-10 rounded border border-graphite-border bg-navy" />
-              </div>
-            </div>
-            <p className="mt-3 font-mono text-xs text-muted-dark">{posterAlt}</p>
-          </div>
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={posterSrc}
+          alt={posterAlt}
+          fetchPriority="high"
+          className="h-full w-full object-cover object-center"
+        />
       </div>
 
-      {/* Bottom status bar with mandatory Concept visualisation caption */}
-      {!posterCaptureMode && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t border-graphite-border/60 bg-navy/85 px-3 py-2 backdrop-blur-sm sm:px-3.5">
-          <span className="truncate font-mono text-[10px] tracking-wide text-muted-dark sm:text-[11px]">
-            {conceptCaption}
-          </span>
-          <span
-            data-testid="capability-tier-badge"
-            className="shrink-0 whitespace-nowrap rounded border border-graphite-border bg-navy-elevated px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-pod-accent"
-          >
-            {tier === null ? 'static poster' : `${tier} tier`}
-          </span>
-        </div>
-      )}
+      {/* Left gradient veil for calm typography zone */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-25 hidden bg-gradient-to-r from-navy via-navy/70 to-transparent lg:block lg:w-3/5"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-25 h-24 bg-gradient-to-t from-navy to-transparent"
+      />
+      <span className="sr-only">{conceptCaption}</span>
     </div>
   );
 }

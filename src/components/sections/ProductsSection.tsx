@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Box, Network } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { HomeContent, ProductContent } from '@/lib/content';
+import { PodVisualShowcase } from './PodVisualShowcase';
 
 interface ProductsSectionProps {
   section: HomeContent['productsSection'];
@@ -9,8 +10,8 @@ interface ProductsSectionProps {
 }
 
 /**
- * Homepage Section 3: QurA-I parent portfolio featuring official unmodified logo
- * and distinct QurA-Pod & QurA-Connect product cards (PRD §4.3, §6.2).
+ * Homepage Section 3: Editorial QurA-I portfolio with distinct full-bleed stages
+ * for QurA-Pod (physical container infrastructure) and QurA-Connect (real UI software).
  */
 export function ProductsSection({ section, products }: ProductsSectionProps) {
   const quraParent = products.find((p) => p.slug === 'qura');
@@ -18,149 +19,165 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
   const quraConnect = products.find((p) => p.slug === 'qura-connect');
 
   return (
-    <section id="products" className="bg-offwhite py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* QurA-I Parent Header Card */}
-        <div className="rounded-2xl border border-surface-border-light bg-surface-light p-6 shadow-sm sm:p-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric">
-                {section.eyebrow}
+    <section id="products" className="bg-offwhite">
+      {/* QurA-I Parent Header Band */}
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="grid items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="text-xs font-medium text-electric">{section.eyebrow}</p>
+            <div className="mt-4">
+              <Image
+                src={section.quraLogoLightSrc}
+                alt={section.quraLogoAlt}
+                width={240}
+                height={66}
+                className="h-11 w-auto object-contain sm:h-12"
+              />
+            </div>
+            <h2 className="mt-5 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
+              {section.heading}
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-light">
+              {quraParent?.summary ?? section.description}
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <Link
+              href={quraParent?.href ?? '/qura'}
+              className="inline-flex items-center gap-2 rounded-lg bg-charcoal px-5 py-3 font-heading text-sm font-medium text-white transition-colors duration-150 hover:bg-navy"
+            >
+              <span>{section.exploreParentLabel}</span>
+              <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Product 1: QurA-Pod Full-Width Architectural Dark Showcase */}
+      {quraPod && (
+        <div className="bg-navy py-16 text-white sm:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs text-pod-accent">{quraPod.name}</span>
+                <span className="h-3 w-px bg-white/15" />
+                <span className="text-xs text-muted-dark">{quraPod.parentAssociation}</span>
+              </div>
+
+              <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-white sm:text-4xl">
+                {quraPod.heroHeadline}
+              </h3>
+
+              <p className="mt-4 text-base leading-relaxed text-muted-dark">
+                {quraPod.summary}
               </p>
-              <div className="mt-4">
+
+              <ul className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                {quraPod.features.map((feat) => (
+                  <li key={feat} className="py-3 text-sm text-muted-dark">
+                    {feat}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                <Link
+                  href={quraPod.href}
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+                >
+                  <span>Explore QurA-Pod</span>
+                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+                </Link>
                 <Image
-                  src={section.quraLogoLightSrc}
+                  src={section.quraLogoDarkSrc}
                   alt={section.quraLogoAlt}
-                  width={260}
-                  height={72}
-                  className="h-12 w-auto object-contain sm:h-14"
+                  width={104}
+                  height={28}
+                  className="h-5 w-auto object-contain opacity-90"
                 />
               </div>
-              <h2 className="mt-4 font-heading text-2xl font-bold text-charcoal sm:text-3xl">
-                {section.heading}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-muted-light">
-                {quraParent?.summary ?? section.description}
-              </p>
             </div>
 
-            <div className="shrink-0">
-              <Link
-                href={quraParent?.href ?? '/qura'}
-                className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 font-heading text-sm font-semibold text-white transition-colors duration-200 hover:bg-electric"
-              >
-                <span>{section.exploreParentLabel}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+            <div className="lg:col-span-7">
+              <PodVisualShowcase visuals={section.podVisuals} />
             </div>
           </div>
         </div>
+      )}
 
-        {/* Asymmetric Dual Sub-Products: QurA-Pod vs QurA-Connect */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-12">
-          {quraPod && (
-            <article className="flex flex-col justify-between rounded-2xl border border-pod-accent/40 bg-navy p-7 text-white shadow-lg lg:col-span-7 sm:p-9">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-pod-accent/40 bg-navy-elevated px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-pod-accent">
-                    <Box className="h-3.5 w-3.5" />
-                    {quraPod.name}
-                  </span>
-                  <span className="font-mono text-[11px] text-muted-dark">
-                    {quraPod.parentAssociation}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 font-heading text-2xl font-bold leading-snug text-white sm:text-3xl">
-                  {quraPod.heroHeadline}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-dark sm:text-base">
-                  {quraPod.summary}
-                </p>
-
-                <ul className="mt-6 grid gap-2.5 border-t border-graphite-border pt-5 sm:grid-cols-3">
-                  {quraPod.features.map((feat) => (
-                    <li
-                      key={feat}
-                      className="rounded-lg border border-graphite-border/70 bg-navy-elevated/70 p-3 text-xs leading-relaxed text-muted-dark"
-                    >
-                      {feat}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-7 flex items-center justify-between border-t border-graphite-border pt-5">
-                <div className="flex items-center gap-2.5">
+      {/* Product 2: QurA-Connect Clean Clinical SaaS & Real Product UI Showcase */}
+      {quraConnect && (
+        <div className="border-b border-charcoal/[0.08] bg-surface-light py-16 text-charcoal sm:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            {/* Real anonymized clinical product UI */}
+            <div className="order-2 lg:order-1 lg:col-span-7">
+              <div className="relative">
+                <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite shadow-[0_12px_36px_rgba(11,22,48,0.08)]">
                   <Image
-                    src={section.quraLogoDarkSrc}
-                    alt={section.quraLogoAlt}
-                    width={98}
-                    height={28}
-                    className="h-5 w-auto object-contain opacity-90"
+                    src={section.connectVisuals.primaryUiSrc}
+                    alt={section.connectVisuals.primaryUiAlt}
+                    width={1280}
+                    height={720}
+                    loading="eager"
+                    className="h-auto w-full object-cover"
                   />
                 </div>
-                <Link
-                  href={quraPod.href}
-                  className="inline-flex items-center gap-2 rounded-lg bg-pod-accent px-4 py-2.5 font-heading text-sm font-semibold text-navy transition-opacity duration-200 hover:opacity-90"
-                >
-                  <span>Explore QurA-Pod</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </article>
-          )}
-
-          {quraConnect && (
-            <article className="flex flex-col justify-between rounded-2xl border border-connect-accent/30 bg-surface-light p-7 text-charcoal shadow-sm lg:col-span-5 sm:p-9">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-connect-accent-soft px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-connect-accent">
-                    <Network className="h-3.5 w-3.5" />
-                    {quraConnect.name}
-                  </span>
+                <div className="mt-4 overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite shadow-[0_8px_24px_rgba(11,22,48,0.06)] sm:ml-auto sm:w-4/5 lg:-mt-16 lg:mr-4 lg:w-3/4">
+                  <Image
+                    src={section.connectVisuals.secondaryUiSrc}
+                    alt={section.connectVisuals.secondaryUiAlt}
+                    width={1280}
+                    height={720}
+                    loading="eager"
+                    className="h-auto w-full object-cover"
+                  />
                 </div>
-                <p className="mt-2 font-mono text-[11px] text-muted-light">
-                  {quraConnect.parentAssociation}
-                </p>
+              </div>
+            </div>
 
-                <h3 className="mt-4 font-heading text-2xl font-bold leading-snug text-charcoal">
-                  {quraConnect.heroHeadline}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
-                  {quraConnect.summary}
-                </p>
-
-                <ul className="mt-6 space-y-2.5 border-t border-surface-border-light pt-5">
-                  {quraConnect.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5 text-sm text-charcoal">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-connect-accent" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="order-1 lg:order-2 lg:col-span-5">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs text-connect-accent">{quraConnect.name}</span>
+                <span className="h-3 w-px bg-charcoal/15" />
+                <span className="text-xs text-muted-light">{quraConnect.parentAssociation}</span>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t border-surface-border-light pt-5">
+              <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
+                {quraConnect.heroHeadline}
+              </h3>
+
+              <p className="mt-4 text-base leading-relaxed text-muted-light">
+                {quraConnect.summary}
+              </p>
+
+              <ul className="mt-6 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+                {quraConnect.features.map((feat) => (
+                  <li key={feat} className="py-3 text-sm text-charcoal">
+                    {feat}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                <Link
+                  href={quraConnect.href}
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-connect-accent px-5 font-heading text-sm font-medium text-white transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                >
+                  <span>Explore QurA-Connect</span>
+                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+                </Link>
                 <Image
                   src={section.quraLogoLightSrc}
                   alt={section.quraLogoAlt}
-                  width={98}
+                  width={104}
                   height={28}
-                  className="h-5 w-auto object-contain opacity-85"
+                  className="h-5 w-auto object-contain opacity-90"
                 />
-                <Link
-                  href={quraConnect.href}
-                  className="inline-flex items-center gap-2 rounded-lg bg-connect-accent px-4 py-2.5 font-heading text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-90"
-                >
-                  <span>Explore QurA-Connect</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
               </div>
-            </article>
-          )}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

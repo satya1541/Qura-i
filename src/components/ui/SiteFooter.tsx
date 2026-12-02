@@ -8,53 +8,42 @@ interface SiteFooterProps {
 }
 
 /**
- * Corporate footer matching PRD §6.2 Section 9:
- * Company information, Product links, Thynx Labs, Contact details,
- * Social media, Privacy policy, Terms and conditions, Copyright.
+ * Corporate footer matching PRD §6.2 Section 9 with quiet hairline structure.
  */
 export function SiteFooter({ site }: SiteFooterProps) {
   return (
-    <footer className="border-t border-graphite-border bg-navy text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="border-t border-white/[0.08] bg-navy text-white">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Company information */}
           <div className="lg:col-span-4">
-            <div className="inline-flex rounded-lg border border-graphite-border/40 bg-surface-light px-3.5 py-2 shadow-sm">
+            <div className="inline-flex rounded-lg bg-surface-light px-3.5 py-2">
               <Image
                 src={site.company.logoDarkSrc}
                 alt={site.company.logoDarkAlt}
                 width={152}
                 height={34}
-                className="h-7 w-auto object-contain"
+                className="h-6 w-auto object-contain"
               />
             </div>
-            <p className="mt-4 font-heading text-sm font-semibold text-white">
+            <p className="mt-4 font-heading text-sm font-medium text-white">
               {site.company.legalName}
             </p>
             <p className="mt-1 text-sm text-muted-dark">{site.company.tagline}</p>
-            <div className="mt-4 space-y-2 text-xs text-muted-dark">
-              <div>
-                <span className="font-mono uppercase tracking-wider text-pod-accent">
-                  Registered Office
-                </span>
-                <div className="mt-1">
-                  <PlaceholderBadge variant="dark" label={site.company.address} />
-                </div>
-              </div>
+            <div className="mt-4">
+              <PlaceholderBadge variant="dark" label={site.company.address} />
             </div>
           </div>
 
           {/* Product links */}
           <div className="lg:col-span-2">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-muted-dark">
-              Products
-            </h2>
+            <h2 className="text-xs font-medium text-muted-dark">Products</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {site.footer.productLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-muted-dark transition-colors duration-200 hover:text-white"
+                    className="text-muted-dark transition-colors duration-150 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -65,7 +54,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
 
           {/* Thynx Labs & Company */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-muted-dark">
+            <h2 className="text-xs font-medium text-muted-dark">
               Thynx Labs &amp; Company
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -73,7 +62,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-muted-dark transition-colors duration-200 hover:text-white"
+                    className="text-muted-dark transition-colors duration-150 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -84,10 +73,8 @@ export function SiteFooter({ site }: SiteFooterProps) {
 
           {/* Contact & Social Media */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-muted-dark">
-              Contact &amp; Social
-            </h2>
-            <div className="mt-4 space-y-2.5 text-xs">
+            <h2 className="text-xs font-medium text-muted-dark">Contact &amp; Social</h2>
+            <div className="mt-4 space-y-2 text-xs">
               <div>
                 <PlaceholderBadge variant="dark" label={site.company.email} />
               </div>
@@ -97,9 +84,9 @@ export function SiteFooter({ site }: SiteFooterProps) {
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center font-heading text-sm font-semibold text-electric hover:text-electric-hover"
+                  className="inline-flex items-center font-heading text-sm font-medium text-white transition-colors duration-150 hover:text-pod-accent"
                 >
-                  Open Enquiry Page →
+                  Open enquiry form →
                 </Link>
               </div>
             </div>
@@ -109,7 +96,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
                 <li key={social.label}>
                   <Link
                     href={social.href}
-                    className="inline-block rounded border border-graphite-border px-2.5 py-1 font-mono text-[11px] text-muted-dark hover:border-electric hover:text-white"
+                    className="inline-block rounded border border-white/10 px-2.5 py-1 font-mono text-[11px] text-muted-dark transition-colors duration-150 hover:border-white/25 hover:text-white"
                   >
                     {social.label}
                   </Link>
@@ -119,15 +106,14 @@ export function SiteFooter({ site }: SiteFooterProps) {
           </div>
         </div>
 
-        {/* Bottom bar: Privacy Policy, Terms & Conditions, Copyright */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-graphite-border pt-6 text-xs text-muted-dark sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-muted-dark sm:flex-row sm:items-center">
           <p>{site.company.copyright}</p>
           <div className="flex flex-wrap items-center gap-6">
             {site.footer.legalLinks.map((legal) => (
               <Link
                 key={legal.href}
                 href={legal.href}
-                className="transition-colors duration-200 hover:text-white"
+                className="transition-colors duration-150 hover:text-white"
               >
                 {legal.label}
               </Link>

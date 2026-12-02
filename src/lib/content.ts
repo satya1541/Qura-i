@@ -56,6 +56,7 @@ export const HomeContentSchema = z.object({
     conceptCaption: z.string(),
     posterSrc: z.string(),
     posterAlt: z.string(),
+    backdropWordmark: z.string(),
   }),
   recognitionSection: z.object({
     eyebrow: z.string(),
@@ -72,12 +73,28 @@ export const HomeContentSchema = z.object({
     quraLogoDarkSrc: z.string(),
     quraLogoAlt: z.string(),
     exploreParentLabel: z.string(),
+    podVisuals: z.object({
+      exteriorSrc: z.string(),
+      exteriorAlt: z.string(),
+      interiorSrc: z.string(),
+      interiorAlt: z.string(),
+      explodedSrc: z.string(),
+      explodedAlt: z.string(),
+    }),
+    connectVisuals: z.object({
+      primaryUiSrc: z.string(),
+      primaryUiAlt: z.string(),
+      secondaryUiSrc: z.string(),
+      secondaryUiAlt: z.string(),
+    }),
   }),
   labsSection: z.object({
     eyebrow: z.string(),
     heading: z.string(),
     description: z.string(),
     divisionBadge: z.string(),
+    visualSrc: z.string(),
+    visualAlt: z.string(),
     cta: LinkSchema,
   }),
   technologySection: z.object({
@@ -186,11 +203,129 @@ export const PostFrontmatterSchema = z.object({
   seoDescription: z.string(),
 });
 
+export const QuraPodPageSchema = z.object({
+  seo: z.object({ title: z.string(), description: z.string() }),
+  parentAssociation: z.string(),
+  conceptCaption: z.string(),
+  hero: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    primaryCta: LinkSchema,
+    secondaryCta: LinkSchema,
+  }),
+  scrollStages: z.array(
+    z.object({
+      id: z.string(),
+      step: z.string(),
+      title: z.string(),
+      summary: z.string(),
+      posterSrc: z.string(),
+      posterAlt: z.string(),
+      theme: z.enum(['dark', 'light']),
+    }),
+  ),
+  overview: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    body: z.string(),
+    highlights: z.array(z.object({ label: z.string(), value: z.string() })),
+  }),
+  containerInfra: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    visualSrc: z.string(),
+    visualAlt: z.string(),
+    points: z.array(z.string()),
+  }),
+  visualizationGallery: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    items: z.array(
+      z.object({
+        title: z.string(),
+        caption: z.string(),
+        src: z.string(),
+        alt: z.string(),
+      }),
+    ),
+  }),
+  orbitSection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    posterSrc: z.string(),
+    posterAlt: z.string(),
+  }),
+  equipmentSection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    hardwarePhotos: z.array(
+      z.object({ title: z.string(), caption: z.string(), src: z.string(), alt: z.string() }),
+    ),
+    items: z.array(
+      z.object({ zone: z.string(), equipment: z.string(), status: z.string() }),
+    ),
+  }),
+  workflowSection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    steps: z.array(z.object({ step: z.string(), title: z.string(), detail: z.string() })),
+    screens: z.array(z.object({ src: z.string(), alt: z.string(), label: z.string() })),
+  }),
+  edgeAiSection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    visualSrc: z.string(),
+    visualAlt: z.string(),
+  }),
+  connectivitySection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    layers: z.array(z.object({ layer: z.string(), detail: z.string() })),
+  }),
+  deploymentScenarios: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    scenarios: z.array(z.object({ title: z.string(), detail: z.string() })),
+  }),
+  specificationsSection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    rows: z.array(z.object({ parameter: z.string(), value: z.string() })),
+    brochure: z.object({
+      label: z.string(),
+      available: z.boolean(),
+      href: z.string(),
+      unavailableNote: z.string(),
+    }),
+  }),
+  institutionalSection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    points: z.array(z.string()),
+  }),
+  enquirySection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    privacyNote: z.string(),
+  }),
+});
+
 export type SiteContent = z.infer<typeof SiteContentSchema>;
 export type HomeContent = z.infer<typeof HomeContentSchema>;
 export type ProductContent = z.infer<typeof ProductSchema>;
 export type ServiceContent = z.infer<typeof ServiceSchema>;
 export type RecognitionContent = z.infer<typeof RecognitionSchema>;
+export type QuraPodContent = z.infer<typeof QuraPodPageSchema>;
 export type InsightPost = z.infer<typeof PostFrontmatterSchema> & {
   slug: string;
   body: string;
@@ -212,6 +347,10 @@ export function getHomeContent(): HomeContent {
 
 export function getProductsContent(): ProductContent[] {
   return readJsonFile('products.json', z.array(ProductSchema));
+}
+
+export function getQuraPodContent(): QuraPodContent {
+  return readJsonFile('qura-pod.json', QuraPodPageSchema);
 }
 
 export function getServicesContent(): ServiceContent[] {

@@ -7,7 +7,8 @@ interface PlaceholderBadgeProps {
 }
 
 /**
- * Visible placeholder pill for missing owner-supplied facts (Spec Ground Rule #2).
+ * Quiet inline mono marker for missing owner-supplied facts (Spec Ground Rule #2).
+ * Follows unslop rules: hairline border at ~8% ink opacity, no glowing pills.
  */
 export function PlaceholderBadge({
   label = '[OWNER TO SUPPLY]',
@@ -16,12 +17,12 @@ export function PlaceholderBadge({
 }: PlaceholderBadgeProps) {
   const surfaceClasses =
     variant === 'dark'
-      ? 'border-graphite-border bg-navy-elevated text-muted-dark'
-      : 'border-surface-border-light bg-offwhite text-muted-light';
+      ? 'border-white/10 bg-navy-elevated/60 text-muted-dark'
+      : 'border-charcoal/10 bg-offwhite text-muted-light';
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-xs font-medium tracking-tight ${surfaceClasses}`}
+      className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[11px] font-normal tracking-normal ${surfaceClasses}`}
     >
       <span>{label}</span>
       {children}

@@ -4,6 +4,7 @@ import {
   getHomeContent,
   getInsightPosts,
   getProductsContent,
+  getQuraPodContent,
   getRecognitionsContent,
   getServicesContent,
   getSiteContent,
@@ -28,12 +29,13 @@ function main() {
   const site = getSiteContent();
   const home = getHomeContent();
   const products = getProductsContent();
+  const quraPod = getQuraPodContent();
   const services = getServicesContent();
   const recognitions = getRecognitionsContent();
   const posts = getInsightPosts();
 
   console.log(
-    `Content valid: site (${site.navigation.length} nav), home (${home.technologySection.capabilities.length} tech caps), products (${products.length}), services (${services.length}), recognitions (${recognitions.length}), posts (${posts.length})`,
+    `Content valid: site (${site.navigation.length} nav), home (${home.technologySection.capabilities.length} tech caps), products (${products.length}), qura-pod (${quraPod.scrollStages.length} stages), services (${services.length}), recognitions (${recognitions.length}), posts (${posts.length})`,
   );
 
   if (services.length !== 12) {

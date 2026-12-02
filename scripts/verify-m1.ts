@@ -117,6 +117,14 @@ async function main() {
     });
 
     await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-1440-hero.png') });
+    // Scroll down gently to load any scrolled states cleanly before fullPage screenshot
+    await page.evaluate(async () => {
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(200);
     await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-1440-full.png'), fullPage: true });
     await desktopContext.close();
 
@@ -139,6 +147,11 @@ async function main() {
     }));
 
     await mobilePage.screenshot({ path: path.join(SHOT_DIR, 'mobile-390-hero.png') });
+    await mobilePage.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await mobilePage.waitForLoadState('networkidle');
+    await mobilePage.waitForTimeout(400);
+    await mobilePage.evaluate(() => window.scrollTo(0, 0));
+    await mobilePage.waitForTimeout(200);
     await mobilePage.screenshot({ path: path.join(SHOT_DIR, 'mobile-390-full.png'), fullPage: true });
     await mobileContext.close();
 

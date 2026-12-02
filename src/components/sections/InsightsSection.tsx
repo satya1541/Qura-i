@@ -9,61 +9,54 @@ interface InsightsSectionProps {
 }
 
 /**
- * Homepage Section 7: Insights rendered dynamically from /content/insights/*.mdx.
+ * Homepage Section 7: Editorial journal rows read from /content/insights/*.mdx.
  */
 export function InsightsSection({ section, posts }: InsightsSectionProps) {
   return (
-    <section className="bg-offwhite py-16 sm:py-20">
+    <section className="bg-offwhite py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric">
-              {section.eyebrow}
-            </p>
-            <h2 className="mt-2 font-heading text-2xl font-bold text-charcoal sm:text-3xl">
+          <div className="max-w-xl">
+            <p className="text-xs font-medium text-electric">{section.eyebrow}</p>
+            <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
               {section.heading}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+            <p className="mt-2 text-sm text-muted-light sm:text-base">
               {section.description}
             </p>
           </div>
           <Link
             href={section.cta.href}
-            className="inline-flex shrink-0 items-center gap-2 font-heading text-sm font-semibold text-electric hover:text-electric-hover"
+            className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-electric transition-colors duration-150 hover:text-charcoal"
           >
             <span>{section.cta.label}</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
           {posts.map((post) => (
             <article
               key={post.slug}
-              className="flex flex-col justify-between rounded-2xl border border-surface-border-light bg-surface-light p-6"
+              className="grid items-baseline gap-3 py-6 sm:grid-cols-12 sm:gap-6"
             >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded bg-electric-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-electric">
-                    {post.category}
-                  </span>
-                  <time
-                    dateTime={post.date}
-                    className="font-mono text-xs text-muted-light"
-                  >
-                    {post.date}
-                  </time>
-                </div>
-
-                <h3 className="mt-4 font-heading text-xl font-bold text-charcoal">
-                  {post.title}
+              <div className="flex items-center gap-3 sm:col-span-3">
+                <time dateTime={post.date} className="font-mono text-xs tabular-nums text-muted-light">
+                  {post.date}
+                </time>
+                <span className="text-xs font-medium text-electric">{post.category}</span>
+              </div>
+              <div className="sm:col-span-6">
+                <h3 className="font-heading text-lg font-medium text-charcoal">
+                  <Link href="/insights" className="hover:text-electric">
+                    {post.title}
+                  </Link>
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-light">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-light">
                   {post.summary}
                 </p>
               </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-surface-border-light pt-4">
+              <div className="flex flex-col items-start gap-2 sm:col-span-3 sm:items-end">
                 <span className="text-xs text-muted-light">{post.author}</span>
                 {post.draft && <PlaceholderBadge label="[OWNER TO SUPPLY]" />}
               </div>

@@ -1,132 +1,149 @@
 {
   "hero": {
     "tagline": "Building Intelligence. Engineering the Future.",
-    "heading": "Intelligent Healthcare Infrastructure & Deep-Tech Product Engineering.",
-    "description": "Thynx AI Private Limited builds QurA-I, uniting modular healthcare infrastructure and clinical SaaS workflows, alongside Thynx Labs for IoT, AIoT, embedded systems, and hardware engineering.",
+    "heading": "Healthcare infrastructure and intelligent hardware.",
+    "description": "Thynx AI Private Limited builds QurA-I for connected last-mile healthcare facilities and clinical SaaS workflows, alongside Thynx Labs for IoT, embedded, and PCB engineering.",
     "primaryCta": {
-      "label": "Explore Products",
+      "label": "Explore products",
       "href": "#products"
     },
     "secondaryCta": {
-      "label": "Work With Us",
+      "label": "Work with us",
       "href": "/labs"
     },
     "conceptCaption": "Concept visualisation — QurA-Pod modular assembly",
     "posterSrc": "/posters/home-hero.png",
-    "posterAlt": "Concept visualisation of the blue and white modular QurA-Pod container healthcare unit with solar roof, satellite dish, and power bay"
+    "posterAlt": "Concept visualisation of the blue and white modular QurA-Pod container healthcare unit with solar roof, satellite dish, and power bay",
+    "backdropWordmark": "THYNX AI"
   },
   "recognitionSection": {
-    "eyebrow": "Section 02 · Institutional Recognition",
-    "heading": "Verified Registrations & Ecosystem Affiliations",
-    "description": "Institutional credentials, certificates, and ecosystem registrations are displayed publicly only once verification records and logo usage authorizations are confirmed.",
-    "placeholderNotice": "[OWNER TO SUPPLY] — Verification documents, certificate numbers, and public display authorization pending for ecosystem registrations.",
+    "eyebrow": "Institutional recognition",
+    "heading": "Registrations and ecosystem affiliations",
+    "description": "Credentials and institutional seals appear as verified entries only once certificate metadata and display authorization are supplied.",
+    "placeholderNotice": "[OWNER TO SUPPLY] — Certificate IDs, verification documents, and public logo display authorization.",
     "cta": {
-      "label": "Recognition Registry",
+      "label": "Recognition registry",
       "href": "/recognition"
     }
   },
   "productsSection": {
-    "eyebrow": "Section 03 · Product Portfolio",
+    "eyebrow": "Product portfolio",
     "heading": "QurA-I — Healthcare Intelligence Platform",
-    "description": "Two purpose-built products anchored by a shared healthcare intelligence layer: physical last-mile infrastructure via QurA-Pod and software interoperability via QurA-Connect.",
+    "description": "One healthcare intelligence platform uniting modular physical sub-centre infrastructure and an integration-ready clinical software layer.",
     "quraLogoLightSrc": "/images/logos/qura-blue.png",
     "quraLogoDarkSrc": "/images/logos/qura-white.png",
     "quraLogoAlt": "QurA-I — Engineering Intelligent Solutions official logo",
-    "exploreParentLabel": "Explore QurA-I"
+    "exploreParentLabel": "Explore QurA-I",
+    "podVisuals": {
+      "exteriorSrc": "/images/generated/pod-hero-twilight.jpg",
+      "exteriorAlt": "Architectural concept render of the modular blue and white QurA-Pod container healthcare unit at dusk",
+      "interiorSrc": "/images/generated/pod-interior-studio.jpg",
+      "interiorAlt": "Clean architectural interior view of the modular consultation desk, clinical exam bed, monitor cart, and point-of-care diagnostics bay",
+      "explodedSrc": "/images/generated/pod-exploded-studio.jpg",
+      "explodedAlt": "Exploded architectural studio view separating solar array, roof deck, glass doors, power bay, and clinical interior"
+    },
+    "connectVisuals": {
+      "primaryUiSrc": "/images/product/qura-monitor-ui.png",
+      "primaryUiAlt": "QurA-I live patient monitor and ECG telemetry consultation interface",
+      "secondaryUiSrc": "/images/product/qura-dashboard-ui.png",
+      "secondaryUiAlt": "QurA-I multi-patient ward monitoring and risk trend dashboard"
+    }
   },
   "labsSection": {
-    "eyebrow": "Section 04 · Engineering Division",
+    "eyebrow": "Thynx Labs",
     "heading": "From Concept to Prototype to Product.",
     "description": "Your engineering partner for IoT, AIoT, embedded systems and next-generation hardware product development.",
-    "divisionBadge": "Thynx Labs — Engineering Division of Thynx AI Private Limited",
+    "divisionBadge": "Engineering division of Thynx AI Private Limited",
+    "visualSrc": "/images/generated/labs-edge-pcb.jpg",
+    "visualAlt": "Unbranded matte white and cyan edge compute unit mounted on a dark multilayer PCB board",
     "cta": {
       "label": "Discuss Your Project",
       "href": "/labs"
     }
   },
   "technologySection": {
-    "eyebrow": "Section 05 · Technology Capabilities",
-    "heading": "End-to-End Engineering Across Hardware, Edge AI & Cloud",
-    "description": "Core disciplines powering both ThynxAI products and client hardware engineering programmes.",
+    "eyebrow": "Technology capabilities",
+    "heading": "Disciplines spanning silicon, edge compute, and cloud",
+    "description": "Engineering capabilities actively powering QurA-I deployments and Thynx Labs client programmes.",
     "capabilities": [
       {
         "title": "Artificial Intelligence",
-        "summary": "Applied decision-support and workflow intelligence models engineered for operational reliability."
+        "summary": "Applied clinical decision-support and structured workflow models built for deterministic reliability."
       },
       {
         "title": "Hybrid AI",
-        "summary": "Coordinated on-device and cloud inference pipelines designed to operate smoothly even in constrained bandwidth settings."
+        "summary": "Coordinated on-device and cloud inference pipelines engineered to function across constrained bandwidth."
       },
       {
         "title": "Edge Computing",
-        "summary": "Compact local compute nodes handling telemetry capture, signal pre-processing, and resilient offline buffering."
+        "summary": "Compact local compute enclosures handling real-time signal capture, preprocessing, and offline buffering."
       },
       {
         "title": "IoT and AIoT",
-        "summary": "Connected sensor nodes, medical device telemetry interfaces, and industrial field gateways."
+        "summary": "Connected field telemetry nodes, medical peripheral bridges, and autonomous gateway hardware."
       },
       {
         "title": "Embedded Systems",
-        "summary": "Deterministic firmware, real-time OS integration, and board-level bring-up for production hardware."
+        "summary": "Board bring-up, RTOS and embedded Linux integration, and low-level peripheral drivers."
       },
       {
         "title": "Electronics Engineering",
-        "summary": "Schematic capture, multi-layer PCB layout, power architecture, and hardware validation."
+        "summary": "Schematic architecture, multilayer PCB layout, power distribution, and signal integrity validation."
       },
       {
         "title": "Cloud Technologies",
-        "summary": "Scalable API backbones, encrypted device telemetry ingestion, and browser-accessible clinical interfaces."
+        "summary": "Encrypted API ingestion, browser-accessible clinical interfaces, and resilient distributed storage."
       },
       {
         "title": "Product Engineering",
-        "summary": "Concept-to-production industrial engineering from enclosure mechanics to manufacturing readiness."
+        "summary": "End-to-end industrial engineering from enclosure mechanics through manufacturing readiness."
       }
     ]
   },
   "impactSection": {
-    "eyebrow": "Section 06 · Impact & Deployments",
-    "heading": "Milestones, Pilot Deployments & Case Studies",
-    "description": "All field outcomes, institutional partnerships, and engineering metrics published here are strictly sourced from verified owner records.",
+    "eyebrow": "Impact and deployments",
+    "heading": "Verified milestones, pilots, and case studies",
+    "description": "Published deployment metrics, pilot records, and institutional partnerships are sourced strictly from verified owner records.",
     "cards": [
       {
-        "category": "Product Milestones",
-        "title": "Platform & Hardware R&D",
+        "category": "Product milestones",
+        "title": "Platform and hardware R&D",
         "metric": "[OWNER TO SUPPLY]",
-        "detail": "Verified engineering milestones and release dates awaiting owner confirmation."
+        "detail": "Verified hardware and software milestone dates awaiting owner confirmation."
       },
       {
-        "category": "Pilot Deployments",
-        "title": "Last-Mile Facility Rollouts",
+        "category": "Pilot deployments",
+        "title": "Last-mile facility rollouts",
         "metric": "[OWNER TO SUPPLY]",
-        "detail": "Approved deployment locations, site counts, and operational metrics pending owner supply."
+        "detail": "Approved site counts, locations, and operational records pending owner supply."
       },
       {
         "category": "Partnerships",
-        "title": "Institutional & Clinical Collaborations",
+        "title": "Institutional collaborations",
         "metric": "[OWNER TO SUPPLY]",
-        "detail": "Authorized partner names and integration scopes awaiting signed display clearance."
+        "detail": "Authorized partner names and clinical programme scopes awaiting clearance."
       },
       {
-        "category": "Engineering Case Studies",
-        "title": "Thynx Labs Client Programmes",
+        "category": "Case studies",
+        "title": "Thynx Labs engineering programmes",
         "metric": "[OWNER TO SUPPLY]",
-        "detail": "Client-cleared IoT, PCB, and embedded hardware case studies to be linked."
+        "detail": "Client-cleared IoT, PCB, and embedded development outcomes to be linked."
       }
     ]
   },
   "insightsSection": {
-    "eyebrow": "Section 07 · Insights",
-    "heading": "Articles, Engineering Notes & Announcements",
-    "description": "Updates from the QurA-I healthcare platform and Thynx Labs hardware engineering division.",
+    "eyebrow": "Insights",
+    "heading": "Engineering notes and announcements",
+    "description": "Technical perspectives and company announcements from QurA-I and Thynx Labs.",
     "cta": {
-      "label": "Explore All Insights",
+      "label": "All insights",
       "href": "/insights"
     }
   },
   "closingSection": {
-    "eyebrow": "Section 08 · Start a Conversation",
+    "eyebrow": "Start a project",
     "heading": "Have an Idea? Let's Engineer It.",
-    "description": "Whether deploying modular healthcare infrastructure or taking connected hardware from PCB to production, our engineering team is ready to collaborate.",
+    "description": "Connect with Thynx AI Private Limited for QurA-Pod infrastructure deployments, QurA-Connect integrations, or Thynx Labs hardware engineering.",
     "cta": {
       "label": "Contact ThynxAI",
       "href": "/contact"

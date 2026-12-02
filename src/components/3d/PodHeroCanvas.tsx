@@ -105,7 +105,7 @@ export default function PodHeroCanvas({
       frameloop={frameloop}
       dpr={tier === 'high' ? [1, 1.75] : [1, 1.25]}
       shadows={tier === 'high'}
-      camera={{ position: [-5.8, 2.55, 6.8], fov: 37, near: 0.2, far: 60 }}
+      camera={{ position: [-4.6, 2.2, 7.6], fov: 35, near: 0.2, far: 60 }}
       gl={{
         antialias: true,
         alpha: true,

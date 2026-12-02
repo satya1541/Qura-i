@@ -1,9 +1,17 @@
 import type { Metadata } from 'next';
 import { getHomeContent, getPagesContent } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
+import { EditorialHero } from '@/components/ui/EditorialHero';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
-  return { title: pages.technology.seo.title, description: pages.technology.seo.description };
+  return buildPageMetadata({
+    title: pages.technology.seo.title,
+    description: pages.technology.seo.description,
+    path: '/technology',
+    ogImage: '/images/generated/tech-edge-rack.jpg',
+  });
 }
 
 export default function TechnologyPage() {
@@ -12,20 +20,17 @@ export default function TechnologyPage() {
 
   return (
     <article className="bg-offwhite text-charcoal">
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-pod-accent">{technology.eyebrow}</p>
-          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium text-white sm:text-5xl">
-            {technology.heading}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted-dark sm:text-lg">
-            {technology.description}
-          </p>
-        </div>
-      </section>
+      <EditorialHero
+        variant="dark"
+        visualSrc="/images/generated/tech-edge-rack.jpg"
+        visualAlt="Brushed aluminum and white-anodized edge-AI gateway module mounted on a cobalt multilayer PCB"
+        eyebrow={technology.eyebrow}
+        heading={technology.heading}
+        description={technology.description}
+      />
 
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08] px-4 sm:px-6 lg:px-8">
+        <RevealBlock className="mx-auto max-w-7xl divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08] px-4 sm:px-6 lg:px-8">
           {technologySection.capabilities.map((cap, idx) => (
             <div key={cap.title} className="grid gap-4 py-6 sm:grid-cols-12">
               <div className="flex items-baseline gap-3 sm:col-span-5">
@@ -37,7 +42,7 @@ export default function TechnologyPage() {
               <p className="text-base text-muted-light sm:col-span-7">{cap.summary}</p>
             </div>
           ))}
-        </div>
+        </RevealBlock>
       </section>
     </article>
   );

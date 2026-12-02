@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { QuraPodContent } from '@/lib/content';
 import { POD_CONFIG } from '@content/pod.config';
-import { resolveCapabilityTier, type CapabilityTier } from './capability-tier';
+import { useCapabilityTier } from './capability-tier';
 
 const LazyPodSequenceCanvas = dynamic(() => import('./PodSequenceCanvas'), {
   ssr: false,
@@ -28,7 +28,7 @@ export function PodSequenceStage({
   conceptCaption,
   hasCustomGlb,
 }: PodSequenceStageProps) {
-  const [tier, setTier] = useState<CapabilityTier | null>(null);
+  const tier = useCapabilityTier();
   const [canvasReady, setCanvasReady] = useState(false);
   const [activeStage, setActiveStage] = useState(0);
   const [forcedStage, setForcedStage] = useState<number | undefined>(undefined);
@@ -51,7 +51,6 @@ export function PodSequenceStage({
       if (params.get('poster') === '1') {
         setPosterCaptureMode(true);
       }
-      setTier(resolveCapabilityTier());
     });
     return () => window.cancelAnimationFrame(rafId);
   }, []);

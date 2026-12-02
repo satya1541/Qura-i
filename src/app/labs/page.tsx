@@ -1,15 +1,20 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getFormsContent, getHomeContent, getPromoContent, getServicesContent } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
 import { LabsPcbStage } from '@/components/3d/LabsPcbStage';
 import { LabsEnquiryForm } from '@/components/forms/LabsEnquiryForm';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Thynx Labs | IoT, PCB & Embedded Product Engineering — ThynxAI',
   description:
     'Thynx Labs is the engineering division of Thynx AI Private Limited for IoT, AIoT, PCB design, embedded systems, and hardware prototyping.',
-};
+  path: '/labs',
+  ogImage: '/images/generated/labs-edge-pcb.jpg',
+});
 
 /**
  * Thynx Labs landing page: 3D PCB Hero, dynamic promo slot, and 12 service category pages (PRD §8.1).
@@ -53,36 +58,51 @@ export default function LabsPage() {
 
             <div className="lg:col-span-7">
               <LabsPcbStage
-                posterSrc="/posters/labs-pcb.png"
-                posterAlt="Concept 3D PCB hardware assembly with mounted ThynxAI edge compute enclosure"
+                posterSrc="/images/generated/labs-edge-pcb.jpg"
+                posterAlt="Studio macro of the matte white and cyan ThynxAI edge compute enclosure mounted on a multilayer cobalt PCB"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Active Promo Slot read from content/promo.json (PRD §8.2) */}
+      {/* 2. Active Promo Slot read from content/promo.json paired with hardware studio visual */}
       {promo && (
         <section
           data-testid="labs-promo-slot"
-          className="border-b border-charcoal/[0.08] bg-surface-light py-12"
+          className="border-b border-charcoal/[0.08] bg-surface-light py-14"
         >
-          <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-            <div className="max-w-2xl">
+          <RevealBlock className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div className="lg:col-span-7">
               <span className="font-mono text-xs text-electric">Featured engineering programme</span>
-              <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
+              <h2 className="mt-1.5 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
                 {promo.heading}
               </h2>
-              <p className="mt-2 text-sm text-muted-light sm:text-base">{promo.supportingText}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-light sm:text-base">
+                {promo.supportingText}
+              </p>
+              <div className="mt-5">
+                <Link
+                  href={promo.ctaUrl}
+                  className="group inline-flex h-11 items-center gap-2 rounded-lg bg-navy px-5 font-heading text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-electric active:scale-[0.98]"
+                >
+                  <span>{promo.ctaLabel}</span>
+                  <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
-            <Link
-              href={promo.ctaUrl}
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-navy px-5 font-heading text-sm font-medium text-white hover:bg-electric"
-            >
-              <span>{promo.ctaLabel}</span>
-              <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-            </Link>
-          </div>
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-charcoal/10 bg-navy">
+                <Image
+                  src="/images/generated/tech-edge-rack.jpg"
+                  alt="Precision anodized ThynxAI edge-AI hardware gateway over multilayer PCB"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-right"
+                />
+              </div>
+            </div>
+          </RevealBlock>
         </section>
       )}
 

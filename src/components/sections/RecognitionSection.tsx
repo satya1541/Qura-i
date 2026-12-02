@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { HomeContent, RecognitionContent } from '@/lib/content';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 interface RecognitionSectionProps {
   section: HomeContent['recognitionSection'];
@@ -17,14 +18,17 @@ export function RecognitionSection({
   verifiedItems,
   allItems,
 }: RecognitionSectionProps) {
-  const displayList = verifiedItems.length > 0 ? verifiedItems : allItems;
+  const displayList =
+    verifiedItems.length > 0
+      ? verifiedItems
+      : allItems.filter((item) => item.verificationStatus === 'Pending');
 
   return (
     <section
       id="recognition"
       className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <RevealBlock className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
           <p className="text-xs font-medium text-pod-accent-text">{section.eyebrow}</p>
           <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
@@ -67,7 +71,7 @@ export function RecognitionSection({
             ))}
           </div>
         </div>
-      </div>
+      </RevealBlock>
     </section>
   );
 }

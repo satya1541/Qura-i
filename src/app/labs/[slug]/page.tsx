@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { getServicesContent } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
+import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 
 interface ServicePageProps {
@@ -17,7 +19,12 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const { slug } = await params;
   const service = getServicesContent().find((s) => s.slug === slug);
   if (!service) return { title: 'Thynx Labs Service' };
-  return { title: service.seo.title, description: service.seo.description };
+  return buildPageMetadata({
+    title: service.seo.title,
+    description: service.seo.description,
+    path: `/labs/${service.slug}`,
+    ogImage: '/images/generated/labs-edge-pcb.jpg',
+  });
 }
 
 export default async function LabsServiceDetailPage({ params }: ServicePageProps) {
@@ -27,27 +34,23 @@ export default async function LabsServiceDetailPage({ params }: ServicePageProps
 
   return (
     <article className="bg-offwhite text-charcoal">
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <EditorialHero
+        variant="dark"
+        visualSrc="/images/generated/labs-edge-pcb.jpg"
+        visualAlt="Matte white and cyan ThynxAI edge compute enclosure over multilayer PCB traces"
+        topSlot={
           <Link
             href="/labs"
-            className="inline-flex items-center gap-2 font-mono text-xs text-muted-dark hover:text-white"
+            className="inline-flex items-center gap-2 font-mono text-xs text-muted-dark transition-colors duration-150 hover:text-white"
           >
             <ArrowLeft strokeWidth={1.5} className="h-3.5 w-3.5" />
             <span>Back to Thynx Labs</span>
           </Link>
-
-          <p className="mt-6 font-mono text-xs text-pod-accent">
-            Thynx Labs · Engineering Division of Thynx AI Private Limited
-          </p>
-          <h1 className="mt-3 font-heading text-3xl font-medium text-white sm:text-5xl">
-            {service.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-dark sm:text-lg">
-            {service.description}
-          </p>
-        </div>
-      </section>
+        }
+        eyebrow="Thynx Labs · Engineering Division of Thynx AI Private Limited"
+        heading={service.title}
+        description={service.description}
+      />
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-5xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

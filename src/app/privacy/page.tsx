@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
 import { getPagesContent } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
-  return { title: pages.privacy.seo.title, description: pages.privacy.seo.description };
+  return buildPageMetadata({
+    title: pages.privacy.seo.title,
+    description: pages.privacy.seo.description,
+    path: '/privacy',
+  });
 }
 
 export default function PrivacyPage() {

@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 import { getPagesContent, getVerifiedRecognitions } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
+import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
-  return { title: pages.recognition.seo.title, description: pages.recognition.seo.description };
+  return buildPageMetadata({
+    title: pages.recognition.seo.title,
+    description: pages.recognition.seo.description,
+    path: '/recognition',
+  });
 }
 
 /**
@@ -17,17 +23,14 @@ export default function RecognitionPage() {
 
   return (
     <article className="bg-offwhite text-charcoal">
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-pod-accent">{recognition.eyebrow}</p>
-          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium text-white sm:text-5xl">
-            {recognition.heading}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted-dark sm:text-lg">
-            {recognition.description}
-          </p>
-        </div>
-      </section>
+      <EditorialHero
+        variant="dark"
+        visualSrc="/images/generated/insights-hero-studio.jpg"
+        visualAlt="Dark navy engineering bench with precision vernier caliper, technical drafting sheet, matte medical enclosure, and multilayer PCB"
+        eyebrow={recognition.eyebrow}
+        heading={recognition.heading}
+        description={recognition.description}
+      />
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -66,9 +66,31 @@ export default function PodOrbitCanvas({
   onFirstFrame,
 }: PodOrbitCanvasProps) {
   const dummyScrollRef = useRef(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isTabActive, setIsTabActive] = useState(true);
+
+  useEffect(() => {
+    const onVis = () => setIsTabActive(!document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+
+    const el = document.getElementById('pod-orbit-viewer');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) setIsVisible(entries[0].isIntersecting);
+      },
+      { rootMargin: '250px 0px', threshold: 0.02 },
+    );
+    if (el) observer.observe(el);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <Canvas
+      frameloop={isVisible && isTabActive ? 'always' : 'never'}
       dpr={tier === 'high' ? [1, 1.75] : [1, 1.25]}
       shadows={tier === 'high'}
       camera={{ position: [-5.4, 2.35, 6.8], fov: 37, near: 0.2, far: 60 }}

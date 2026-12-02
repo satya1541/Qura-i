@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { getInsightPosts } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 
 interface PostPageProps {
@@ -17,7 +18,11 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const { slug } = await params;
   const post = getInsightPosts().find((p) => p.slug === slug);
   if (!post) return { title: 'Insights | ThynxAI' };
-  return { title: post.seoTitle, description: post.seoDescription };
+  return buildPageMetadata({
+    title: post.seoTitle,
+    description: post.seoDescription,
+    path: `/insights/${post.slug}`,
+  });
 }
 
 export default async function InsightArticlePage({ params }: PostPageProps) {

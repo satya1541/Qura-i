@@ -8,7 +8,7 @@ Every missing fact, unverified metric, legal copy, or external credential is log
 
 ## QurA-Pod (Needed by M2)
 - [ ] **Verified Dimensions & Container Type:** Exact exterior length/width/height, interior floor area (videos reference ~200 sq ft concept), ISO container specification, structural finish.
-- [ ] **Verified Modules & Equipment List:** Exact power/solar capacity, UPS/battery backup specs, satellite/connectivity hardware, HVAC/filtration, diagnostic analyzers, edge compute hardware specs, and any approved third-party device mentions.
+- [ ] **Verified Modules & Equipment List:** Exact power/solar capacity, UPS/battery backup specs, satellite/connectivity hardware, HVAC/filtration, diagnostic analyzers, edge compute hardware specs, and any approved third-party device mentions. (Note: `/qura/pod` Section 6 & 7 currently use studio hardware imagery `connect-hero-studio.jpg` / `tech-edge-rack.jpg` plus code-rendered `PodWorkflowMockups` until bespoke studio product photography / regenerated AI renders are supplied.)
 - [ ] **Deployment Scenarios & Technical Brochure:** Approved scenario copy + downloadable brochure PDF.
 - [ ] **3D `.glb` Model (`public/models/pod.glb`):** Optional Blender/CAD export (≤ 3 MB, Meshopt/WebP/KTX2 compressed) to replace the procedural container pod.
 

@@ -48,7 +48,10 @@ export function InsightsSection({ section, posts }: InsightsSectionProps) {
               </div>
               <div className="sm:col-span-6">
                 <h3 className="font-heading text-lg font-medium text-charcoal">
-                  <Link href="/insights" className="hover:text-electric">
+                  <Link
+                    href={`/insights/${post.slug}`}
+                    className="transition-colors duration-150 hover:text-electric"
+                  >
                     {post.title}
                   </Link>
                 </h3>

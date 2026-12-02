@@ -22,7 +22,7 @@ async function main() {
   });
 
   try {
-    // 1. Static Tier (?tier=static) -> 0 canvas elements + exact pre-3D JS gzipped budget
+    // 1. Static Tier (?tier=static) -> 0 video/canvas elements + exact pre-3D JS gzipped budget
     const staticContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const staticPage = await staticContext.newPage();
 
@@ -41,25 +41,31 @@ async function main() {
     });
 
     await staticPage.goto(`${BASE_URL}/?tier=static`, { waitUntil: 'networkidle' });
-    await staticPage.waitForTimeout(500);
+    await staticPage.waitForFunction(
+      () => document.querySelector('#hero-stage')?.getAttribute('data-tier') === 'static',
+      { timeout: 10000 },
+    );
     const staticMetrics = await staticPage.evaluate(() => ({
       canvasCount: document.querySelectorAll('canvas').length,
-      tier: document.querySelector('#hero-3d-viewport')?.getAttribute('data-tier'),
-      posterSrc: document.querySelector('#hero-3d-viewport img')?.getAttribute('src'),
-      posterComplete: (document.querySelector('#hero-3d-viewport img') as HTMLImageElement | null)?.complete ?? false,
-      posterNaturalWidth: (document.querySelector('#hero-3d-viewport img') as HTMLImageElement | null)?.naturalWidth ?? 0,
+      videoCount: document.querySelectorAll('#hero-stage video').length,
+      tier: document.querySelector('#hero-stage')?.getAttribute('data-tier'),
+      posterSrc: document.querySelector('#hero-stage img')?.getAttribute('src'),
+      posterComplete:
+        (document.querySelector('#hero-stage img') as HTMLImageElement | null)?.complete ?? false,
+      posterNaturalWidth:
+        (document.querySelector('#hero-stage img') as HTMLImageElement | null)?.naturalWidth ?? 0,
     }));
     await staticPage.screenshot({ path: path.join(SHOT_DIR, 'desktop-1440-static-tier.png') });
     await staticContext.close();
 
-    // 2. Desktop 1440x900 live 3D check
+    // 2. Desktop 1440x900 live Hero Video + LCP check
     const desktopContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await desktopContext.newPage();
 
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
     const badResponses: string[] = [];
-    let total3dPageJsGzipBytes = 0;
+    let homePageJsGzipBytes = 0;
 
     page.on('console', (msg) => {
       if (msg.type() === 'error') consoleErrors.push(msg.text());
@@ -70,7 +76,7 @@ async function main() {
       if (res.request().resourceType() === 'script' && res.status() === 200) {
         try {
           const buf = await res.body();
-          total3dPageJsGzipBytes += zlib.gzipSync(buf, { level: 9 }).length;
+          homePageJsGzipBytes += zlib.gzipSync(buf, { level: 9 }).length;
         } catch {
           // ignore
         }
@@ -82,7 +88,10 @@ async function main() {
       w.__LCP_ELEMENT__ = '';
       new PerformanceObserver((list) => {
         const entries = list.getEntries();
-        const last = entries[entries.length - 1] as PerformanceEntry & { element?: Element; startTime: number };
+        const last = entries[entries.length - 1] as PerformanceEntry & {
+          element?: Element;
+          startTime: number;
+        };
         if (last) {
           w.__LCP_ELEMENT__ = last.element?.tagName ?? 'UNKNOWN';
           w.__LCP_TIME__ = Math.round(last.startTime);
@@ -92,16 +101,16 @@ async function main() {
 
     await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
     await page.waitForFunction(
-      () => document.querySelector('#hero-3d-viewport')?.getAttribute('data-canvas-ready') === 'true',
+      () => document.querySelector('#hero-stage')?.getAttribute('data-video-ready') === 'true',
       { timeout: 20000 },
     );
-    await page.waitForTimeout(2400);
+    await page.waitForTimeout(1600);
 
     const desktopMetrics = await page.evaluate(() => {
       const overflowX = document.documentElement.scrollWidth > document.documentElement.clientWidth;
       const canvasCount = document.querySelectorAll('canvas').length;
+      const videoEl = document.querySelector('#hero-stage video') as HTMLVideoElement | null;
       const w = window as unknown as {
-        __QURA_3D_STATS__?: { triangles: number; calls: number; tier: string; hasCustomGlb: boolean };
         __LCP_ELEMENT__?: string;
         __LCP_TIME__?: number;
       };
@@ -109,7 +118,10 @@ async function main() {
       return {
         overflowX,
         canvasCount,
-        stats: w.__QURA_3D_STATS__,
+        videoCount: document.querySelectorAll('#hero-stage video').length,
+        videoReadyState: videoEl?.readyState ?? 0,
+        videoPaused: videoEl?.paused ?? true,
+        tier: document.querySelector('#hero-stage')?.getAttribute('data-tier'),
         lcpTag: w.__LCP_ELEMENT__,
         lcpTime: w.__LCP_TIME__,
         hasSri: /\bSRI\b/.test(bodyText),
@@ -117,10 +129,7 @@ async function main() {
     });
 
     await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-1440-hero.png') });
-    // Scroll down gently to load any scrolled states cleanly before fullPage screenshot
-    await page.evaluate(async () => {
-      window.scrollTo(0, document.body.scrollHeight);
-    });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(400);
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -128,23 +137,59 @@ async function main() {
     await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-1440-full.png'), fullPage: true });
     await desktopContext.close();
 
-    // 3. Mobile 390x844 check
+    // 3. 3D chunk delta check on /qura/pod
+    const pod3dContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const podPage = await pod3dContext.newPage();
+    let total3dPodJsGzipBytes = 0;
+    podPage.on('response', async (res) => {
+      if (res.request().resourceType() === 'script' && res.status() === 200) {
+        try {
+          const buf = await res.body();
+          total3dPodJsGzipBytes += zlib.gzipSync(buf, { level: 9 }).length;
+        } catch {
+          // ignore
+        }
+      }
+    });
+    await podPage.goto(`${BASE_URL}/qura/pod`, { waitUntil: 'networkidle' });
+    await podPage.waitForFunction(
+      () => document.querySelector('#pod-sequence-viewport')?.getAttribute('data-canvas-ready') === 'true',
+      { timeout: 20000 },
+    );
+    await podPage.waitForTimeout(600);
+    const pod3dStats = await podPage.evaluate(
+      () =>
+        (
+          window as unknown as {
+            __QURA_3D_STATS__?: { triangles: number; calls: number; tier: string };
+          }
+        ).__QURA_3D_STATS__,
+    );
+    await podPage.close();
+    await pod3dContext.close();
+
+    // 4. Mobile 390x844 check
     const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mobilePage = await mobileContext.newPage();
     await mobilePage.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
     await mobilePage.waitForFunction(
-      () => document.querySelector('#hero-3d-viewport')?.getAttribute('data-canvas-ready') === 'true',
+      () => document.querySelector('#hero-stage')?.getAttribute('data-video-ready') === 'true',
       { timeout: 20000 },
     );
-    await mobilePage.waitForTimeout(2400);
+    await mobilePage.waitForTimeout(1200);
 
-    const mobileMetrics = await mobilePage.evaluate(() => ({
-      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-      canvasCount: document.querySelectorAll('canvas').length,
-      stats: (window as unknown as { __QURA_3D_STATS__?: { triangles: number; calls: number; tier: string } }).__QURA_3D_STATS__,
-    }));
+    const mobileMetrics = await mobilePage.evaluate(() => {
+      const videoEl = document.querySelector('#hero-stage video') as HTMLVideoElement | null;
+      return {
+        overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+        videoCount: document.querySelectorAll('#hero-stage video').length,
+        videoReadyState: videoEl?.readyState ?? 0,
+        videoPaused: videoEl?.paused ?? true,
+        tier: document.querySelector('#hero-stage')?.getAttribute('data-tier'),
+      };
+    });
 
     await mobilePage.screenshot({ path: path.join(SHOT_DIR, 'mobile-390-hero.png') });
     await mobilePage.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -155,22 +200,31 @@ async function main() {
     await mobilePage.screenshot({ path: path.join(SHOT_DIR, 'mobile-390-full.png'), fullPage: true });
     await mobileContext.close();
 
-    // 4. Reduced Motion -> 0 canvas elements
+    // 5. Reduced Motion -> 0 video & 0 canvas elements
     const reducedContext = await browser.newContext({
       viewport: { width: 1440, height: 900 },
       reducedMotion: 'reduce',
     });
     const reducedPage = await reducedContext.newPage();
+    reducedPage.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    reducedPage.on('pageerror', (err) => pageErrors.push(String(err)));
     await reducedPage.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
-    await reducedPage.waitForTimeout(500);
+    await reducedPage.waitForFunction(
+      () => document.querySelector('#hero-stage')?.getAttribute('data-tier') === 'static',
+      { timeout: 10000 },
+    );
     const reducedMetrics = await reducedPage.evaluate(() => ({
       canvasCount: document.querySelectorAll('canvas').length,
-      tier: document.querySelector('#hero-3d-viewport')?.getAttribute('data-tier'),
+      videoCount: document.querySelectorAll('#hero-stage video').length,
+      tier: document.querySelector('#hero-stage')?.getAttribute('data-tier'),
     }));
     await reducedContext.close();
 
     const pre3dJsGzipKb = Number((pre3dJsGzipBytes / 1024).toFixed(2));
-    const threeDeltaGzipKb = Number(((total3dPageJsGzipBytes - pre3dJsGzipBytes) / 1024).toFixed(2));
+    const homeInteractiveJsGzipKb = Number((homePageJsGzipBytes / 1024).toFixed(2));
+    const threeDeltaGzipKb = Number(((total3dPodJsGzipBytes - pre3dJsGzipBytes) / 1024).toFixed(2));
 
     console.log(
       JSON.stringify(
@@ -178,9 +232,11 @@ async function main() {
           budgets: {
             pre3dJsRawKb: Number((pre3dJsRawBytes / 1024).toFixed(2)),
             pre3dJsGzipKb,
+            homeInteractiveJsGzipKb,
             threeDeltaGzipKb,
           },
           desktopMetrics,
+          pod3dStats,
           mobileMetrics,
           staticMetrics,
           reducedMetrics,
@@ -202,8 +258,14 @@ async function main() {
     if (desktopMetrics.lcpTag === 'CANVAS') {
       throw new Error('LCP element must not be the canvas.');
     }
-    if (staticMetrics.canvasCount !== 0 || reducedMetrics.canvasCount !== 0) {
-      throw new Error('Static tier or reduced motion mounted a canvas element.');
+    if (desktopMetrics.videoCount !== 1 || desktopMetrics.videoPaused || desktopMetrics.videoReadyState < 2) {
+      throw new Error('Hero film did not play cleanly on desktop.');
+    }
+    if (staticMetrics.canvasCount !== 0 || staticMetrics.videoCount !== 0) {
+      throw new Error('Static tier mounted a canvas or video element.');
+    }
+    if (reducedMetrics.canvasCount !== 0 || reducedMetrics.videoCount !== 0) {
+      throw new Error('Reduced motion mode mounted a canvas or video element.');
     }
     if (desktopMetrics.hasSri) {
       throw new Error('Disallowed SRI string rendered on homepage.');

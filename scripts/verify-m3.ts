@@ -94,6 +94,12 @@ async function main() {
       if (route === '/qura') {
         await page.screenshot({ path: path.join(SHOT_DIR, 'qura-1440.png') });
       }
+      if (route === '/technology') {
+        await page.screenshot({ path: path.join(SHOT_DIR, 'tech-1440.png') });
+      }
+      if (route === '/about') {
+        await page.screenshot({ path: path.join(SHOT_DIR, 'about-1440.png') });
+      }
     }
     await desktop.close();
 

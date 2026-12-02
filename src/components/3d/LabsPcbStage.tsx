@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { PCB_COMPONENTS } from './LabsPcbCanvas';
-import { resolveCapabilityTier, type CapabilityTier } from './capability-tier';
+import { PCB_COMPONENTS } from './pcb-components';
+import { useCapabilityTier } from './capability-tier';
 
 const LazyLabsPcbCanvas = dynamic(() => import('./LabsPcbCanvas'), {
   ssr: false,
@@ -20,19 +20,12 @@ interface LabsPcbStageProps {
  * Mounts zero WebGL canvas on Static tier or prefers-reduced-motion.
  */
 export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
-  const [tier, setTier] = useState<CapabilityTier | null>(null);
+  const tier = useCapabilityTier();
   const [canvasReady, setCanvasReady] = useState(false);
   const [activeComponentId, setActiveComponentId] = useState<string | null>(null);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef(0);
-
-  useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      setTier(resolveCapabilityTier());
-    });
-    return () => window.cancelAnimationFrame(rafId);
-  }, []);
 
   useEffect(() => {
     if (!tier || tier === 'static') return;
@@ -79,7 +72,7 @@ export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
         ref={stageRef}
         data-tier={tier ?? 'pending'}
         data-canvas-ready={canvasReady ? 'true' : 'false'}
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-navy-deep"
+        className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-navy"
         role="region"
         aria-label="Interactive 3D PCB hardware assembly with ThynxAI Edge Compute enclosure"
       >
@@ -108,16 +101,21 @@ export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
           />
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-white/10 bg-navy/85 px-4 py-2 text-xs text-muted-dark backdrop-blur-sm">
-          <span className="font-mono">
-            {activeDetail ? `${activeDetail.label}: ${activeDetail.detail}` : 'Hover or select a hardware block to inspect PCB components'}
-          </span>
-        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-navy via-transparent to-transparent"
+        />
       </div>
 
-      {/* Hover & keyboard focusable component selector strip */}
+      {/* Quiet inspection caption + hairline architectural component selector */}
+      <p className="font-mono text-xs text-pod-accent">
+        {activeDetail
+          ? `${activeDetail.label} — ${activeDetail.detail}`
+          : 'Select or focus a subsystem to inspect the PCB architecture'}
+      </p>
+
       <div
-        className="flex flex-wrap gap-2"
+        className="flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3"
         role="group"
         aria-label="PCB hardware components"
       >
@@ -131,10 +129,10 @@ export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
               onMouseLeave={() => setActiveComponentId(null)}
               onFocus={() => setActiveComponentId(comp.id)}
               onClick={() => setActiveComponentId((prev) => (prev === comp.id ? null : comp.id))}
-              className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors duration-150 ${
+              className={`rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors duration-150 ${
                 selected
-                  ? 'border-pod-accent bg-navy-elevated text-white'
-                  : 'border-white/10 bg-navy-elevated/40 text-muted-dark hover:border-white/25 hover:text-white'
+                  ? 'border-pod-accent bg-offwhite text-navy'
+                  : 'border-white/10 text-muted-dark hover:border-white/25 hover:text-white'
               }`}
             >
               {comp.label}

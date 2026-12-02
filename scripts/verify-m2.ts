@@ -45,8 +45,15 @@ async function main() {
     // Capture Stage 1 & scroll forward/backward to verify stage scrub
     await page.screenshot({ path: path.join(SHOT_DIR, 'pod-1440-stage1.png') });
 
-    await page.evaluate(() => window.scrollTo(0, 1280));
-    await page.waitForTimeout(1300);
+    await page.evaluate(() => {
+      const section = document.querySelector('#pod-sequence-viewport')?.parentElement;
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const scrollable = Math.max(1, rect.height - window.innerHeight);
+      window.scrollTo(0, top + scrollable * 0.42);
+    });
+    await page.waitForTimeout(1400);
     const stageMid = await page.locator('#pod-sequence-viewport').getAttribute('data-active-stage');
     await page.screenshot({ path: path.join(SHOT_DIR, 'pod-1440-exploded.png') });
 
@@ -67,6 +74,18 @@ async function main() {
     await page.waitForTimeout(400);
     const selectedAfterKey = await hotspotButtons.nth(2).getAttribute('aria-pressed');
     await page.screenshot({ path: path.join(SHOT_DIR, 'pod-1440-orbit.png') });
+
+    await page.locator('#pod-hardware').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(SHOT_DIR, 'pod-1440-hardware.png') });
+
+    await page.locator('#pod-workflow').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(SHOT_DIR, 'pod-1440-workflow.png') });
+
+    await page.locator('#deployment-enquiry').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(SHOT_DIR, 'pod-footer-curtain.png') });
 
     const brochureDisabled = await page.locator('[data-testid="brochure-download-btn"]').isDisabled();
     const specsText = await page.locator('[data-testid="pod-specs-table"]').innerText();
@@ -93,8 +112,15 @@ async function main() {
     // Static tier check -> 0 canvas elements & 4 stage posters rendered
     const staticCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const staticPage = await staticCtx.newPage();
+    staticPage.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(`static:${msg.text()}`);
+    });
+    staticPage.on('pageerror', (err) => pageErrors.push(`static:${String(err)}`));
     await staticPage.goto(`${BASE_URL}/qura/pod?tier=static`, { waitUntil: 'networkidle' });
-    await staticPage.waitForTimeout(400);
+    await staticPage.waitForFunction(
+      () => document.querySelectorAll('[data-stage-id]').length === 4,
+      { timeout: 10000 },
+    );
     const staticCanvasCount = await staticPage.locator('canvas').count();
     const staticStageCount = await staticPage.locator('[data-stage-id]').count();
     await staticCtx.close();

@@ -30,15 +30,18 @@ async function main() {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await context.newPage();
+  let page = await context.newPage();
 
   try {
-    page.on('console', (m) => {
-      if (m.type() === 'error') consoleErrors.push(m.text());
-    });
-    page.on('pageerror', (e) => {
-      pageErrors.push(String(e));
-    });
+    const attachListeners = (targetPage: typeof page) => {
+      targetPage.on('console', (m) => {
+        if (m.type() === 'error') consoleErrors.push(m.text());
+      });
+      targetPage.on('pageerror', (e) => {
+        pageErrors.push(String(e));
+      });
+    };
+    attachListeners(page);
 
     // 1. Test QurA-Pod failure validation + valid submission
     await page.goto(`${BASE_URL}/qura/pod`, { waitUntil: 'load' });
@@ -73,8 +76,12 @@ async function main() {
       () => (window as unknown as { __THYNX_EVENTS__?: unknown[] }).__THYNX_EVENTS__ ?? [],
     );
 
-    // 2. Test QurA-I Parent submission
+    // 2. Test QurA-I Parent submission (fresh tab after closing WebGL-heavy /qura/pod tab)
+    await page.close();
+    page = await context.newPage();
+    attachListeners(page);
     await page.goto(`${BASE_URL}/qura`, { waitUntil: 'load' });
+    await page.locator('#qura-name').scrollIntoViewIfNeeded();
     await page.locator('#qura-name').waitFor({ state: 'visible', timeout: 15000 });
     await page.waitForTimeout(500);
     await page.fill('#qura-name', 'Rohan Kulkarni');
@@ -111,6 +118,9 @@ async function main() {
     }
 
     // 4. Test 7-step Thynx Labs form on /labs (including .zip rejection + valid PDF upload + consent gate)
+    await page.close();
+    page = await context.newPage();
+    attachListeners(page);
     await page.goto(`${BASE_URL}/labs`, { waitUntil: 'load' });
     await page.locator('#labs-fullName').waitFor({ state: 'visible', timeout: 15000 });
     await page.waitForTimeout(500);
@@ -179,6 +189,9 @@ async function main() {
     await page.screenshot({ path: path.join(SHOT_DIR, 'labs-confirmation-desktop.png') });
 
     // 5. Test /contact query param preselection + responsive mobile overflow check
+    await page.close();
+    page = await context.newPage();
+    attachListeners(page);
     await page.goto(`${BASE_URL}/contact?product=labs&service=pcb-design-electronics-engineering`, {
       waitUntil: 'load',
     });

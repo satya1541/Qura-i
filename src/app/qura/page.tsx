@@ -2,69 +2,89 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getFormsContent, getQuraParentContent } from '@/lib/content';
+import { getFormsContent, getQuraParentContent, getSiteContent } from '@/lib/content';
+import { buildPageMetadata, getSiteBaseUrl } from '@/lib/seo';
+import { JsonLd } from '@/components/ui/JsonLd';
+import { EditorialHero } from '@/components/ui/EditorialHero';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = getQuraParentContent();
-  return { title: data.seo.title, description: data.seo.description };
+  return buildPageMetadata({
+    title: data.seo.title,
+    description: data.seo.description,
+    path: '/qura',
+  });
 }
 
 /**
  * QurA-I Parent Product Landing Page — all 12 sections per PRD §7.1.
  */
 export default function QuraParentPage() {
+  const site = getSiteContent();
   const data = getQuraParentContent();
   const forms = getFormsContent();
+  const baseUrl = getSiteBaseUrl();
 
   return (
     <article className="bg-offwhite text-charcoal">
+      <JsonLd
+        id="jsonld-qura"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'QurA-I',
+          description: data.seo.description,
+          url: `${baseUrl}/qura`,
+          brand: { '@type': 'Brand', name: site.company.name },
+          manufacturer: { '@type': 'Organization', name: site.company.legalName },
+          category: 'Healthcare Infrastructure & Clinical Technology Platform',
+        }}
+      />
       {/* 1. Hero and product introduction */}
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
+      <EditorialHero
+        variant="dark"
+        visualSrc="/images/generated/qura-platform-hero.jpg"
+        visualAlt="Studio architectural render uniting the modular QurA-Pod healthcare unit, edge telemetry compute box, and bedside clinical vital display"
+        topSlot={
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <Image
               src="/images/logos/qura-white.png"
               alt="QurA-I — Engineering Intelligent Solutions official logo"
               width={210}
               height={58}
-              className="h-10 w-auto object-contain"
+              className="h-9 w-auto object-contain"
             />
             <span className="font-mono text-xs text-pod-accent">{data.hero.eyebrow}</span>
           </div>
-
-          <div className="mt-10 grid items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h1 className="font-heading text-4xl font-medium leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-                {data.hero.heading}
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-dark sm:text-lg">
-                {data.hero.description}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <Link
-                href={data.hero.primaryCta.href}
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy transition-colors duration-150 hover:bg-white"
-              >
-                <span>{data.hero.primaryCta.label}</span>
-                <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-              </Link>
-              <Link
-                href={data.hero.secondaryCta.href}
-                className="inline-flex h-12 items-center rounded-lg border border-white/15 px-5 font-heading text-sm font-medium text-white transition-colors duration-150 hover:border-pod-accent"
-              >
-                {data.hero.secondaryCta.label}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        eyebrow="QurA-I Healthcare Platform"
+        heading={data.hero.heading}
+        description={data.hero.description}
+        actions={
+          <>
+            <Link
+              href={data.hero.primaryCta.href}
+              className="group inline-flex h-12 items-center gap-2 rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+            >
+              <span>{data.hero.primaryCta.label}</span>
+              <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href={data.hero.secondaryCta.href}
+              className="inline-flex h-12 items-center rounded-lg border border-white/15 bg-navy-elevated/50 px-5 font-heading text-sm font-medium text-white transition-colors duration-150 hover:border-pod-accent"
+            >
+              {data.hero.secondaryCta.label}
+            </Link>
+          </>
+        }
+      />
 
       {/* 2. Healthcare challenges addressed */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RevealBlock className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs text-electric">{data.challenges.eyebrow}</p>
           <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
             {data.challenges.heading}
@@ -82,12 +102,12 @@ export default function QuraParentPage() {
               </div>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* 3. QurA-I solution architecture */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <RevealBlock className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <p className="font-mono text-xs text-electric">{data.architecture.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
@@ -105,7 +125,7 @@ export default function QuraParentPage() {
               </div>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* 4. QurA-Pod introduction */}
@@ -239,7 +259,7 @@ export default function QuraParentPage() {
 
       {/* 9. Deployment models */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RevealBlock className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs text-electric">{data.deploymentModels.eyebrow}</p>
           <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
             {data.deploymentModels.heading}
@@ -254,7 +274,7 @@ export default function QuraParentPage() {
               </div>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* 10. Partnerships and integrations */}

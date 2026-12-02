@@ -12,7 +12,7 @@ interface PodVisualShowcaseProps {
 
 /**
  * Interactive architectural showcase switcher for QurA-Pod inside Section 3.
- * Blends studio images cleanly into their dark/light canvas without hard borders.
+ * Uses CSS ease fade transitions matching TOKENS.motion.easeCss with zero bundle overhead.
  */
 export function PodVisualShowcase({ visuals }: PodVisualShowcaseProps) {
   const [mode, setMode] = useState<PodViewMode>('exterior');
@@ -47,14 +47,17 @@ export function PodVisualShowcase({ visuals }: PodVisualShowcaseProps) {
           active.isLight ? 'bg-offwhite' : 'bg-navy'
         }`}
       >
-        <Image
-          src={active.src}
-          alt={active.alt}
-          fill
-          loading="eager"
-          sizes="(max-width: 1024px) 100vw, 60vw"
-          className="object-cover object-center"
-        />
+        <div key={mode} className="thynx-media-fade absolute inset-0">
+          <Image
+            src={active.src}
+            alt={active.alt}
+            fill
+            loading="eager"
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            className="object-cover object-center"
+          />
+        </div>
+
         {!active.isLight && (
           <div
             aria-hidden="true"
@@ -78,10 +81,8 @@ export function PodVisualShowcase({ visuals }: PodVisualShowcaseProps) {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setMode(key)}
-                className={`rounded-md px-3 py-1.5 font-mono text-xs transition-colors duration-150 ${
-                  selected
-                    ? 'bg-offwhite text-navy'
-                    : 'text-muted-dark hover:text-white'
+                className={`rounded-md px-3 py-1.5 font-mono text-xs transition-[background-color,color,transform] duration-150 active:scale-[0.98] ${
+                  selected ? 'bg-offwhite text-navy' : 'text-muted-dark hover:text-white'
                 }`}
               >
                 {views[key].label}
@@ -89,9 +90,7 @@ export function PodVisualShowcase({ visuals }: PodVisualShowcaseProps) {
             );
           })}
         </div>
-        <span className="font-mono text-xs text-muted-dark">
-          Concept visualisation
-        </span>
+        <span className="font-mono text-xs text-muted-dark">Concept visualisation</span>
       </div>
     </div>
   );

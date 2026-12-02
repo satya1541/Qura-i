@@ -23,17 +23,7 @@ async function main() {
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 
-    // 1. Homepage Hero Poster
-    await page.goto(`${BASE_URL}/?tier=high&instant=1&poster=1`, { waitUntil: 'networkidle' });
-    const homeViewport = page.locator('#hero-3d-viewport');
-    await homeViewport.waitFor({ state: 'visible', timeout: 15000 });
-    await page.waitForFunction(
-      () => document.querySelector('#hero-3d-viewport')?.getAttribute('data-canvas-ready') === 'true',
-      { timeout: 20000 },
-    );
-    await page.waitForTimeout(1000);
-    await homeViewport.screenshot({ path: path.join(outDir, 'home-hero.png') });
-    console.log('Generated poster: home-hero.png');
+    // Homepage hero poster (/posters/home-hero.jpg) is extracted directly from hero.mp4 via ffmpeg.
 
     // 2. QurA-Pod 4-stage posters
     for (let stage = 0; stage < 4; stage++) {

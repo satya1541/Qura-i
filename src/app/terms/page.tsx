@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
 import { getPagesContent } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
-  return { title: pages.terms.seo.title, description: pages.terms.seo.description };
+  return buildPageMetadata({
+    title: pages.terms.seo.title,
+    description: pages.terms.seo.description,
+    path: '/terms',
+  });
 }
 
 export default function TermsPage() {

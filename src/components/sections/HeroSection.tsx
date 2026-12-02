@@ -1,23 +1,20 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { HomeContent } from '@/lib/content';
-import { PodHeroStage } from '@/components/3d/PodHeroStage';
+import { HeroVideoStage } from './HeroVideoStage';
 
 interface HeroSectionProps {
   hero: HomeContent['hero'];
-  hasCustomGlb: boolean;
 }
 
 /**
- * Homepage Section 1: Full-bleed edge-to-edge Deep Navy 3D hero stage.
- * - Giant low-opacity architectural backdrop wordmark behind the 3D scene.
- * - Calm empty left zone for typography (weight 500, no pill badge, no glow).
- * - Immediate LCP typography + static poster fallback.
+ * Homepage Section 1: Full-bleed edge-to-edge Deep Navy hero with the QurA-Pod
+ * modular assembly film positioned unobstructed across the right visual stage.
  */
-export function HeroSection({ hero, hasCustomGlb }: HeroSectionProps) {
+export function HeroSection({ hero }: HeroSectionProps) {
   return (
-    <section className="relative min-h-[88vh] overflow-hidden bg-navy text-white">
-      {/* Subtle architectural backdrop wordmark (sanctum-gate / pinned-product style) */}
+    <section className="relative overflow-hidden bg-navy pt-20 text-white lg:min-h-[90vh] lg:pt-0">
+      {/* Subtle architectural backdrop wordmark */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-12 z-0 flex justify-center overflow-hidden select-none"
@@ -27,18 +24,24 @@ export function HeroSection({ hero, hasCustomGlb }: HeroSectionProps) {
         </span>
       </div>
 
-      {/* Desktop full-bleed 3D canvas layered seamlessly behind left text */}
-      <div className="relative h-[360px] w-full sm:h-[440px] lg:absolute lg:inset-0 lg:h-full">
-        <PodHeroStage
+      {/* Desktop full-bleed film canvas anchored to right 78%; uncropped top media band on mobile */}
+      <div className="relative aspect-[16/10] w-full sm:aspect-video lg:absolute lg:inset-y-0 lg:left-[22%] lg:right-0 lg:aspect-auto lg:w-auto">
+        <HeroVideoStage
+          videoSrc={hero.videoSrc}
           posterSrc={hero.posterSrc}
           posterAlt={hero.posterAlt}
           conceptCaption={hero.conceptCaption}
-          hasCustomGlb={hasCustomGlb}
         />
       </div>
 
-      {/* Left editorial text block sitting over calm deep navy space */}
-      <div className="pointer-events-none relative z-30 mx-auto flex max-w-7xl flex-col justify-between px-4 pb-12 pt-8 sm:px-6 lg:min-h-[88vh] lg:px-8 lg:pb-12 lg:pt-28">
+      {/* Single seamless left editorial feather scrim so daylight footage dissolves naturally into Deep Navy */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:absolute lg:inset-y-0 lg:left-0 lg:z-20 lg:block lg:w-[58%] lg:bg-gradient-to-r lg:from-navy lg:from-[34%] lg:via-navy/80 lg:via-[58%] lg:to-transparent"
+      />
+
+      {/* Left editorial text block sitting cleanly over calm deep navy space */}
+      <div className="pointer-events-none relative z-30 mx-auto flex max-w-7xl flex-col justify-between px-4 pb-10 pt-6 sm:px-6 lg:min-h-[90vh] lg:px-8 lg:pb-10 lg:pt-32">
         <div className="pointer-events-auto max-w-md">
           <p className="font-mono text-xs text-pod-accent">{hero.tagline}</p>
 
@@ -60,7 +63,7 @@ export function HeroSection({ hero, hasCustomGlb }: HeroSectionProps) {
             </Link>
             <Link
               href={hero.secondaryCta.href}
-              className="inline-flex h-12 items-center rounded-lg border border-white/15 bg-navy-elevated/50 px-5 font-heading text-sm font-medium text-white transition-colors duration-150 hover:border-white/30 hover:bg-navy-elevated"
+              className="inline-flex h-12 items-center rounded-lg border border-white/15 bg-navy-elevated/80 px-5 font-heading text-sm font-medium text-white transition-colors duration-150 hover:border-white/30 hover:bg-navy-elevated"
             >
               {hero.secondaryCta.label}
             </Link>

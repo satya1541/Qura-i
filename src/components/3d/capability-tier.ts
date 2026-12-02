@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { POD_CONFIG } from '@content/pod.config';
 
 export type CapabilityTier = 'high' | 'mid' | 'static';
@@ -21,6 +22,45 @@ interface NavigatorConnection {
 interface NavigatorWithCapabilities extends Navigator {
   connection?: NavigatorConnection;
   deviceMemory?: number;
+}
+
+let cachedGpuSupport: { supported: boolean; isIntegrated: boolean } | null = null;
+
+function probeGpuSupport(): { supported: boolean; isIntegrated: boolean } {
+  if (cachedGpuSupport) return cachedGpuSupport;
+  let gl: WebGL2RenderingContext | null = null;
+  const probeCanvas = document.createElement('canvas');
+  try {
+    gl = probeCanvas.getContext('webgl2', {
+      failIfMajorPerformanceCaveat: false,
+    });
+  } catch {
+    gl = null;
+  }
+
+  if (!gl) {
+    cachedGpuSupport = { supported: false, isIntegrated: false };
+    return cachedGpuSupport;
+  }
+
+  let rendererName = '';
+  try {
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    if (debugInfo) {
+      rendererName = String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) ?? '').toLowerCase();
+    }
+  } catch {
+    rendererName = '';
+  }
+
+  const loseContext = gl.getExtension('WEBGL_lose_context');
+  loseContext?.loseContext();
+
+  cachedGpuSupport = {
+    supported: true,
+    isIntegrated: /intel|uhd|iris|mali|adreno|apple gpu/i.test(rendererName),
+  };
+  return cachedGpuSupport;
 }
 
 /**
@@ -53,44 +93,34 @@ export function resolveCapabilityTier(): CapabilityTier {
     return 'static';
   }
 
-  let gl: WebGL2RenderingContext | null = null;
-  const probeCanvas = document.createElement('canvas');
-  try {
-    gl = probeCanvas.getContext('webgl2', {
-      failIfMajorPerformanceCaveat: false,
-    });
-  } catch {
-    gl = null;
-  }
-
-  if (!gl) {
+  const gpu = probeGpuSupport();
+  if (!gpu.supported) {
     return 'static';
   }
-
-  let rendererName = '';
-  try {
-    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-    if (debugInfo) {
-      rendererName = String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) ?? '').toLowerCase();
-    }
-  } catch {
-    rendererName = '';
-  }
-
-  const loseContext = gl.getExtension('WEBGL_lose_context');
-  loseContext?.loseContext();
 
   const isMobileViewport = window.innerWidth < 768;
   const isMobileUA = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
   const isLowCoreCount = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency < 4;
-  const isIntegrated = /intel|uhd|iris|mali|adreno|apple gpu/i.test(rendererName);
   const isLowMemory = typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4;
 
-  if (isMobileViewport || isMobileUA || isLowCoreCount || isLowMemory || (isIntegrated && isMobileViewport)) {
+  if (isMobileViewport || isMobileUA || isLowCoreCount || isLowMemory || (gpu.isIntegrated && isMobileViewport)) {
     return 'mid';
   }
 
   return 'high';
+}
+
+const subscribeNoop = () => () => {};
+
+/**
+ * Synchronous React 19 hydration-safe capability hook (no rAF race on static/reduced tiers).
+ */
+export function useCapabilityTier(): CapabilityTier | null {
+  return useSyncExternalStore(
+    subscribeNoop,
+    () => resolveCapabilityTier(),
+    () => null,
+  );
 }
 
 export function getHeroSceneAccessibleDescription(): string {

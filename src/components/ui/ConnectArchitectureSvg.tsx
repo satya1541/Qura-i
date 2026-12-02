@@ -27,7 +27,7 @@ export function ConnectArchitectureSvg({ nodes }: ConnectArchitectureSvgProps) {
         <svg
           viewBox="0 0 720 220"
           className="h-auto w-full min-w-[540px]"
-          role="img"
+          role="group"
           aria-label="QurA-Connect 2D API integration architecture diagram"
         >
           {/* Connecting flow paths */}

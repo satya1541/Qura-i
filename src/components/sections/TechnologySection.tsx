@@ -1,4 +1,5 @@
 import type { HomeContent } from '@/lib/content';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 interface TechnologySectionProps {
   section: HomeContent['technologySection'];
@@ -10,7 +11,7 @@ interface TechnologySectionProps {
 export function TechnologySection({ section }: TechnologySectionProps) {
   return (
     <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <RevealBlock className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
           <p className="text-xs font-medium text-electric">{section.eyebrow}</p>
           <h2 className="mt-2 font-heading text-2xl font-medium leading-tight text-charcoal sm:text-3xl">
@@ -41,7 +42,7 @@ export function TechnologySection({ section }: TechnologySectionProps) {
             </article>
           ))}
         </div>
-      </div>
+      </RevealBlock>
     </section>
   );
 }

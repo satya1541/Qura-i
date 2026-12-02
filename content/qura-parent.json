@@ -5,7 +5,7 @@
   },
   "hero": {
     "eyebrow": "Healthcare Intelligence Platform · Thynx AI Private Limited",
-    "heading": "QurA-I — Intelligent Healthcare Infrastructure.",
+    "heading": "QurA-I — Intelligent Healthcare Infrastructure",
     "description": "An integrated healthcare platform uniting modular physical clinical facilities (QurA-Pod) and non-disruptive provider integration software (QurA-Connect) around hybrid AI workflows.",
     "primaryCta": { "label": "Explore QurA-Pod", "href": "/qura/pod" },
     "secondaryCta": { "label": "Explore QurA-Connect", "href": "/qura/connect" }
@@ -55,8 +55,8 @@
     "eyebrow": "07 · Edge intelligence",
     "heading": "Dedicated compute inside every clinical node",
     "description": "Hardware-level telemetry bridges capture multiparameter monitor streams and diagnostic outputs reliably onto local compute enclosures.",
-    "visualSrc": "/images/product/hardware-edge-node.jpg",
-    "visualAlt": "Compact white and cyan ThynxAI ventilated edge compute unit"
+    "visualSrc": "/images/generated/tech-edge-rack.jpg",
+    "visualAlt": "Studio macro of brushed aluminum and white-cyan ThynxAI edge compute hardware gateway"
   },
   "workflows": {
     "eyebrow": "08 · Healthcare workflow capabilities",

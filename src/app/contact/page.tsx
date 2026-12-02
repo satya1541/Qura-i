@@ -5,12 +5,18 @@ import {
   getServicesContent,
   getSiteContent,
 } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
+import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { ContactEnquiryHub } from '@/components/forms/ContactEnquiryHub';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
-  return { title: pages.contact.seo.title, description: pages.contact.seo.description };
+  return buildPageMetadata({
+    title: pages.contact.seo.title,
+    description: pages.contact.seo.description,
+    path: '/contact',
+  });
 }
 
 type EnquiryTrack = 'labs' | 'qura-pod' | 'qura-connect' | 'qura';
@@ -37,17 +43,14 @@ export default async function ContactPage({
 
   return (
     <article className="bg-offwhite text-charcoal">
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-pod-accent">{contact.eyebrow}</p>
-          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium text-white sm:text-5xl">
-            {contact.heading}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted-dark sm:text-lg">
-            {contact.description}
-          </p>
-        </div>
-      </section>
+      <EditorialHero
+        variant="dark"
+        visualSrc="/images/generated/about-engineering-lab.jpg"
+        visualAlt="ThynxAI hardware and embedded systems prototyping laboratory bench at blue-hour lighting"
+        eyebrow={contact.eyebrow}
+        heading={contact.heading}
+        description={contact.description}
+      />
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

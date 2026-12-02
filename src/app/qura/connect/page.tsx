@@ -2,14 +2,22 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getFormsContent, getQuraConnectContent } from '@/lib/content';
+import { getFormsContent, getQuraConnectContent, getSiteContent } from '@/lib/content';
+import { buildPageMetadata, getSiteBaseUrl } from '@/lib/seo';
+import { JsonLd } from '@/components/ui/JsonLd';
+import { EditorialHero } from '@/components/ui/EditorialHero';
 import { ConnectArchitectureSvg } from '@/components/ui/ConnectArchitectureSvg';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = getQuraConnectContent();
-  return { title: data.seo.title, description: data.seo.description };
+  return buildPageMetadata({
+    title: data.seo.title,
+    description: data.seo.description,
+    path: '/qura/connect',
+    ogImage: '/images/product/qura-dashboard-ui.png',
+  });
 }
 
 /**
@@ -17,18 +25,37 @@ export async function generateMetadata(): Promise<Metadata> {
  * Visually distinct light/indigo product-led layout with ZERO 3D canvas.
  */
 export default function QuraConnectPage() {
+  const site = getSiteContent();
   const data = getQuraConnectContent();
   const forms = getFormsContent();
+  const baseUrl = getSiteBaseUrl();
 
   return (
     <article className="bg-surface-light text-charcoal">
+      <JsonLd
+        id="jsonld-qura-connect"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'QurA-Connect',
+          description: data.seo.description,
+          url: `${baseUrl}/qura/connect`,
+          image: `${baseUrl}/images/product/qura-dashboard-ui.png`,
+          brand: { '@type': 'Brand', name: site.company.name },
+          manufacturer: { '@type': 'Organization', name: site.company.legalName },
+          category: 'Clinical Healthcare SaaS & Operations Software',
+        }}
+      />
       {/* 1. Hero (light clinical SaaS aesthetic — deliberately distinct from QurA-Pod's dark hardware look) */}
-      <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-charcoal/[0.08] pb-5">
+      <EditorialHero
+        variant="light"
+        visualSrc="/images/generated/connect-hero-studio.jpg"
+        visualAlt="Brushed aluminum clinical workstation monitor beside a compact white and cyan ThynxAI edge bridge unit on a clean off-white clinical desk"
+        topSlot={
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/qura"
-              className="inline-flex items-center gap-3 text-xs text-muted-light hover:text-charcoal"
+              className="inline-flex items-center gap-3 text-xs text-muted-light transition-colors duration-150 hover:text-charcoal"
             >
               <Image
                 src="/images/logos/qura-blue.png"
@@ -42,34 +69,28 @@ export default function QuraConnectPage() {
             </Link>
             <span className="font-mono text-xs text-connect-accent">{data.hero.eyebrow}</span>
           </div>
-
-          <div className="mt-10 grid items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h1 className="font-heading text-4xl font-medium leading-[1.08] text-charcoal sm:text-5xl lg:text-6xl">
-                {data.hero.heading}
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-light sm:text-lg">
-                {data.hero.description}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <a
-                href={data.hero.primaryCta.href}
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-connect-accent px-5 font-heading text-sm font-medium text-white hover:opacity-90"
-              >
-                <span>{data.hero.primaryCta.label}</span>
-                <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-              </a>
-              <a
-                href={data.hero.secondaryCta.href}
-                className="inline-flex h-12 items-center rounded-lg border border-charcoal/15 bg-surface-light px-5 font-heading text-sm font-medium text-charcoal hover:border-connect-accent"
-              >
-                {data.hero.secondaryCta.label}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        eyebrow="Clinical SaaS & Interoperability"
+        heading={data.hero.heading}
+        description={data.hero.description}
+        actions={
+          <>
+            <a
+              href={data.hero.primaryCta.href}
+              className="group inline-flex h-12 items-center gap-2 rounded-lg bg-connect-accent px-5 font-heading text-sm font-medium text-white transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+            >
+              <span>{data.hero.primaryCta.label}</span>
+              <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href={data.hero.secondaryCta.href}
+              className="inline-flex h-12 items-center rounded-lg border border-charcoal/15 bg-surface-light px-5 font-heading text-sm font-medium text-charcoal transition-colors duration-150 hover:border-connect-accent"
+            >
+              {data.hero.secondaryCta.label}
+            </a>
+          </>
+        }
+      />
 
       {/* 2. SaaS ecosystem overview + real UI product screens */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">

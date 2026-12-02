@@ -54,6 +54,7 @@ export const HomeContentSchema = z.object({
     primaryCta: LinkSchema,
     secondaryCta: LinkSchema,
     conceptCaption: z.string(),
+    videoSrc: z.string(),
     posterSrc: z.string(),
     posterAlt: z.string(),
     backdropWordmark: z.string(),

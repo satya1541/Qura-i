@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { HomeContent, ProductContent } from '@/lib/content';
 import { PodVisualShowcase } from './PodVisualShowcase';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 interface ProductsSectionProps {
   section: HomeContent['productsSection'];
@@ -21,7 +22,7 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
   return (
     <section id="products" className="bg-offwhite">
       {/* QurA-I Parent Header Band */}
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <RevealBlock className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="text-xs font-medium text-electric">{section.eyebrow}</p>
@@ -44,14 +45,14 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
           <div className="lg:col-span-4 lg:text-right">
             <Link
               href={quraParent?.href ?? '/qura'}
-              className="inline-flex items-center gap-2 rounded-lg bg-charcoal px-5 py-3 font-heading text-sm font-medium text-white transition-colors duration-150 hover:bg-navy"
+              className="group inline-flex items-center gap-2 rounded-lg bg-charcoal px-5 py-3 font-heading text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-navy active:scale-[0.98]"
             >
               <span>{section.exploreParentLabel}</span>
-              <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+              <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
-      </div>
+      </RevealBlock>
 
       {/* Product 1: QurA-Pod Full-Width Architectural Dark Showcase */}
       {quraPod && (
@@ -112,24 +113,24 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
             {/* Real anonymized clinical product UI */}
             <div className="order-2 lg:order-1 lg:col-span-7">
               <div className="relative">
-                <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite shadow-[0_12px_36px_rgba(11,22,48,0.08)]">
+                <div className="group overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite shadow-[0_12px_36px_rgba(11,22,48,0.08)]">
                   <Image
                     src={section.connectVisuals.primaryUiSrc}
                     alt={section.connectVisuals.primaryUiAlt}
                     width={1280}
                     height={720}
                     loading="eager"
-                    className="h-auto w-full object-cover"
+                    className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                   />
                 </div>
-                <div className="mt-4 overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite shadow-[0_8px_24px_rgba(11,22,48,0.06)] sm:ml-auto sm:w-4/5 lg:-mt-16 lg:mr-4 lg:w-3/4">
+                <div className="group mt-4 overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite shadow-[0_8px_24px_rgba(11,22,48,0.06)] sm:ml-auto sm:w-4/5 lg:-mt-16 lg:mr-4 lg:w-3/4">
                   <Image
                     src={section.connectVisuals.secondaryUiSrc}
                     alt={section.connectVisuals.secondaryUiAlt}
                     width={1280}
                     height={720}
                     loading="eager"
-                    className="h-auto w-full object-cover"
+                    className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                   />
                 </div>
               </div>

@@ -1,0 +1,34 @@
+import {
+  Award,
+  BookOpen,
+  Building2,
+  Cpu,
+  Home,
+  Layers,
+  Mail,
+  Microchip,
+} from 'lucide-react';
+
+export function renderNavIcon(href: string, className = 'h-full w-full') {
+  const iconProps = { strokeWidth: 1.5, className };
+  switch (href) {
+    case '/':
+      return <Home {...iconProps} />;
+    case '/qura':
+      return <Layers {...iconProps} />;
+    case '/labs':
+      return <Microchip {...iconProps} />;
+    case '/technology':
+      return <Cpu {...iconProps} />;
+    case '/about':
+      return <Building2 {...iconProps} />;
+    case '/recognition':
+      return <Award {...iconProps} />;
+    case '/insights':
+      return <BookOpen {...iconProps} />;
+    case '/contact':
+      return <Mail {...iconProps} />;
+    default:
+      return <Layers {...iconProps} />;
+  }
+}

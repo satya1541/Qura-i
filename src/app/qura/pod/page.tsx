@@ -4,17 +4,22 @@ import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { getFormsContent, getQuraPodContent, getSiteContent } from '@/lib/content';
 import { hasSuppliedPodGlb } from '@/lib/pod-asset';
+import { buildPageMetadata, getSiteBaseUrl } from '@/lib/seo';
+import { JsonLd } from '@/components/ui/JsonLd';
 import { PodSequenceStage } from '@/components/3d/PodSequenceStage';
 import { PodOrbitViewer } from '@/components/3d/PodOrbitViewer';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
+import { PodWorkflowMockups } from '@/components/ui/PodWorkflowMockups';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pod = getQuraPodContent();
-  return {
+  return buildPageMetadata({
     title: pod.seo.title,
     description: pod.seo.description,
-  };
+    path: '/qura/pod',
+  });
 }
 
 export default function QuraPodPage() {
@@ -22,9 +27,24 @@ export default function QuraPodPage() {
   const site = getSiteContent();
   const forms = getFormsContent();
   const hasCustomGlb = hasSuppliedPodGlb();
+  const baseUrl = getSiteBaseUrl();
 
   return (
     <article className="bg-offwhite text-charcoal">
+      <JsonLd
+        id="jsonld-qura-pod"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'QurA-Pod',
+          description: pod.seo.description,
+          url: `${baseUrl}/qura/pod`,
+          image: `${baseUrl}/images/generated/pod-hero-twilight.jpg`,
+          brand: { '@type': 'Brand', name: site.company.name },
+          manufacturer: { '@type': 'Organization', name: site.company.legalName },
+          category: 'Modular Containerized Healthcare Pod',
+        }}
+      />
       {/* 1. Hero + 4-stage interactive 3D scroll sequence (PRD §7.2 #1) */}
       <section className="bg-navy text-white">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8 lg:pt-20">
@@ -198,7 +218,7 @@ export default function QuraPodPage() {
       </section>
 
       {/* 6. Healthcare equipment (PRD §7.2 #6) */}
-      <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
+      <section id="pod-hardware" className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-xs text-pod-accent-text">{pod.equipmentSection.eyebrow}</p>
@@ -208,17 +228,17 @@ export default function QuraPodPage() {
             <p className="mt-3 text-base text-muted-light">{pod.equipmentSection.description}</p>
           </div>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <RevealBlock className="mt-10 grid gap-8 md:grid-cols-2">
             {pod.equipmentSection.hardwarePhotos.map((photo) => (
-              <figure key={photo.title} className="space-y-3">
+              <figure key={photo.title} className="group space-y-3">
                 <div className="aspect-[16/10] overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
-                    width={1200}
-                    height={900}
+                    width={1280}
+                    height={720}
                     loading="eager"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-right transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                   />
                 </div>
                 <figcaption>
@@ -229,7 +249,7 @@ export default function QuraPodPage() {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </RevealBlock>
 
           <div className="mt-10 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
             {pod.equipmentSection.items.map((item) => (
@@ -248,7 +268,7 @@ export default function QuraPodPage() {
       </section>
 
       {/* 7. Digital consultation workflow (PRD §7.2 #7) */}
-      <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
+      <section id="pod-workflow" className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -278,25 +298,9 @@ export default function QuraPodPage() {
               </div>
             </div>
 
-            <div className="space-y-6 lg:col-span-7">
-              {pod.workflowSection.screens.map((screen) => (
-                <figure key={screen.label} className="space-y-2">
-                  <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-surface-light shadow-sm">
-                    <Image
-                      src={screen.src}
-                      alt={screen.alt}
-                      width={1280}
-                      height={720}
-                      loading="eager"
-                      className="h-auto w-full object-cover"
-                    />
-                  </div>
-                  <figcaption className="font-mono text-xs text-muted-light">
-                    {screen.label}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <RevealBlock className="lg:col-span-7">
+              <PodWorkflowMockups />
+            </RevealBlock>
           </div>
         </div>
       </section>

@@ -1,9 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { POD_CONFIG } from '@content/pod.config';
-import { resolveCapabilityTier, type CapabilityTier } from './capability-tier';
+import { useCapabilityTier } from './capability-tier';
 
 const LazyPodOrbitCanvas = dynamic(() => import('./PodOrbitCanvas'), {
   ssr: false,
@@ -33,17 +33,10 @@ export function PodOrbitViewer({
   conceptCaption,
   hasCustomGlb,
 }: PodOrbitViewerProps) {
-  const [tier, setTier] = useState<CapabilityTier | null>(null);
+  const tier = useCapabilityTier();
   const [canvasReady, setCanvasReady] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [orbitExploded, setOrbitExploded] = useState(false);
-
-  useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      setTier(resolveCapabilityTier());
-    });
-    return () => window.cancelAnimationFrame(rafId);
-  }, []);
 
   const handleFirstFrame = useCallback(() => setCanvasReady(true), []);
 

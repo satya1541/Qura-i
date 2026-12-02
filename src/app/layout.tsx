@@ -6,6 +6,10 @@ import { getSiteContent } from '@/lib/content';
 import { SiteHeader } from '@/components/ui/SiteHeader';
 import { SiteFooter } from '@/components/ui/SiteFooter';
 import { SmoothScrollProvider } from '@/components/ui/SmoothScrollProvider';
+import { AppMotionProvider, PageTransition } from '@/components/ui/MotionPrimitives';
+import { CookieConsentBanner } from '@/components/ui/CookieConsentBanner';
+import { GoogleAnalytics } from '@/components/ui/GoogleAnalytics';
+import { getSiteBaseUrl } from '@/lib/seo';
 
 const sora = Sora({
   subsets: ['latin'],
@@ -32,9 +36,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteBaseUrl()),
   title: 'ThynxAI — Building Intelligence. Engineering the Future.',
   description:
     'Thynx AI Private Limited builds QurA-I healthcare infrastructure and clinical SaaS alongside Thynx Labs IoT, AIoT, PCB, and embedded product engineering.',
+  openGraph: {
+    siteName: 'ThynxAI',
+    type: 'website',
+    images: [{ url: '/images/generated/pod-hero-twilight.jpg', width: 1200, height: 675 }],
+  },
 };
 
 export default function RootLayout({
@@ -59,12 +69,16 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <SmoothScrollProvider />
-        <SiteHeader site={site} />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter site={site} />
+        <AppMotionProvider>
+          <SmoothScrollProvider />
+          <SiteHeader site={site} />
+          <main id="main-content" className="flex-1 bg-offwhite">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <SiteFooter site={site} />
+          <GoogleAnalytics />
+          <CookieConsentBanner />
+        </AppMotionProvider>
       </body>
     </html>
   );

@@ -1,15 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
+import { resolveCapabilityTier } from '@/components/3d/capability-tier';
 
 /**
- * Initializes Lenis smooth scrolling after first paint unless reduced motion is preferred.
- * Dynamically imports Lenis so initial SSR / above-the-fold JS stays lightweight.
+ * Initializes Lenis smooth scrolling after first paint unless reduced motion or static tier is active.
+ * Dynamically imports Lenis so initial SSR / above-the-fold static JS stays well under budget.
  */
 export function SmoothScrollProvider() {
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (resolveCapabilityTier() === 'static') return;
 
     let rafId = 0;
     let destroyed = false;

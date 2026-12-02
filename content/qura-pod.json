@@ -7,7 +7,7 @@
   "conceptCaption": "Concept visualisation — QurA-Pod architectural container assembly",
   "hero": {
     "eyebrow": "QurA-Pod · Modular Healthcare Infrastructure",
-    "heading": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
+    "heading": "Healthcare Infrastructure. Reimagined for Every Last Mile",
     "description": "An intelligent, modular healthcare infrastructure solution designed to establish connected healthcare facilities in underserved regions through integrated digital health technology and hybrid AI capabilities.",
     "primaryCta": { "label": "Request deployment brief", "href": "#deployment-enquiry" },
     "secondaryCta": { "label": "Inspect 3D orbit", "href": "#pod-orbit-viewer" }
@@ -109,16 +109,16 @@
     "description": "Equipment configurations adapt to sub-centre requirements. Confirmed specifications and approved device lists are populated strictly from owner documentation.",
     "hardwarePhotos": [
       {
-        "title": "Patient monitoring interface prototype",
-        "caption": "Prototype bench setup showing multiparameter monitor integration (sample data masked)",
-        "src": "/images/product/hardware-biolight-monitor.jpg",
-        "alt": "Clinical patient monitor displaying sample ECG and SpO2 waveforms with mounted webcam"
+        "title": "Patient monitoring & workstation bay",
+        "caption": "Studio product composition combining clinical patient display and compact local edge telemetry bridge",
+        "src": "/images/generated/connect-hero-studio.jpg",
+        "alt": "Minimalist brushed-aluminum medical display workstation beside compact white and cyan edge telemetry hub"
       },
       {
-        "title": "ThynxAI local edge compute enclosure",
-        "caption": "Prototype white and cyan ventilated edge AI node enclosure",
-        "src": "/images/product/hardware-edge-node.jpg",
-        "alt": "Compact white and cyan Thynx AI ventilated edge compute hardware unit"
+        "title": "ThynxAI local edge compute hardware",
+        "caption": "Studio macro of ruggedized anodized edge gateway and multilayer PCB signal processing module",
+        "src": "/images/generated/tech-edge-rack.jpg",
+        "alt": "Brushed aluminum and white-anodized edge compute gateway module mounted over cobalt multilayer PCB"
       }
     ],
     "items": [

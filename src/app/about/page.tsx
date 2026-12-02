@@ -1,11 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getPagesContent } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
+import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
-  return { title: pages.about.seo.title, description: pages.about.seo.description };
+  return buildPageMetadata({
+    title: pages.about.seo.title,
+    description: pages.about.seo.description,
+    path: '/about',
+    ogImage: '/images/generated/about-engineering-lab.jpg',
+  });
 }
 
 export default function AboutPage() {
@@ -13,20 +21,17 @@ export default function AboutPage() {
 
   return (
     <article className="bg-offwhite text-charcoal">
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-pod-accent">{about.eyebrow}</p>
-          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium text-white sm:text-5xl">
-            {about.heading}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-dark sm:text-lg">
-            {about.description}
-          </p>
-        </div>
-      </section>
+      <EditorialHero
+        variant="dark"
+        visualSrc="/images/generated/about-engineering-lab.jpg"
+        visualAlt="ThynxAI hardware and embedded systems prototyping laboratory bench at blue-hour lighting"
+        eyebrow={about.eyebrow}
+        heading={about.heading}
+        description={about.description}
+      />
 
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RevealBlock className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 border-b border-charcoal/[0.08] pb-12 md:grid-cols-2">
             {about.pillars.map((p) => (
               <div key={p.title}>
@@ -38,11 +43,11 @@ export default function AboutPage() {
 
           <div className="mt-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <PlaceholderBadge label={about.leadershipNote} />
-            <Link href="/contact" className="font-heading text-sm font-medium text-electric">
+            <Link href="/contact" className="font-heading text-sm font-medium text-electric transition-colors duration-150 hover:text-charcoal">
               Contact Thynx AI Private Limited →
             </Link>
           </div>
-        </div>
+        </RevealBlock>
       </section>
     </article>
   );

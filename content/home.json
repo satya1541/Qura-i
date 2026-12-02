@@ -1,7 +1,7 @@
 {
   "hero": {
     "tagline": "Building Intelligence. Engineering the Future.",
-    "heading": "Healthcare infrastructure and intelligent hardware.",
+    "heading": "Healthcare infrastructure and intelligent hardware",
     "description": "Thynx AI Private Limited builds QurA-I for connected last-mile healthcare facilities and clinical SaaS workflows, alongside Thynx Labs for IoT, embedded, and PCB engineering.",
     "primaryCta": {
       "label": "Explore products",
@@ -11,9 +11,10 @@
       "label": "Work with us",
       "href": "/labs"
     },
-    "conceptCaption": "Concept visualisation — QurA-Pod modular assembly",
-    "posterSrc": "/posters/home-hero.png",
-    "posterAlt": "Concept visualisation of the blue and white modular QurA-Pod container healthcare unit with solar roof, satellite dish, and power bay",
+    "conceptCaption": "Concept assembly film — QurA-Pod modular sub-centre deployment",
+    "videoSrc": "/videos/hero-pod.mp4",
+    "posterSrc": "/posters/home-hero.jpg",
+    "posterAlt": "Assembled modular QurA-I clinical container pod with rooftop solar panels, satellite telemetry link, and illuminated interior exam bay",
     "backdropWordmark": "THYNX AI"
   },
   "recognitionSection": {
@@ -51,13 +52,13 @@
   },
   "labsSection": {
     "eyebrow": "Thynx Labs",
-    "heading": "From Concept to Prototype to Product.",
+    "heading": "From Concept to Prototype to Product",
     "description": "Your engineering partner for IoT, AIoT, embedded systems and next-generation hardware product development.",
     "divisionBadge": "Engineering division of Thynx AI Private Limited",
     "visualSrc": "/images/generated/labs-edge-pcb.jpg",
     "visualAlt": "Unbranded matte white and cyan edge compute unit mounted on a dark multilayer PCB board",
     "cta": {
-      "label": "Discuss Your Project",
+      "label": "Discuss your project",
       "href": "/labs"
     }
   },
@@ -142,7 +143,7 @@
   },
   "closingSection": {
     "eyebrow": "Start a project",
-    "heading": "Have an Idea? Let's Engineer It.",
+    "heading": "Have an Idea? Let's Engineer It",
     "description": "Connect with Thynx AI Private Limited for QurA-Pod infrastructure deployments, QurA-Connect integrations, or Thynx Labs hardware engineering.",
     "cta": {
       "label": "Contact ThynxAI",

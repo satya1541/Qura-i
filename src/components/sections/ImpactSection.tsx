@@ -1,5 +1,6 @@
 import type { HomeContent } from '@/lib/content';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 interface ImpactSectionProps {
   section: HomeContent['impactSection'];
@@ -12,7 +13,7 @@ interface ImpactSectionProps {
 export function ImpactSection({ section }: ImpactSectionProps) {
   return (
     <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <RevealBlock className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="text-xs font-medium text-pod-accent-text">{section.eyebrow}</p>
@@ -46,7 +47,7 @@ export function ImpactSection({ section }: ImpactSectionProps) {
             ))}
           </div>
         </div>
-      </div>
+      </RevealBlock>
     </section>
   );
 }

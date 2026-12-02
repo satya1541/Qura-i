@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0] - 2026-12-02 (Milestone 5, Hero Assembly Film & Unslop Polish)
+- Replaced homepage 3D hero stage with silent, seamless looping modular pod assembly film (`public/videos/hero-pod.mp4` via `HeroVideoStage.tsx`) and fast-paint poster (`public/posters/home-hero.jpg`), using directional Deep Navy scrims and automatic static poster fallback for Static tier and `prefers-reduced-motion`.
+- Upgraded `/qura/pod` equipment and digital consultation workflow media: replaced raw phone photos with studio renders (`connect-hero-studio.jpg`, `tech-edge-rack.jpg`) and replaced low-res UI dumps with razor-sharp component-rendered `PodWorkflowMockups` (`src/components/ui/PodWorkflowMockups.tsx`).
+- Executed full-site `/unslop` overhaul across Header (`SiteHeader` opaque navy with zero-flicker async `DesktopDockNav` using `src/components/ui/dock.tsx`), Footer (GSAP ScrollTrigger parallax `CinematicFooter` in `src/components/ui/motion-footer.tsx` in normal document flow with deferred GSAP load, `THYNXAI` backdrop, marquee, and magnetic action pills), Recognition ledger (excluding test fixtures from homepage), and shared `<EditorialHero>` across `/qura`, `/qura/connect`, `/labs/[slug]`, `/technology`, `/about`, `/recognition`, `/insights`, and `/contact`.
+- Generated 5 additional bespoke 16:9 studio visuals (`qura-platform-hero.jpg`, `connect-hero-studio.jpg`, `tech-edge-rack.jpg`, `about-engineering-lab.jpg`, `insights-hero-studio.jpg`) seamlessly blended edge-to-edge into dark `#0B1630` and light `#F6F7F9` hero backgrounds.
+- Added GPU-composited CSS transitions (`MotionPrimitives.tsx`), offscreen `IntersectionObserver` pausing across 3D canvases (`PodSequenceCanvas`, `PodOrbitCanvas`), and isolated `src/components/3d/pcb-components.ts` to keep initial `/` pre-3D JS strictly under 200 KB gzipped.
+- Added SEO & schema layer (`sitemap.ts`, `robots.ts`, `seo.ts`, `JsonLd`), consent-gated GA4 + `CookieConsentBanner`, security headers, `.env.example`, `README.md`, and `docs/deployment-aws.md`.
+
 ## [0.4.0] - 2026-12-02 (Milestone 4)
 - Added structured lead-capture system (`POST /api/v1/enquiries/[track]`) with server-side Zod validation for all four tracks (`labs`, `qura`, `qura-pod`, `qura-connect`).
 - Built the 7-step Thynx Labs Consultation Form (`LabsEnquiryForm`) with file upload controls (allowing PDF, JPG, PNG, DOC, DOCX up to 20 MB; rejecting ZIP until malware scanning is configured), plus focused enquiry forms (`ProductEnquiryForm`) embedded directly on `/qura`, `/qura/pod`, `/qura/connect`, and `/contact` (`ContactEnquiryHub` with `?product=` & `?service=` preselection).

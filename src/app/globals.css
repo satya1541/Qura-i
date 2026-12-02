@@ -77,6 +77,60 @@
   }
 }
 
+@keyframes thynxPageEnter {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes thynxDropEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thynxMediaFade {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.thynx-page-enter {
+  animation: thynxPageEnter 280ms var(--token-ease) both;
+}
+
+.thynx-drop-enter {
+  animation: thynxDropEnter 180ms var(--token-ease) both;
+}
+
+.thynx-media-fade {
+  animation: thynxMediaFade 240ms var(--token-ease) both;
+}
+
+.thynx-reveal {
+  opacity: 0.98;
+  transform: translateY(10px);
+  transition:
+    opacity 380ms var(--token-ease),
+    transform 380ms var(--token-ease);
+}
+
+.thynx-reveal.thynx-reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
 .reveal-section {
   animation: subtleReveal var(--token-reveal-ms) var(--token-ease) both;
 }
@@ -86,8 +140,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .thynx-page-enter,
+  .thynx-drop-enter,
+  .thynx-media-fade,
   .reveal-section {
     animation: none;
+  }
+  .thynx-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   .poster-fade {
     transition: none;

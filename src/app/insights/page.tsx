@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getInsightPosts, getPagesContent } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
+import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
-  return { title: pages.insights.seo.title, description: pages.insights.seo.description };
+  return buildPageMetadata({
+    title: pages.insights.seo.title,
+    description: pages.insights.seo.description,
+    path: '/insights',
+  });
 }
 
 export default function InsightsPage() {
@@ -14,17 +20,14 @@ export default function InsightsPage() {
 
   return (
     <article className="bg-offwhite text-charcoal">
-      <section className="bg-navy py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-pod-accent">{insights.eyebrow}</p>
-          <h1 className="mt-3 max-w-3xl font-heading text-4xl font-medium text-white sm:text-5xl">
-            {insights.heading}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted-dark sm:text-lg">
-            {insights.description}
-          </p>
-        </div>
-      </section>
+      <EditorialHero
+        variant="dark"
+        visualSrc="/images/generated/insights-hero-studio.jpg"
+        visualAlt="Dark navy engineering studio table with white enclosure prototype, brushed caliper, and multilayer PCB sample"
+        eyebrow={insights.eyebrow}
+        heading={insights.heading}
+        description={insights.description}
+      />
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08] px-4 sm:px-6 lg:px-8">

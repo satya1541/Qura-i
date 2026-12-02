@@ -6,7 +6,7 @@
   "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
   "hero": {
     "eyebrow": "QurA-Connect · Healthcare SaaS & Integration Ecosystem",
-    "heading": "Connect Healthcare. Amplify Intelligence.",
+    "heading": "Connect Healthcare. Amplify Intelligence",
     "description": "An intelligent healthcare SaaS ecosystem designed to integrate with existing healthcare providers and digital platforms, enabling connected workflows and intelligent capabilities without replacing existing infrastructure.",
     "primaryCta": { "label": "Request partnership brief", "href": "#connect-enquiry" },
     "secondaryCta": { "label": "Inspect API architecture", "href": "#api-architecture" }

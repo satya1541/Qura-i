@@ -389,14 +389,14 @@ export function ProceduralPod({
           : scrollProgressRef.current;
 
       const stageIdx =
-        stageProgress < 0.25 ? 0 : stageProgress < 0.56 ? 1 : stageProgress < 0.8 ? 2 : 3;
+        stageProgress < 0.22 ? 0 : stageProgress < 0.56 ? 1 : stageProgress < 0.8 ? 2 : 3;
       if (stageIdx !== lastSeqReported.current) {
         lastSeqReported.current = stageIdx;
         onSequenceStageChange?.(stageIdx);
       }
 
-      // Exploded curve peaks in stage 2 (0.25 -> 0.56)
-      const explodeIn = smoothstep(0.18, 0.36, stageProgress);
+      // Exploded curve peaks in stage 2 (0.22 -> 0.56)
+      const explodeIn = smoothstep(0.2, 0.36, stageProgress);
       const explodeOut = 1 - smoothstep(0.55, 0.72, stageProgress);
       const explodeFactor = explodeIn * explodeOut;
 

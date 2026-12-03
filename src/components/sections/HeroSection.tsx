@@ -43,7 +43,9 @@ export function HeroSection({ hero }: HeroSectionProps) {
       {/* Left editorial text block centered cleanly within full viewport */}
       <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-10 sm:px-6 lg:min-h-[100dvh] lg:px-8 lg:pb-16 lg:pt-24">
         <div className="pointer-events-auto max-w-md">
-          <p className="font-mono text-xs text-pod-accent">{hero.tagline}</p>
+          <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-pod-accent">
+            {hero.tagline}
+          </p>
 
           <h1 className="mt-4 font-heading text-4xl font-medium leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
             {hero.heading}

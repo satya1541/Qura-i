@@ -107,7 +107,7 @@ export function PodSequenceStage({
               className="grid items-center gap-8 border-b border-white/[0.08] pb-12 lg:grid-cols-12"
             >
               <div className="lg:col-span-5">
-                <span className="font-mono text-xs text-pod-accent">Stage {stage.step}</span>
+                <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">Stage {stage.step}</span>
                 <h2 className="mt-2 font-heading text-2xl font-medium text-white sm:text-3xl">
                   {stage.title}
                 </h2>
@@ -205,7 +205,7 @@ export function PodSequenceStage({
         {!posterCaptureMode && (
           <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-7xl flex-col justify-between gap-4 px-4 pt-6 sm:flex-row sm:items-start sm:px-6 lg:px-8">
             <div className="pointer-events-auto max-w-md rounded-xl border border-white/15 bg-navy/90 p-4 text-white backdrop-blur-md">
-              <span className="font-mono text-xs text-pod-accent">
+              <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">
                 Stage {currentStage.step} / 04
               </span>
               <h2 className="mt-1 font-heading text-xl font-medium text-white sm:text-2xl">

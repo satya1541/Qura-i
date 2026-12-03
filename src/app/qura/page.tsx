@@ -91,7 +91,7 @@ export default function QuraParentPage() {
               height={58}
               className="h-9 w-auto object-contain"
             />
-            <span className="font-mono text-xs text-pod-accent">{data.hero.eyebrow}</span>
+            <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">{data.hero.eyebrow}</span>
           </div>
         }
         eyebrow="QurA-I Healthcare Platform"
@@ -119,7 +119,7 @@ export default function QuraParentPage() {
       {/* 2. Healthcare challenges addressed */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <RevealBlock className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-electric">{data.challenges.eyebrow}</p>
+          <p className="font-heading text-xs font-medium tracking-wide text-electric">{data.challenges.eyebrow}</p>
           <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
             {data.challenges.heading}
           </h2>
@@ -143,7 +143,7 @@ export default function QuraParentPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <RevealBlock className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-electric">{data.architecture.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-electric">{data.architecture.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               {data.architecture.heading}
             </h2>
@@ -187,7 +187,7 @@ export default function QuraParentPage() {
       <section className="bg-navy py-16 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-pod-accent">{data.podIntro.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent">{data.podIntro.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-white">
               {data.podIntro.heading}
             </h2>
@@ -233,7 +233,7 @@ export default function QuraParentPage() {
             </div>
           </div>
           <div className="order-1 lg:order-2 lg:col-span-5">
-            <p className="font-mono text-xs text-connect-accent">{data.connectIntro.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.connectIntro.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               {data.connectIntro.heading}
             </h2>
@@ -255,7 +255,7 @@ export default function QuraParentPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs text-electric">{data.hybridAi.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-electric">{data.hybridAi.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               {data.hybridAi.heading}
             </h2>
@@ -273,7 +273,7 @@ export default function QuraParentPage() {
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs text-pod-accent-text">{data.edgeIntelligence.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">{data.edgeIntelligence.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               {data.edgeIntelligence.heading}
             </h2>
@@ -308,7 +308,7 @@ export default function QuraParentPage() {
       {/* 8. Healthcare workflow capabilities */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-electric">{data.workflows.eyebrow}</p>
+          <p className="font-heading text-xs font-medium tracking-wide text-electric">{data.workflows.eyebrow}</p>
           <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
             {data.workflows.heading}
           </h2>
@@ -326,7 +326,7 @@ export default function QuraParentPage() {
       {/* 9. Deployment models */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <RevealBlock className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-electric">{data.deploymentModels.eyebrow}</p>
+          <p className="font-heading text-xs font-medium tracking-wide text-electric">{data.deploymentModels.eyebrow}</p>
           <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
             {data.deploymentModels.heading}
           </h2>
@@ -347,7 +347,7 @@ export default function QuraParentPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <p className="font-mono text-xs text-electric">{data.partnerships.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-electric">{data.partnerships.eyebrow}</p>
             <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
               {data.partnerships.heading}
             </h2>
@@ -360,7 +360,7 @@ export default function QuraParentPage() {
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <p className="font-mono text-xs text-electric">{data.caseStudies.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-electric">{data.caseStudies.eyebrow}</p>
             <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
               {data.caseStudies.heading}
             </h2>
@@ -373,7 +373,7 @@ export default function QuraParentPage() {
       <section id="qura-enquiry" className="bg-navy py-16 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-pod-accent">{data.enquiry.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent">{data.enquiry.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
               {data.enquiry.heading}
             </h2>

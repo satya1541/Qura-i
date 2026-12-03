@@ -98,7 +98,7 @@ export default function QuraPodPage() {
               <span className="h-3.5 w-px bg-white/15" />
               <span>{pod.parentAssociation}</span>
             </Link>
-            <span className="font-mono text-xs text-pod-accent">{pod.hero.eyebrow}</span>
+            <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">{pod.hero.eyebrow}</span>
           </div>
 
           <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
@@ -141,7 +141,7 @@ export default function QuraPodPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs text-pod-accent-text">{pod.overview.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">{pod.overview.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
               {pod.overview.heading}
             </h2>
@@ -164,7 +164,7 @@ export default function QuraPodPage() {
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-pod-accent-text">{pod.containerInfra.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">{pod.containerInfra.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium leading-tight text-charcoal">
               {pod.containerInfra.heading}
             </h2>
@@ -198,7 +198,7 @@ export default function QuraPodPage() {
       {/* 4. Exterior and interior visualization (PRD §7.2 #4) */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-pod-accent-text">
+          <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">
             {pod.visualizationGallery.eyebrow}
           </p>
           <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
@@ -234,7 +234,7 @@ export default function QuraPodPage() {
       <section className="bg-navy py-16 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
-            <p className="font-mono text-xs text-pod-accent">{pod.orbitSection.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent">{pod.orbitSection.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
               {pod.orbitSection.heading}
             </h2>
@@ -256,7 +256,7 @@ export default function QuraPodPage() {
       <section id="pod-hardware" className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs text-pod-accent-text">{pod.equipmentSection.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">{pod.equipmentSection.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               {pod.equipmentSection.heading}
             </h2>
@@ -307,7 +307,7 @@ export default function QuraPodPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-xs text-pod-accent-text">
+              <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">
                 {pod.workflowSection.eyebrow}
               </p>
               <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
@@ -344,7 +344,7 @@ export default function QuraPodPage() {
       <section className="relative overflow-hidden bg-navy py-16 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs text-pod-accent">{pod.edgeAiSection.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent">{pod.edgeAiSection.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
               {pod.edgeAiSection.heading}
             </h2>
@@ -382,7 +382,7 @@ export default function QuraPodPage() {
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-pod-accent-text">
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">
               {pod.connectivitySection.eyebrow}
             </p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
@@ -408,7 +408,7 @@ export default function QuraPodPage() {
       {/* 10. Deployment scenarios (PRD §7.2 #10) */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-pod-accent-text">
+          <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">
             {pod.deploymentScenarios.eyebrow}
           </p>
           <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
@@ -434,7 +434,7 @@ export default function QuraPodPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs text-pod-accent-text">
+              <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">
                 {pod.specificationsSection.eyebrow}
               </p>
               <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
@@ -492,7 +492,7 @@ export default function QuraPodPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-pod-accent-text">
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent-text">
               {pod.institutionalSection.eyebrow}
             </p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
@@ -516,7 +516,7 @@ export default function QuraPodPage() {
       <section id="deployment-enquiry" className="bg-navy py-16 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-pod-accent">{pod.enquirySection.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-pod-accent">{pod.enquirySection.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
               {pod.enquirySection.heading}
             </h2>

@@ -46,7 +46,7 @@ export function LabsSection({ section, services }: LabsSectionProps) {
             <p className="mt-4 text-base leading-relaxed text-muted-dark">
               {section.description}
             </p>
-            <p className="mt-3 font-mono text-xs text-muted-dark">
+            <p className="mt-3 font-heading text-xs font-medium tracking-wide text-white/75">
               {section.divisionBadge}
             </p>
             <div className="mt-7">

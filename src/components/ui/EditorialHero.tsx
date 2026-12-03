@@ -77,7 +77,7 @@ export function EditorialHero({
 
           <div className="max-w-xl">
             <p
-              className={`font-mono text-xs ${
+              className={`font-heading text-xs font-medium uppercase tracking-[0.14em] ${
                 isDark ? 'text-pod-accent' : 'text-connect-accent'
               }`}
             >

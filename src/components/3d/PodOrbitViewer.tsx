@@ -88,7 +88,7 @@ export function PodOrbitViewer({
       <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-navy-elevated p-6 text-white lg:col-span-4">
         <div>
           <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-xs text-pod-accent">Subsystems ({HOTSPOTS.length})</span>
+            <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">Subsystems ({HOTSPOTS.length})</span>
             {showCanvas && (
               <button
                 type="button"

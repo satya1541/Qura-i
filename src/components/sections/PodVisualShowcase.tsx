@@ -80,7 +80,7 @@ export function PodVisualShowcase({ visuals }: PodVisualShowcaseProps) {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setMode(key)}
-                className={`min-h-10 rounded-md px-3.5 py-2 font-mono text-xs transition-[background-color,color,transform] duration-150 active:scale-[0.98] ${
+                className={`min-h-10 rounded-md px-3.5 py-2 font-heading text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] ${
                   selected ? 'bg-offwhite text-navy' : 'text-muted-dark hover:text-white'
                 }`}
               >

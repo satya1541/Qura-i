@@ -113,7 +113,7 @@ export function ConnectArchitectureSvg({ nodes }: ConnectArchitectureSvgProps) {
       {activeNode && (
         <div className="mt-4 border-t border-charcoal/[0.08] pt-5">
           <div className="mb-4 rounded-xl border border-connect-accent/20 bg-connect-accent-soft/40 p-4">
-            <p className="font-mono text-xs text-connect-accent">{activeNode.role}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{activeNode.role}</p>
             <h3 className="mt-1 font-heading text-lg font-medium text-charcoal">
               {activeNode.label}
             </h3>
@@ -135,7 +135,7 @@ export function ConnectArchitectureSvg({ nodes }: ConnectArchitectureSvgProps) {
                       : 'border-charcoal/10 bg-offwhite hover:border-connect-accent/50'
                   }`}
                 >
-                  <span className="font-mono text-xs text-connect-accent">
+                  <span className="font-heading text-xs font-medium tracking-wide text-connect-accent">
                     0{idx + 1} · {n.label}
                   </span>
                   <span className="mt-1 font-heading text-sm font-medium text-charcoal">

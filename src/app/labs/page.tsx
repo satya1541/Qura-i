@@ -80,7 +80,7 @@ export default function LabsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-xs text-pod-accent">{labsSection.divisionBadge}</p>
+              <p className="font-heading text-xs font-medium tracking-wide text-pod-accent">{labsSection.divisionBadge}</p>
               <h1 className="mt-3 font-heading text-4xl font-medium leading-[1.08] text-white sm:text-5xl">
                 {labsSection.heading}
               </h1>
@@ -122,7 +122,7 @@ export default function LabsPage() {
         >
           <RevealBlock className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs text-electric">Featured engineering programme</span>
+              <span className="font-heading text-xs font-medium tracking-wide text-electric">Featured engineering programme</span>
               <h2 className="mt-1.5 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
                 {promo.heading}
               </h2>
@@ -161,7 +161,7 @@ export default function LabsPage() {
       <section id="labs-services" className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs text-electric">Service catalogue (12 disciplines)</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-electric">Service catalogue (12 disciplines)</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               What engineering services does Thynx Labs deliver?
             </h2>
@@ -193,7 +193,7 @@ export default function LabsPage() {
                   </h3>
                 </div>
                 <p className="text-sm text-muted-light sm:col-span-5">{service.description}</p>
-                <span className="font-mono text-xs text-electric sm:col-span-2 sm:text-right">
+                <span className="font-heading text-xs font-medium tracking-wide text-electric sm:col-span-2 sm:text-right">
                   Inspect scope →
                 </span>
               </Link>
@@ -207,7 +207,7 @@ export default function LabsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs text-electric">Delivery governance</p>
+              <p className="font-heading text-xs font-medium tracking-wide text-electric">Delivery governance</p>
               <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
                 How projects progress from feasibility to pilot manufacturing
               </h2>
@@ -264,7 +264,7 @@ export default function LabsPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs text-electric">Frequently asked questions</p>
+              <p className="font-heading text-xs font-medium tracking-wide text-electric">Frequently asked questions</p>
               <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
                 Common questions about Thynx Labs engagements
               </h2>
@@ -319,7 +319,7 @@ export default function LabsPage() {
       >
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">
-            <p className="font-mono text-xs text-electric">Project scoping · 7 steps</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-electric">Project scoping · 7 steps</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               Start a Thynx Labs hardware or embedded programme
             </h2>

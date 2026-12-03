@@ -108,7 +108,7 @@ export default function QuraConnectPage() {
               <span className="h-3.5 w-px bg-charcoal/15" />
               <span>{data.parentAssociation}</span>
             </Link>
-            <span className="font-mono text-xs text-connect-accent">{data.hero.eyebrow}</span>
+            <span className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.hero.eyebrow}</span>
           </div>
         }
         eyebrow="Clinical SaaS & Interoperability"
@@ -137,7 +137,7 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs text-connect-accent">{data.overview.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.overview.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               {data.overview.heading}
             </h2>
@@ -169,7 +169,7 @@ export default function QuraConnectPage() {
       {/* 3. Existing healthcare provider integration */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-connect-accent">
+          <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
             {data.providerIntegration.eyebrow}
           </p>
           <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
@@ -192,7 +192,7 @@ export default function QuraConnectPage() {
       <section id="api-architecture" className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
-            <p className="font-mono text-xs text-connect-accent">{data.apiArchitecture.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.apiArchitecture.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               {data.apiArchitecture.heading}
             </h2>
@@ -206,7 +206,7 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-xl">
-            <p className="font-mono text-xs text-connect-accent">
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
               {data.interoperability.eyebrow}
             </p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
@@ -221,7 +221,7 @@ export default function QuraConnectPage() {
       {/* 6. Healthcare workflow integration */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-connect-accent">
+          <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
             {data.workflowIntegration.eyebrow}
           </p>
           <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
@@ -243,7 +243,7 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-connect-accent">{data.hybridAi.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.hybridAi.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
               {data.hybridAi.heading}
             </h2>
@@ -265,7 +265,7 @@ export default function QuraConnectPage() {
       {/* 8. Subscription and deployment models */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-connect-accent">
+          <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
             {data.subscriptionModels.eyebrow}
           </p>
           <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
@@ -286,7 +286,7 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <p className="font-mono text-xs text-connect-accent">{data.partnerEcosystem.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.partnerEcosystem.eyebrow}</p>
             <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
               {data.partnerEcosystem.heading}
             </h2>
@@ -298,7 +298,7 @@ export default function QuraConnectPage() {
       {/* 10. Integration use cases */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs text-connect-accent">{data.useCases.eyebrow}</p>
+          <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.useCases.eyebrow}</p>
           <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
             {data.useCases.heading}
           </h2>
@@ -319,7 +319,7 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <p className="font-mono text-xs text-connect-accent">{data.documentation.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.documentation.eyebrow}</p>
             <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
               {data.documentation.heading}
             </h2>
@@ -332,7 +332,7 @@ export default function QuraConnectPage() {
       <section id="connect-enquiry" className="bg-connect-accent py-16 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs text-white/80">{data.enquiry.eyebrow}</p>
+            <p className="font-heading text-xs font-medium tracking-wide text-white/85">{data.enquiry.eyebrow}</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
               {data.enquiry.heading}
             </h2>

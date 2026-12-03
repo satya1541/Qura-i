@@ -364,7 +364,7 @@ export function CinematicFooter({ site }: CinematicFooterProps) {
           {/* 2. Center Conversion Headline & Magnetic Navigation Pills */}
           <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-8 pt-12 sm:px-6 lg:px-8 lg:pt-24">
             <div ref={headingRef} className="text-center">
-              <p className="font-mono text-xs text-pod-accent">
+              <p className="font-heading text-xs font-medium tracking-wide text-pod-accent">
                 {site.company.legalName} · {site.company.tagline}
               </p>
               <p className="mt-3 font-heading text-4xl font-medium tracking-tight text-white sm:text-6xl">

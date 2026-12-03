@@ -18,7 +18,7 @@ export default function NotFoundPage() {
   return (
     <section className="flex min-h-[75vh] items-center bg-offwhite pb-20 pt-28 text-charcoal">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
-        <p className="font-mono text-xs text-electric">404 · Route not found</p>
+        <p className="font-heading text-xs font-medium tracking-wide text-electric">404 · Route not found</p>
         <h1 className="mt-3 font-heading text-3xl font-medium text-charcoal sm:text-5xl">
           This page has moved or is no longer available
         </h1>

@@ -1,8 +1,12 @@
 # Changelog
 
+## [0.5.7] - 2026-12-03 (Typography Refinement & Pill/Dot Removal)
+- Replaced monospace (`font-mono`) English eyebrow labels and callouts with refined `Sora` geometric typography (`font-heading`) across `HeroSection.tsx`, `EditorialHero.tsx`, `team-section-1.tsx`, `LabsSection.tsx`, `ProductsSection.tsx`, `not-found.tsx`, `motion-footer.tsx`, `PodVisualShowcase.tsx`, `PodSequenceStage.tsx`, `PodOrbitViewer.tsx`, `ConnectArchitectureSvg.tsx`, and page headers (`/qura`, `/qura/pod`, `/qura/connect`, `/labs`), while keeping `font-mono tabular-nums` strictly for numeric indices and telemetry values.
+- Removed the rounded pill container and indicator dot from hero and page-header eyebrows in `HeroSection.tsx` and `EditorialHero.tsx` so the uppercase tracked `Sora` eyebrow renders cleanly above the headline.
+
 ## [0.5.6] - 2026-12-03 (External S3 Hero Video Delivery)
 - Removed local compressed hero video (`public/videos/hero-pod.mp4`) and configured `content/home.json` (`hero.videoSrc`) to stream directly from `https://x102zam.s3.ap-south-2.amazonaws.com/hero.mp4`.
-- Allowed `https://x102zam.s3.ap-south-2.amazonaws.com` in `next.config.ts` `Content-Security-Policy` `media-src`.
+- Allowed `https://x102zam.s3.ap-south-2.amazonaws.com` in `next.config.ts` `Content-Security-Policy` `media-src`, and scoped `'unsafe-eval'` / HMR WebSockets (`ws:`/`wss:`) strictly to non-production dev mode (`NODE_ENV !== 'production'`).
 
 ## [0.5.5] - 2026-12-03 (Technical, Schema, GEO & Media SEO Optimization)
 - **Technical & Crawlability:** Added `src/app/favicon.ico`, `src/app/not-found.tsx`, explicit AI search/training bot policies in `src/app/robots.ts`, draft-excluding content-dated `src/app/sitemap.ts` (without deprecated `<priority>`/`<changefreq>`), and `robots: noindex` gating on draft/unverified pages (`/insights/[slug]` drafts, draft `/privacy` & `/terms`, empty `/recognition`). Hardened `next.config.ts` (`poweredByHeader: false`, `trailingSlash: false`, `AVIF/WebP` image formats, `CSP`, `HSTS`), `JsonLd.tsx`, and `GoogleAnalytics.tsx`.

@@ -60,7 +60,7 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-pod-accent">{quraPod.name}</span>
+                <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">{quraPod.name}</span>
                 <span className="h-3 w-px bg-white/15" />
                 <span className="text-xs text-muted-dark">{quraPod.parentAssociation}</span>
               </div>
@@ -138,7 +138,7 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
 
             <div className="order-1 lg:order-2 lg:col-span-5">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-connect-accent">{quraConnect.name}</span>
+                <span className="font-heading text-xs font-medium tracking-wide text-connect-accent">{quraConnect.name}</span>
                 <span className="h-3 w-px bg-charcoal/15" />
                 <span className="text-xs text-muted-light">{quraConnect.parentAssociation}</span>
               </div>

@@ -17,6 +17,7 @@ interface SiteHeaderProps {
 
 const LIGHT_TOP_PREFIXES = [
   '/qura/connect',
+  '/team',
   '/recognition',
   '/contact',
   '/privacy',

@@ -476,6 +476,21 @@ export const PagesContentSchema = z.object({
     pillars: z.array(z.object({ title: z.string(), detail: z.string() })),
     leadershipNote: z.string(),
   }),
+  team: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    title: z.string(),
+    description: z.string(),
+    ctaLabel: z.string(),
+    ctaHref: z.string(),
+    members: z.array(
+      z.object({
+        name: z.string(),
+        designation: z.string(),
+        imageSrc: z.string(),
+        linkedinUrl: z.string().url(),
+      }),
+    ),
+  }),
   recognition: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     eyebrow: z.string(),

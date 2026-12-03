@@ -37,6 +37,7 @@
     { "label": "Thynx Labs", "href": "/labs" },
     { "label": "Technology", "href": "/technology" },
     { "label": "About Us", "href": "/about" },
+    { "label": "Our Teams", "href": "/team" },
     { "label": "Recognition", "href": "/recognition" },
     { "label": "Insights", "href": "/insights" },
     { "label": "Contact", "href": "/contact" }
@@ -51,6 +52,7 @@
       { "label": "Thynx Labs", "href": "/labs" },
       { "label": "Technology", "href": "/technology" },
       { "label": "About Us", "href": "/about" },
+      { "label": "Our Teams", "href": "/team" },
       { "label": "Recognition", "href": "/recognition" },
       { "label": "Insights", "href": "/insights" }
     ],

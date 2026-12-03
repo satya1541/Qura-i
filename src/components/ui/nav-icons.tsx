@@ -7,6 +7,7 @@ import {
   Layers,
   Mail,
   Microchip,
+  Users,
 } from 'lucide-react';
 
 export function renderNavIcon(href: string, className = 'h-full w-full') {
@@ -22,6 +23,8 @@ export function renderNavIcon(href: string, className = 'h-full w-full') {
       return <Cpu {...iconProps} />;
     case '/about':
       return <Building2 {...iconProps} />;
+    case '/team':
+      return <Users {...iconProps} />;
     case '/recognition':
       return <Award {...iconProps} />;
     case '/insights':

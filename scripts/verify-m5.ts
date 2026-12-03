@@ -16,6 +16,7 @@ const ALL_ROUTES = [
   '/labs/iot-aiot-product-development',
   '/technology',
   '/about',
+  '/team',
   '/recognition',
   '/insights',
   '/insights/concept-to-production-pcb',

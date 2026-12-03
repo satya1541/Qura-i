@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/labs',
     '/technology',
     '/about',
+    '/team',
     '/recognition',
     '/insights',
     '/contact',

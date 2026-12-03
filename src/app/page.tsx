@@ -20,7 +20,7 @@ import { InsightsSection } from '@/components/sections/InsightsSection';
 import { ClosingCtaSection } from '@/components/sections/ClosingCtaSection';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'QurA-I',
+  title: 'QURA-I Engineering Intelligent Solutions',
   description:
     'Thynx AI Private Limited builds QurA-I healthcare infrastructure and clinical SaaS alongside Thynx Labs IoT, AIoT, PCB, and embedded product engineering.',
   path: '/',

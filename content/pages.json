@@ -28,6 +28,24 @@
     ],
     "leadershipNote": "[OWNER TO SUPPLY: Company leadership bios, founding story, and team milestones]"
   },
+  "team": {
+    "seo": {
+      "title": "Our Teams | QurA-I — Thynx AI Private Limited",
+      "description": "Meet the leadership and engineering team driving QurA-I healthcare infrastructure, clinical software, and Thynx Labs product engineering."
+    },
+    "title": "TEAMS",
+    "description": "The leadership and engineering minds uniting QurA-I modular healthcare infrastructure, clinical interoperability software, and Thynx Labs embedded innovation.",
+    "ctaLabel": "Work with us",
+    "ctaHref": "/contact",
+    "members": [
+      {
+        "name": "Er. Subham Subhadarshi Panda",
+        "designation": "Founder & CEO",
+        "imageSrc": "/images/team/subham-subhadarshi-panda.jpg",
+        "linkedinUrl": "https://www.linkedin.com/in/subham-subhadarshi-panda-119965171/"
+      }
+    ]
+  },
   "recognition": {
     "seo": {
       "title": "Institutional Recognition & Compliance | ThynxAI",

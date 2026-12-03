@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.2] - 2026-12-03 (Our Teams Page, Navigation & Title Update)
+- Updated default/homepage `<title>` metadata (`src/app/layout.tsx`, `src/app/page.tsx`) to `QURA-I Engineering Intelligent Solutions`.
+- Created `TeamSection` in `src/components/ui/team-section-1.tsx` adapted to ThynxAI/QurA-I design tokens, pure-CSS hover wave/portrait transitions, single/multi-member grid centering, and WCAG 2.2 AA heading hierarchy & social link accessibility.
+- Added `/team` page (`src/app/team/page.tsx`) backed by typed schema (`content/pages.json`, `src/lib/content.ts`) with **Er. Subham Subhadarshi Panda** (`Founder & CEO`), portrait asset (`public/images/team/subham-subhadarshi-panda.jpg`), and LinkedIn link (`https://www.linkedin.com/in/subham-subhadarshi-panda-119965171/`).
+- Registered `Our Teams` (`/team`) across header navigation (`content/site.json`, `nav-icons.tsx`, `SiteHeader.tsx` light-top detection), footer links, `sitemap.ts`, and `scripts/verify-m5.ts`.
+
 ## [0.5.1] - 2026-12-03 (UI Refinements: Brand Identity, Clear Header, Dock Sub-Menu, Full-Viewport Hero)
 - Updated site `<title>` & Open Graph `siteName` to `QurA-I`, replaced `src/app/icon.svg` with cropped cyan circuit-pyramid `src/app/icon.png` derived from `qura-white.png`, and wired `qura-white.png` / `qura-blue.png` into `SiteHeader`.
 - Made `SiteHeader` completely clear/transparent across top and scroll states (`pointer-events-none` bar shell with floating islands) using live luminance surface detection (`detectLightSurfaceUnderHeader`) for crisp ink adaptation on light/dark sections and added fixed-header top clearance on subpages.

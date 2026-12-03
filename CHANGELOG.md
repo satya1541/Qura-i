@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.3] - 2026-12-03 (Thynx Labs 3D Edge Cube & Multilayer PCB Visual Overhaul)
+- Added procedural PBR multilayer cobalt PCB textures (`src/components/3d/pcb-textures.ts`) with radial copper differential traces, gold vias, silkscreen fiducials, and metallic/roughness mapping derived strictly from `TOKENS.colors`.
+- Replaced boxy low-detail placeholder meshes in `src/components/3d/LabsPcbCanvas.tsx` with a beveled white polycarbonate enclosure, diagonal structural ribs, geometric extruded hexagonal honeycomb top/side perforations, recessed 7-blade turbine impeller, instanced ferrite inductors, gold edge fingers, SMD passives, RF shield can, and matching deep-navy depth fog (`16,360` triangles, `33` draw calls).
+
 ## [0.5.2] - 2026-12-03 (Our Teams Page, Navigation & Title Update)
 - Updated default/homepage `<title>` metadata (`src/app/layout.tsx`, `src/app/page.tsx`) to `QURA-I Engineering Intelligent Solutions`.
 - Created `TeamSection` in `src/components/ui/team-section-1.tsx` adapted to ThynxAI/QurA-I design tokens, pure-CSS hover wave/portrait transitions, single/multi-member grid centering, and WCAG 2.2 AA heading hierarchy & social link accessibility.

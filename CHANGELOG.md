@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.6] - 2026-12-03 (External S3 Hero Video Delivery)
+- Removed local compressed hero video (`public/videos/hero-pod.mp4`) and configured `content/home.json` (`hero.videoSrc`) to stream directly from `https://x102zam.s3.ap-south-2.amazonaws.com/hero.mp4`.
+- Allowed `https://x102zam.s3.ap-south-2.amazonaws.com` in `next.config.ts` `Content-Security-Policy` `media-src`.
+
 ## [0.5.5] - 2026-12-03 (Technical, Schema, GEO & Media SEO Optimization)
 - **Technical & Crawlability:** Added `src/app/favicon.ico`, `src/app/not-found.tsx`, explicit AI search/training bot policies in `src/app/robots.ts`, draft-excluding content-dated `src/app/sitemap.ts` (without deprecated `<priority>`/`<changefreq>`), and `robots: noindex` gating on draft/unverified pages (`/insights/[slug]` drafts, draft `/privacy` & `/terms`, empty `/recognition`). Hardened `next.config.ts` (`poweredByHeader: false`, `trailingSlash: false`, `AVIF/WebP` image formats, `CSP`, `HSTS`), `JsonLd.tsx`, and `GoogleAnalytics.tsx`.
 - **SSR & Semantic Navigation:** Exposed full header route directory links (`sr-only` nav & icon labels) in `SiteHeader.tsx` and `DesktopDockNav.tsx`, converted footer `<h2>` / UI mockup `<h3>` headings to `<p>` with `<nav>` landmarks (`motion-footer.tsx`), suppressed misleading `/contact` links on unverified social labels, and added SSR-crawlable subsystem text across `LabsPcbStage.tsx`, `PodSequenceStage.tsx`, `PodOrbitViewer.tsx`, `PodVisualShowcase.tsx`, and `ConnectArchitectureSvg.tsx`.

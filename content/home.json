@@ -12,7 +12,7 @@
       "href": "/labs"
     },
     "conceptCaption": "Concept assembly film — QurA-Pod modular sub-centre deployment",
-    "videoSrc": "/videos/hero-pod.mp4",
+    "videoSrc": "https://x102zam.s3.ap-south-2.amazonaws.com/hero.mp4",
     "posterSrc": "/posters/home-hero.jpg",
     "posterAlt": "Assembled modular QurA-I clinical container pod with rooftop solar panels, satellite dish, and illuminated exam bay",
     "backdropWordmark": "THYNX AI"

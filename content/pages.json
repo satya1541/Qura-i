@@ -54,6 +54,37 @@
     "eyebrow": "Recognition · Verification Registry",
     "heading": "Institutional registrations, standards & compliance governance",
     "description": "This verification registry publishes institutional registrations and programme memberships strictly once verification documents and public display authorization are confirmed.",
+    "supportedBy": {
+      "eyebrow": "Supported by",
+      "heading": "National & state ecosystem support",
+      "description": "Thynx AI Private Limited participates in national and regional startup incubation, innovation, and deep-tech product development ecosystems across India.",
+      "items": [
+        {
+          "name": "Startup India",
+          "subtitle": "DPIIT · Government of India",
+          "logoSrc": "/supported by/startup india.png",
+          "logoAlt": "Startup India (DPIIT, Government of India) official logo",
+          "width": 414,
+          "height": 93
+        },
+        {
+          "name": "Startup Odisha",
+          "subtitle": "Government of Odisha",
+          "logoSrc": "/supported by/startup odisha.png",
+          "logoAlt": "Startup Odisha official logo",
+          "width": 903,
+          "height": 302
+        },
+        {
+          "name": "STPI",
+          "subtitle": "Software Technology Parks of India",
+          "logoSrc": "/supported by/stpi.png",
+          "logoAlt": "STPI (Software Technology Parks of India) official logo",
+          "width": 460,
+          "height": 255
+        }
+      ]
+    },
     "emptyStateTitle": "No verified public recognitions are active yet",
     "emptyStateBody": "[OWNER TO SUPPLY] — Certificate IDs, verification documents, and signed public-display authorizations for Startup India, Startup Odisha, MSME/Udyam, and STPI Gangtok are pending release.",
     "complianceNote": "Regulatory governance notice: HIPAA is a legal and regulatory compliance framework rather than a certification, and CE marking applies strictly to eligible conforming products."

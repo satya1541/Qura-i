@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.8] - 2026-12-03 (/recognition Supported By Showcase)
+- Added a "Supported by" architectural logo showcase on `/recognition` (`src/app/recognition/page.tsx`) featuring Startup India, Startup Odisha, and STPI from `public/supported by/`, backed by typed CMS data in `content/pages.json` and `src/lib/content.ts` (`PagesContentSchema.recognition.supportedBy`).
+- Trimmed excess transparent padding losslessly across all three logo PNGs in `public/supported by/` for optical balance while preserving strict Spec M3 verification gating on certificate records.
+
 ## [0.5.7] - 2026-12-03 (Typography Refinement & Pill/Dot Removal)
 - Replaced monospace (`font-mono`) English eyebrow labels and callouts with refined `Sora` geometric typography (`font-heading`) across `HeroSection.tsx`, `EditorialHero.tsx`, `team-section-1.tsx`, `LabsSection.tsx`, `ProductsSection.tsx`, `not-found.tsx`, `motion-footer.tsx`, `PodVisualShowcase.tsx`, `PodSequenceStage.tsx`, `PodOrbitViewer.tsx`, `ConnectArchitectureSvg.tsx`, and page headers (`/qura`, `/qura/pod`, `/qura/connect`, `/labs`), while keeping `font-mono tabular-nums` strictly for numeric indices and telemetry values.
 - Removed the rounded pill container and indicator dot from hero and page-header eyebrows in `HeroSection.tsx` and `EditorialHero.tsx` so the uppercase tracked `Sora` eyebrow renders cleanly above the headline.

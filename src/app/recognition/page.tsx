@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { getPagesContent, getVerifiedRecognitions } from '@/lib/content';
 import {
@@ -66,16 +67,79 @@ export default function RecognitionPage() {
         description={recognition.description}
       />
 
-      <section className="py-16 sm:py-24">
+      <section
+        id="supported-by"
+        aria-labelledby="supported-by-heading"
+        className="border-b border-charcoal/[0.08] py-16 sm:py-20"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-pod-accent-text">
+              {recognition.supportedBy.eyebrow}
+            </p>
+            <h2
+              id="supported-by-heading"
+              className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
+            >
+              {recognition.supportedBy.heading}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+              {recognition.supportedBy.description}
+            </p>
+          </div>
+
+          <div
+            data-testid="supported-by-grid"
+            className="mt-10 grid gap-6 sm:grid-cols-3"
+          >
+            {recognition.supportedBy.items.map((partner) => (
+              <div
+                key={partner.name}
+                className="flex flex-col justify-between rounded-2xl border border-charcoal/10 bg-surface-light p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md"
+              >
+                <div className="flex h-28 items-center justify-center rounded-xl bg-surface-light px-4 py-3">
+                  <Image
+                    src={partner.logoSrc}
+                    alt={partner.logoAlt}
+                    width={partner.width}
+                    height={partner.height}
+                    sizes="(max-width: 640px) 80vw, 480px"
+                    className="max-h-20 w-full max-w-[220px] object-contain"
+                  />
+                </div>
+                <div className="mt-6 border-t border-charcoal/[0.07] pt-4">
+                  <h3 className="font-heading text-base font-medium text-charcoal">
+                    {partner.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-light">
+                    {partner.subtitle}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 max-w-2xl">
+            <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-electric">
+              Verification registry
+            </p>
+            <h2 className="mt-2 font-heading text-xl font-medium tracking-tight text-charcoal sm:text-2xl">
+              Published certificate &amp; compliance records
+            </h2>
+          </div>
+
           {verified.length === 0 ? (
             <div
               data-testid="recognition-empty-state"
               className="rounded-2xl border border-charcoal/10 bg-surface-light p-8 sm:p-10"
             >
-              <h2 className="font-heading text-2xl font-medium text-charcoal">
+              <h3 className="font-heading text-xl font-medium text-charcoal sm:text-2xl">
                 {recognition.emptyStateTitle}
-              </h2>
+              </h3>
               <div className="mt-4">
                 <PlaceholderBadge label={recognition.emptyStateBody} />
               </div>
@@ -88,7 +152,7 @@ export default function RecognitionPage() {
                     {item.name}
                   </div>
                   <div className="text-sm text-muted-light sm:col-span-4">{item.issuer}</div>
-                  <div className="font-mono text-xs text-charcoal sm:col-span-4 sm:text-right">
+                  <div className="font-mono tabular-nums text-xs text-charcoal sm:col-span-4 sm:text-right">
                     {item.certificateNumber}
                   </div>
                 </div>

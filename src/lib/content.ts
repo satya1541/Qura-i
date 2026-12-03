@@ -506,6 +506,21 @@ export const PagesContentSchema = z.object({
     eyebrow: z.string(),
     heading: z.string(),
     description: z.string(),
+    supportedBy: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      description: z.string(),
+      items: z.array(
+        z.object({
+          name: z.string(),
+          subtitle: z.string(),
+          logoSrc: z.string(),
+          logoAlt: z.string(),
+          width: z.number(),
+          height: z.number(),
+        }),
+      ),
+    }),
     emptyStateTitle: z.string(),
     emptyStateBody: z.string(),
     complianceNote: z.string(),

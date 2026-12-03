@@ -14,7 +14,7 @@ export type { PcbComponentSpec };
 interface LabsPcbCanvasProps {
   tier: Exclude<CapabilityTier, 'static'>;
   scrollProgressRef: React.MutableRefObject<number>;
-  activeComponentId: string | null;
+  pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   onFirstFrame?: () => void;
 }
 
@@ -252,13 +252,14 @@ function EdgeCubeModule({ tier }: { tier: Exclude<CapabilityTier, 'static'> }) {
 function ProceduralPcbAssembly({
   tier,
   scrollProgressRef,
-  activeComponentId,
+  pointerRef,
 }: {
   tier: Exclude<CapabilityTier, 'static'>;
   scrollProgressRef: React.MutableRefObject<number>;
-  activeComponentId: string | null;
+  pointerRef: React.MutableRefObject<{ x: number; y: number }>;
 }) {
   const { camera } = useThree();
+  const easelRef = useRef<THREE.Group>(null);
   const pinsMeshRef = useRef<THREE.InstancedMesh>(null);
   const smdCapsRef = useRef<THREE.InstancedMesh>(null);
   const inductorsRef = useRef<THREE.InstancedMesh>(null);
@@ -380,25 +381,24 @@ function ProceduralPcbAssembly({
 
   useFrame(() => {
     const scroll = scrollProgressRef.current;
-    const activeSpec = PCB_COMPONENTS.find((c) => c.id === activeComponentId);
-    if (activeSpec) {
-      camera.position.lerp(
-        new THREE.Vector3(activeSpec.position[0] * 0.55 + 1.55, 1.72, activeSpec.position[2] * 0.55 + 2.35),
-        0.08,
-      );
-      camera.lookAt(activeSpec.position[0], activeSpec.position[1], activeSpec.position[2]);
-    } else {
-      // Dynamic 3/4 macro framing exposing white perforated face AND anodized cyan right side + PCB inductors
-      const targetZ = THREE.MathUtils.lerp(3.05, 2.15, scroll);
-      const targetY = THREE.MathUtils.lerp(1.88, 1.32, scroll);
-      const targetX = THREE.MathUtils.lerp(1.75, 0.95, scroll);
-      camera.position.lerp(new THREE.Vector3(targetX, targetY, targetZ), 0.08);
-      camera.lookAt(0.18, 0.24, 0.02);
+    const pointer = pointerRef.current;
+
+    if (easelRef.current) {
+      // Gentle pointer parallax while keeping the honeycomb face & PCB tilted squarely toward screen
+      const targetRotX = 0.68 - pointer.y * 0.08;
+      const targetRotY = -0.34 + pointer.x * 0.12;
+      easelRef.current.rotation.x = THREE.MathUtils.lerp(easelRef.current.rotation.x, targetRotX, 0.08);
+      easelRef.current.rotation.y = THREE.MathUtils.lerp(easelRef.current.rotation.y, targetRotY, 0.08);
     }
+
+    const targetZ = THREE.MathUtils.lerp(3.15, 2.35, scroll);
+    const targetY = THREE.MathUtils.lerp(0.28, 0.22, scroll);
+    camera.position.lerp(new THREE.Vector3(0.08, targetY, targetZ), 0.08);
+    camera.lookAt(0.08, 0.14, 0);
   });
 
   return (
-    <group position={[0.18, -0.06, 0]} rotation={[0.04, -0.26, 0.02]}>
+    <group ref={easelRef} position={[0.16, 0.04, 0]} rotation={[0.68, -0.34, 0]}>
       {/* Main Multilayer PCB Substrate */}
       <mesh position={[0, 0, 0]} receiveShadow={tier === 'high'} material={materials.boardEdge}>
         <boxGeometry args={[4.8, 0.1, 3.05]} />
@@ -442,7 +442,6 @@ function ProceduralPcbAssembly({
 
       {/* Peripheral PCB IC Packages & Shielded Cans */}
       {PCB_COMPONENTS.filter((c) => c.id !== 'edge-box').map((comp) => {
-        const isSelected = comp.id === activeComponentId;
         const isRfShield = comp.id === 'rf-module';
         return (
           <group key={comp.id} position={comp.position}>
@@ -451,7 +450,7 @@ function ProceduralPcbAssembly({
               radius={0.015}
               smoothness={2}
               castShadow={tier === 'high'}
-              material={isSelected ? materials.highlight : isRfShield ? materials.rfMetal : materials.chip}
+              material={isRfShield ? materials.rfMetal : materials.chip}
             />
             <mesh position={[-0.2, 0.063, 0.2]} material={materials.cyanTrim}>
               <cylinderGeometry args={[0.025, 0.025, 0.01, 12]} />
@@ -491,7 +490,7 @@ function PcbStats({
 export default function LabsPcbCanvas({
   tier,
   scrollProgressRef,
-  activeComponentId,
+  pointerRef,
   onFirstFrame,
 }: LabsPcbCanvasProps) {
   const [isVisible, setIsVisible] = useState(true);
@@ -521,7 +520,7 @@ export default function LabsPcbCanvas({
       frameloop={isVisible && isTabActive ? 'always' : 'never'}
       dpr={tier === 'high' ? [1, 1.75] : [1, 1.25]}
       shadows={tier === 'high'}
-      camera={{ position: [1.75, 1.88, 3.05], fov: 35, near: 0.1, far: 30 }}
+      camera={{ position: [0.08, 0.28, 3.15], fov: 35, near: 0.1, far: 30 }}
       gl={{
         antialias: true,
         toneMapping: THREE.ACESFilmicToneMapping,
@@ -530,22 +529,22 @@ export default function LabsPcbCanvas({
       aria-hidden="true"
     >
       <color attach="background" args={[TOKENS.colors.navyDeep]} />
-      <fog attach="fog" args={[TOKENS.colors.navyDeep, 4.4, 8.8]} />
+      <fog attach="fog" args={[TOKENS.colors.navyDeep, 4.6, 9.2]} />
 
       <ambientLight intensity={0.48} />
-      <directionalLight position={[-3.2, 6.5, 4.2]} intensity={2.05} color={TOKENS.colors.white} castShadow={tier === 'high'} />
-      <directionalLight position={[4.5, 2.5, -2.5]} intensity={1.15} color={TOKENS.colors.podLedCyan} />
+      <directionalLight position={[-2.6, 4.2, 5.4]} intensity={2.05} color={TOKENS.colors.white} castShadow={tier === 'high'} />
+      <directionalLight position={[4.5, 1.8, 2.2]} intensity={1.15} color={TOKENS.colors.podLedCyan} />
 
       <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={2.4} color={TOKENS.colors.white} scale={[8, 2.5, 1]} position={[0, 5, 2]} rotation={[Math.PI / 2, 0, 0]} />
-        <Lightformer form="rect" intensity={1.4} color={TOKENS.colors.podLedCyan} scale={[5, 2, 1]} position={[4, 2, -3]} rotation={[0, -Math.PI / 3, 0]} />
+        <Lightformer form="rect" intensity={2.4} color={TOKENS.colors.white} scale={[8, 2.5, 1]} position={[0, 4, 4]} rotation={[Math.PI / 4, 0, 0]} />
+        <Lightformer form="rect" intensity={1.4} color={TOKENS.colors.podLedCyan} scale={[5, 2, 1]} position={[4, 1, 2]} rotation={[0, -Math.PI / 3, 0]} />
       </Environment>
 
       <Suspense fallback={null}>
         <ProceduralPcbAssembly
           tier={tier}
           scrollProgressRef={scrollProgressRef}
-          activeComponentId={activeComponentId}
+          pointerRef={pointerRef}
         />
       </Suspense>
 

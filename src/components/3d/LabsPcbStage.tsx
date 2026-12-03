@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { PCB_COMPONENTS } from './pcb-components';
 import { useCapabilityTier } from './capability-tier';
 
 const LazyLabsPcbCanvas = dynamic(() => import('./LabsPcbCanvas'), {
@@ -16,16 +15,17 @@ interface LabsPcbStageProps {
 }
 
 /**
- * Thynx Labs 3D PCB Hero viewport with scroll-linked zoom and hover/focus component labels.
+ * Thynx Labs 3D PCB Hero viewport featuring the front-facing white & cyan Edge Compute
+ * cube mounted on a cobalt multilayer PCB with subtle scroll zoom & pointer parallax.
  * Mounts zero WebGL canvas on Static tier or prefers-reduced-motion.
  */
 export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
   const tier = useCapabilityTier();
   const [canvasReady, setCanvasReady] = useState(false);
-  const [activeComponentId, setActiveComponentId] = useState<string | null>(null);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef(0);
+  const pointerRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     if (!tier || tier === 'static') return;
@@ -61,85 +61,68 @@ export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
     };
   }, [tier]);
 
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (!stageRef.current || tier === 'static') return;
+      const rect = stageRef.current.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      pointerRef.current = {
+        x: Math.max(-1, Math.min(1, nx)),
+        y: Math.max(-1, Math.min(1, ny)),
+      };
+    },
+    [tier],
+  );
+
+  const handlePointerLeave = useCallback(() => {
+    pointerRef.current = { x: 0, y: 0 };
+  }, []);
+
   const handleFirstFrame = useCallback(() => setCanvasReady(true), []);
   const showCanvas = tier === 'high' || tier === 'mid';
-  const activeDetail = PCB_COMPONENTS.find((c) => c.id === activeComponentId);
 
   return (
-    <div className="space-y-4">
-      <div
-        id="labs-pcb-viewport"
-        ref={stageRef}
-        data-tier={tier ?? 'pending'}
-        data-canvas-ready={canvasReady ? 'true' : 'false'}
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-navy"
-        role="region"
-        aria-label="Interactive 3D PCB hardware assembly with ThynxAI Edge Compute enclosure"
-      >
-        {showCanvas && (
-          <div className="absolute inset-0 z-10">
-            <LazyLabsPcbCanvas
-              tier={tier}
-              scrollProgressRef={scrollProgressRef}
-              activeComponentId={activeComponentId}
-              onFirstFrame={handleFirstFrame}
-            />
-          </div>
-        )}
-
-        <div
-          className={`poster-fade pointer-events-none absolute inset-0 z-20 ${
-            canvasReady && showCanvas ? 'opacity-0' : 'opacity-100'
-          }`}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={posterSrc}
-            alt={posterAlt}
-            fetchPriority="high"
-            className="h-full w-full object-cover"
+    <div
+      id="labs-pcb-viewport"
+      ref={stageRef}
+      data-tier={tier ?? 'pending'}
+      data-canvas-ready={canvasReady ? 'true' : 'false'}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-navy"
+      role="region"
+      aria-label="Interactive 3D PCB hardware assembly with ThynxAI Edge Compute enclosure"
+    >
+      {showCanvas && (
+        <div className="absolute inset-0 z-10">
+          <LazyLabsPcbCanvas
+            tier={tier}
+            scrollProgressRef={scrollProgressRef}
+            pointerRef={pointerRef}
+            onFirstFrame={handleFirstFrame}
           />
         </div>
+      )}
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-navy via-transparent to-transparent"
+      <div
+        className={`poster-fade pointer-events-none absolute inset-0 z-20 ${
+          canvasReady && showCanvas ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={posterSrc}
+          alt={posterAlt}
+          fetchPriority="high"
+          className="h-full w-full object-cover"
         />
       </div>
 
-      {/* Quiet inspection caption + hairline architectural component selector */}
-      <p className="font-mono text-xs text-pod-accent">
-        {activeDetail
-          ? `${activeDetail.label} — ${activeDetail.detail}`
-          : 'Select or focus a subsystem to inspect the PCB architecture'}
-      </p>
-
       <div
-        className="flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3"
-        role="group"
-        aria-label="PCB hardware components"
-      >
-        {PCB_COMPONENTS.map((comp) => {
-          const selected = comp.id === activeComponentId;
-          return (
-            <button
-              key={comp.id}
-              type="button"
-              onMouseEnter={() => setActiveComponentId(comp.id)}
-              onMouseLeave={() => setActiveComponentId(null)}
-              onFocus={() => setActiveComponentId(comp.id)}
-              onClick={() => setActiveComponentId((prev) => (prev === comp.id ? null : comp.id))}
-              className={`rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors duration-150 ${
-                selected
-                  ? 'border-pod-accent bg-offwhite text-navy'
-                  : 'border-white/10 text-muted-dark hover:border-white/25 hover:text-white'
-              }`}
-            >
-              {comp.label}
-            </button>
-          );
-        })}
-      </div>
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-navy via-transparent to-transparent"
+      />
     </div>
   );
 }

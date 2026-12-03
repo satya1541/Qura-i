@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.4] - 2026-12-03 (Thynx Labs 3D PCB Screen-Facing Framing & Cleanup)
+- Tilted the Thynx Labs Edge Compute & PCB assembly (`src/components/3d/LabsPcbCanvas.tsx`) toward the viewer with cursor parallax and front key lighting.
+- Removed the subsystem inspection prompt and 5-button selector bar beneath the `#labs-pcb-viewport` stage (`src/components/3d/LabsPcbStage.tsx`).
+
 ## [0.5.3] - 2026-12-03 (Thynx Labs 3D Edge Cube & Multilayer PCB Visual Overhaul)
 - Added procedural PBR multilayer cobalt PCB textures (`src/components/3d/pcb-textures.ts`) with radial copper differential traces, gold vias, silkscreen fiducials, and metallic/roughness mapping derived strictly from `TOKENS.colors`.
 - Replaced boxy low-detail placeholder meshes in `src/components/3d/LabsPcbCanvas.tsx` with a beveled white polycarbonate enclosure, diagonal structural ribs, geometric extruded hexagonal honeycomb top/side perforations, recessed 7-blade turbine impeller, instanced ferrite inductors, gold edge fingers, SMD passives, RF shield can, and matching deep-navy depth fog (`16,360` triangles, `33` draw calls).

@@ -31,7 +31,7 @@ export default async function InsightArticlePage({ params }: PostPageProps) {
   if (!post) notFound();
 
   return (
-    <article className="bg-offwhite py-16 text-charcoal sm:py-24">
+    <article className="bg-offwhite pb-16 pt-24 text-charcoal sm:pb-24 sm:pt-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/insights"

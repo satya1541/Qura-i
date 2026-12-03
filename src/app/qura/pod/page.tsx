@@ -47,7 +47,7 @@ export default function QuraPodPage() {
       />
       {/* 1. Hero + 4-stage interactive 3D scroll sequence (PRD §7.2 #1) */}
       <section className="bg-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8 lg:pt-20">
+        <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pt-28">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
             <Link
               href="/qura"

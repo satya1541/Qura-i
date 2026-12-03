@@ -8,12 +8,12 @@ interface HeroSectionProps {
 }
 
 /**
- * Homepage Section 1: Full-bleed edge-to-edge Deep Navy hero with the QurA-Pod
- * modular assembly film positioned unobstructed across the right visual stage.
+ * Homepage Section 1: Full-viewport Deep Navy hero with the QurA-Pod
+ * modular assembly film extending edge-to-edge across 100dvh with zero bottom chrome.
  */
 export function HeroSection({ hero }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-navy pt-20 text-white lg:min-h-[90vh] lg:pt-0">
+    <section className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-navy pt-16 text-white lg:block lg:pt-0">
       {/* Subtle architectural backdrop wordmark */}
       <div
         aria-hidden="true"
@@ -25,7 +25,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
       </div>
 
       {/* Desktop full-bleed film canvas anchored to right 78%; uncropped top media band on mobile */}
-      <div className="relative aspect-[16/10] w-full sm:aspect-video lg:absolute lg:inset-y-0 lg:left-[22%] lg:right-0 lg:aspect-auto lg:w-auto">
+      <div className="relative aspect-[16/10] w-full shrink-0 sm:aspect-video lg:absolute lg:inset-y-0 lg:left-[22%] lg:right-0 lg:aspect-auto lg:w-auto">
         <HeroVideoStage
           videoSrc={hero.videoSrc}
           posterSrc={hero.posterSrc}
@@ -40,8 +40,8 @@ export function HeroSection({ hero }: HeroSectionProps) {
         className="pointer-events-none hidden lg:absolute lg:inset-y-0 lg:left-0 lg:z-20 lg:block lg:w-[58%] lg:bg-gradient-to-r lg:from-navy lg:from-[34%] lg:via-navy/80 lg:via-[58%] lg:to-transparent"
       />
 
-      {/* Left editorial text block sitting cleanly over calm deep navy space */}
-      <div className="pointer-events-none relative z-30 mx-auto flex max-w-7xl flex-col justify-between px-4 pb-10 pt-6 sm:px-6 lg:min-h-[90vh] lg:px-8 lg:pb-10 lg:pt-32">
+      {/* Left editorial text block centered cleanly within full viewport */}
+      <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-10 sm:px-6 lg:min-h-[100dvh] lg:px-8 lg:pb-16 lg:pt-24">
         <div className="pointer-events-auto max-w-md">
           <p className="font-mono text-xs text-pod-accent">{hero.tagline}</p>
 
@@ -68,17 +68,6 @@ export function HeroSection({ hero }: HeroSectionProps) {
               {hero.secondaryCta.label}
             </Link>
           </div>
-        </div>
-
-        {/* Quiet bottom metadata strip */}
-        <div className="pointer-events-auto mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-4 text-xs text-muted-dark lg:mt-16">
-          <span className="font-mono">{hero.conceptCaption}</span>
-          <a
-            href="#recognition"
-            className="font-mono text-muted-dark transition-colors duration-150 hover:text-white"
-          >
-            Scroll to explore ↓
-          </a>
         </div>
       </div>
     </section>

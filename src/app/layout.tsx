@@ -37,11 +37,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteBaseUrl()),
-  title: 'ThynxAI — Building Intelligence. Engineering the Future.',
+  title: 'QurA-I',
   description:
     'Thynx AI Private Limited builds QurA-I healthcare infrastructure and clinical SaaS alongside Thynx Labs IoT, AIoT, PCB, and embedded product engineering.',
   openGraph: {
-    siteName: 'ThynxAI',
+    siteName: 'QurA-I',
     type: 'website',
     images: [{ url: '/images/generated/pod-hero-twilight.jpg', width: 1200, height: 675 }],
   },

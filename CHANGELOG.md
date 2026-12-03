@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.1] - 2026-12-03 (UI Refinements: Brand Identity, Clear Header, Dock Sub-Menu, Full-Viewport Hero)
+- Updated site `<title>` & Open Graph `siteName` to `QurA-I`, replaced `src/app/icon.svg` with cropped cyan circuit-pyramid `src/app/icon.png` derived from `qura-white.png`, and wired `qura-white.png` / `qura-blue.png` into `SiteHeader`.
+- Made `SiteHeader` completely clear/transparent across top and scroll states (`pointer-events-none` bar shell with floating islands) using live luminance surface detection (`detectLightSurfaceUnderHeader`) for crisp ink adaptation on light/dark sections and added fixed-header top clearance on subpages.
+- Replaced off-center vertical Products dropdown with a centered frosted 3-column sub-dock (`src/components/ui/ProductsSubDock.tsx`) matching `Dock` glass geometry, plus a hover-before-click guard so hovering then clicking keeps the sub-dock open.
+- Removed the bottom metadata strip from `HeroSection` and sized the hero stage to `min-h-[100dvh]` for a true full-viewport entrance without white bottom edges peeking in.
+
 ## [0.5.0] - 2026-12-02 (Milestone 5, Hero Assembly Film & Unslop Polish)
 - Replaced homepage 3D hero stage with silent, seamless looping modular pod assembly film (`public/videos/hero-pod.mp4` via `HeroVideoStage.tsx`) and fast-paint poster (`public/posters/home-hero.jpg`), using directional Deep Navy scrims and automatic static poster fallback for Static tier and `prefers-reduced-motion`.
 - Upgraded `/qura/pod` equipment and digital consultation workflow media: replaced raw phone photos with studio renders (`connect-hero-studio.jpg`, `tech-edge-rack.jpg`) and replaced low-res UI dumps with razor-sharp component-rendered `PodWorkflowMockups` (`src/components/ui/PodWorkflowMockups.tsx`).

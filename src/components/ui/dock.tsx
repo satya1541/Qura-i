@@ -122,7 +122,7 @@ function Dock({
             mouseX.set(Infinity);
           }}
           className={cn(
-            'mx-auto flex w-fit items-center gap-1.5 rounded-xl border border-white/10 bg-navy-elevated/90 px-2',
+            'mx-auto flex w-fit items-center gap-1.5 rounded-xl border border-white/15 bg-navy/75 px-2 backdrop-blur-md',
             className,
           )}
           style={{ height: panelHeight }}

@@ -37,8 +37,8 @@ export function EditorialHero({
       }`}
     >
       <div className="relative min-h-[440px] lg:min-h-[540px]">
-        {/* Full-bleed edge-blended studio photography */}
-        <div className="relative h-64 w-full sm:h-80 lg:absolute lg:inset-0 lg:h-full">
+        {/* Full-bleed studio photography positioned clear of left header logo on lg+, edge-feathered into section ground */}
+        <div className="relative h-64 w-full sm:h-80 lg:absolute lg:inset-y-0 lg:left-[18%] lg:right-0 lg:h-full lg:w-auto">
           <Image
             src={visualSrc}
             alt={visualAlt}
@@ -63,7 +63,7 @@ export function EditorialHero({
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:pb-20 lg:pt-28">
           {topSlot && (
             <div
               className={`mb-8 border-b pb-5 ${

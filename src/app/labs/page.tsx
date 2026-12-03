@@ -28,7 +28,7 @@ export default function LabsPage() {
   return (
     <article className="bg-offwhite text-charcoal">
       {/* 1. 3D PCB Hero */}
-      <section className="bg-navy py-16 text-white sm:py-24">
+      <section className="bg-navy pb-16 pt-24 text-white sm:pb-24 sm:pt-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">

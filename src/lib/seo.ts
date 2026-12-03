@@ -40,7 +40,7 @@ export function buildPageMetadata({
       title,
       description,
       url: canonicalUrl,
-      siteName: 'ThynxAI',
+      siteName: 'QurA-I',
       type: 'website',
       images: [
         {

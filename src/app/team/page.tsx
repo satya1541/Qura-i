@@ -1,8 +1,16 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Linkedin } from 'lucide-react';
-import { getPagesContent } from '@/lib/content';
-import { buildPageMetadata } from '@/lib/seo';
+import { getPagesContent, getSiteContent } from '@/lib/content';
+import {
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  getOrganizationId,
+  getSiteBaseUrl,
+  getWebsiteId,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/ui/JsonLd';
 import { TeamSection } from '@/components/ui/team-section-1';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,11 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
     title: team.seo.title,
     description: team.seo.description,
     path: '/team',
+    siteName: 'ThynxAI',
   });
 }
 
 export default function TeamPage() {
-  const { team } = getPagesContent();
+  const { team, about } = getPagesContent();
+  const site = getSiteContent();
+  const baseUrl = getSiteBaseUrl();
 
   const members = team.members.map((member) => ({
     name: member.name,
@@ -32,6 +43,36 @@ export default function TeamPage() {
 
   return (
     <article className="bg-offwhite text-charcoal">
+      <JsonLd
+        id="jsonld-team"
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildBreadcrumbListJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Our Teams', path: '/team' },
+            ]),
+            {
+              '@type': 'AboutPage',
+              '@id': `${baseUrl}/team#webpage`,
+              url: `${baseUrl}/team`,
+              name: team.seo.title,
+              description: team.seo.description,
+              isPartOf: { '@id': getWebsiteId() },
+              mainEntity: team.members.map((m) => ({
+                '@type': 'Person',
+                '@id': `${baseUrl}/#person-subham`,
+                name: m.name,
+                jobTitle: m.designation,
+                image: `${baseUrl}${m.imageSrc}`,
+                sameAs: [m.linkedinUrl],
+                worksFor: { '@id': getOrganizationId() },
+              })),
+            },
+          ],
+        }}
+      />
+
       <TeamSection
         title={team.title}
         description={team.description}
@@ -48,6 +89,50 @@ export default function TeamPage() {
           />
         }
       />
+
+      {/* Verified organizational context & engineering focus areas */}
+      <section className="border-t border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 md:grid-cols-2">
+            <div>
+              <p className="font-mono text-xs text-electric">{site.company.legalName}</p>
+              <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal">
+                Unified engineering across healthcare infrastructure and embedded hardware
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-light">
+                {about.description} Our engineering and leadership structure coordinates physical
+                sub-centre design, edge-to-cloud telemetry, and clinical SaaS interoperability inside
+                a single organization.
+              </p>
+            </div>
+            <div className="divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+              {about.pillars.map((pillar) => (
+                <div key={pillar.title} className="py-4">
+                  <h3 className="font-heading text-base font-medium text-charcoal">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-light">{pillar.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-6 border-t border-charcoal/[0.08] pt-6 text-sm">
+            <Link href="/about" className="font-heading font-medium text-electric hover:text-charcoal">
+              Company overview &amp; structure →
+            </Link>
+            <Link href="/qura" className="font-heading font-medium text-electric hover:text-charcoal">
+              QurA-I Healthcare Platform →
+            </Link>
+            <Link href="/labs" className="font-heading font-medium text-electric hover:text-charcoal">
+              Thynx Labs Engineering Services →
+            </Link>
+            <Link href="/recognition" className="font-heading font-medium text-electric hover:text-charcoal">
+              Recognition &amp; governance →
+            </Link>
+          </div>
+        </div>
+      </section>
     </article>
   );
 }

@@ -2,8 +2,14 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getFormsContent, getQuraParentContent, getSiteContent } from '@/lib/content';
-import { buildPageMetadata, getSiteBaseUrl } from '@/lib/seo';
+import { getFormsContent, getQuraParentContent } from '@/lib/content';
+import {
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  getOrganizationId,
+  getSiteBaseUrl,
+  getWebsiteId,
+} from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { RevealBlock } from '@/components/ui/MotionPrimitives';
@@ -16,6 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: data.seo.title,
     description: data.seo.description,
     path: '/qura',
+    ogImage: '/images/generated/qura-platform-hero.jpg',
+    siteName: 'QurA-I',
   });
 }
 
@@ -23,7 +31,6 @@ export async function generateMetadata(): Promise<Metadata> {
  * QurA-I Parent Product Landing Page — all 12 sections per PRD §7.1.
  */
 export default function QuraParentPage() {
-  const site = getSiteContent();
   const data = getQuraParentContent();
   const forms = getFormsContent();
   const baseUrl = getSiteBaseUrl();
@@ -34,20 +41,47 @@ export default function QuraParentPage() {
         id="jsonld-qura"
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: 'QurA-I',
-          description: data.seo.description,
-          url: `${baseUrl}/qura`,
-          brand: { '@type': 'Brand', name: site.company.name },
-          manufacturer: { '@type': 'Organization', name: site.company.legalName },
-          category: 'Healthcare Infrastructure & Clinical Technology Platform',
+          '@graph': [
+            buildBreadcrumbListJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'QurA-I', path: '/qura' },
+            ]),
+            {
+              '@type': 'WebPage',
+              '@id': `${baseUrl}/qura#webpage`,
+              url: `${baseUrl}/qura`,
+              name: data.seo.title,
+              description: data.seo.description,
+              isPartOf: { '@id': getWebsiteId() },
+              about: { '@id': `${baseUrl}/qura#product` },
+            },
+            {
+              '@type': 'Product',
+              '@id': `${baseUrl}/qura#product`,
+              name: 'QurA-I',
+              description: data.seo.description,
+              url: `${baseUrl}/qura`,
+              image: [
+                `${baseUrl}/images/generated/qura-platform-hero.jpg`,
+                `${baseUrl}/images/generated/pod-hero-twilight.jpg`,
+                `${baseUrl}/images/product/qura-monitor-ui.png`,
+              ],
+              brand: { '@type': 'Brand', name: 'QurA-I' },
+              manufacturer: { '@id': getOrganizationId() },
+              category: 'Healthcare Infrastructure & Clinical Technology Platform',
+              isRelatedTo: [
+                { '@id': `${baseUrl}/qura/pod#product` },
+                { '@id': `${baseUrl}/qura/connect#software` },
+              ],
+            },
+          ],
         }}
       />
       {/* 1. Hero and product introduction */}
       <EditorialHero
         variant="dark"
         visualSrc="/images/generated/qura-platform-hero.jpg"
-        visualAlt="Studio architectural render uniting the modular QurA-Pod healthcare unit, edge telemetry compute box, and bedside clinical vital display"
+        visualAlt="QurA-I modular healthcare pod, edge telemetry box, and bedside clinical vital display"
         topSlot={
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Image
@@ -125,6 +159,27 @@ export default function QuraParentPage() {
               </div>
             ))}
           </div>
+          <div className="border-t border-charcoal/[0.08] pt-8 lg:col-span-12">
+            <h3 className="font-heading text-xl font-medium text-charcoal">
+              What is QurA-I and how do QurA-Pod and QurA-Connect work together?
+            </h3>
+            <p className="mt-2.5 max-w-4xl text-sm leading-relaxed text-muted-light sm:text-base">
+              QurA-I is the unified healthcare technology architecture engineered by Thynx AI Private
+              Limited to connect underserved clinical sites and multi-facility provider networks.
+              Instead of deploying hardware and software from separate vendors, QurA-I integrates
+              standardized container infrastructure (
+              <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                QurA-Pod
+              </Link>
+              ) with a non-disruptive clinical interoperability SaaS layer (
+              <Link href="/qura/connect" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                QurA-Connect
+              </Link>
+              ). At the edge, local compute nodes buffer vital streams and run structured symptom
+              triage workflows even during backhaul disruptions, synchronizing clean records to
+              specialist consoles as connectivity permits.
+            </p>
+          </div>
         </RevealBlock>
       </section>
 
@@ -152,9 +207,9 @@ export default function QuraParentPage() {
               <Image
                 src={data.podIntro.visualSrc}
                 alt={data.podIntro.visualAlt}
-                width={1408}
+                width={1376}
                 height={768}
-                loading="eager"
+                sizes="(max-width: 1023px) 100vw, 58vw"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -170,9 +225,9 @@ export default function QuraParentPage() {
               <Image
                 src={data.connectIntro.visualSrc}
                 alt={data.connectIntro.visualAlt}
-                width={1280}
-                height={720}
-                loading="eager"
+                width={1400}
+                height={788}
+                sizes="(max-width: 1023px) 100vw, 58vw"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -229,13 +284,24 @@ export default function QuraParentPage() {
               <Image
                 src={data.edgeIntelligence.visualSrc}
                 alt={data.edgeIntelligence.visualAlt}
-                width={1200}
-                height={900}
-                loading="eager"
+                width={1376}
+                height={768}
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 className="h-full w-full object-cover"
               />
             </div>
           </div>
+        </div>
+        <div className="mx-auto mt-8 flex max-w-7xl flex-wrap gap-6 border-t border-charcoal/[0.08] px-4 pt-6 text-sm sm:px-6 lg:px-8">
+          <Link href="/technology" className="font-heading font-medium text-electric hover:text-charcoal">
+            Explore full technology stack →
+          </Link>
+          <Link href="/labs" className="font-heading font-medium text-electric hover:text-charcoal">
+            Hardware &amp; edge engineering by Thynx Labs →
+          </Link>
+          <Link href="/team" className="font-heading font-medium text-electric hover:text-charcoal">
+            Meet our engineering leadership →
+          </Link>
         </div>
       </section>
 

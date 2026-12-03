@@ -119,7 +119,7 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
                     alt={section.connectVisuals.primaryUiAlt}
                     width={1280}
                     height={720}
-                    loading="eager"
+                    sizes="(max-width: 1023px) 100vw, 58vw"
                     className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                   />
                 </div>
@@ -129,7 +129,7 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
                     alt={section.connectVisuals.secondaryUiAlt}
                     width={1280}
                     height={720}
-                    loading="eager"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 80vw, 44vw"
                     className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                   />
                 </div>

@@ -1,11 +1,19 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   getFormsContent,
   getPagesContent,
   getServicesContent,
   getSiteContent,
 } from '@/lib/content';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  getOrganizationId,
+  getSiteBaseUrl,
+  getWebsiteId,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { ContactEnquiryHub } from '@/components/forms/ContactEnquiryHub';
@@ -16,6 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pages.contact.seo.title,
     description: pages.contact.seo.description,
     path: '/contact',
+    ogImage: '/images/generated/about-engineering-lab.jpg',
+    siteName: 'ThynxAI',
   });
 }
 
@@ -40,9 +50,31 @@ export default async function ContactPage({
   const { company } = getSiteContent();
   const forms = getFormsContent();
   const services = getServicesContent();
+  const baseUrl = getSiteBaseUrl();
 
   return (
     <article className="bg-offwhite text-charcoal">
+      <JsonLd
+        id="jsonld-contact"
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildBreadcrumbListJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Contact', path: '/contact' },
+            ]),
+            {
+              '@type': 'ContactPage',
+              '@id': `${baseUrl}/contact#webpage`,
+              url: `${baseUrl}/contact`,
+              name: contact.seo.title,
+              description: contact.seo.description,
+              isPartOf: { '@id': getWebsiteId() },
+              mainEntity: { '@id': getOrganizationId() },
+            },
+          ],
+        }}
+      />
       <EditorialHero
         variant="dark"
         visualSrc="/images/generated/about-engineering-lab.jpg"
@@ -72,6 +104,17 @@ export default async function ContactPage({
               <div>
                 <PlaceholderBadge label={company.address} />
               </div>
+            </div>
+            <div className="flex flex-wrap gap-4 border-t border-charcoal/[0.08] pt-4 text-xs">
+              <Link href="/qura" className="font-heading font-medium text-electric hover:text-charcoal">
+                QurA-I Platform →
+              </Link>
+              <Link href="/labs" className="font-heading font-medium text-electric hover:text-charcoal">
+                Thynx Labs →
+              </Link>
+              <Link href="/privacy" className="font-heading font-medium text-electric hover:text-charcoal">
+                Privacy Policy →
+              </Link>
             </div>
           </div>
 

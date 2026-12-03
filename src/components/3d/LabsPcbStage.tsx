@@ -1,8 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useCapabilityTier } from './capability-tier';
+import { PCB_COMPONENTS } from './pcb-components';
 
 const LazyLabsPcbCanvas = dynamic(() => import('./LabsPcbCanvas'), {
   ssr: false,
@@ -110,12 +112,14 @@ export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
           canvasReady && showCanvas ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={posterSrc}
           alt={posterAlt}
+          fill
+          priority
           fetchPriority="high"
-          className="h-full w-full object-cover"
+          sizes="(max-width: 1023px) 100vw, 58vw"
+          className="object-cover"
         />
       </div>
 
@@ -123,6 +127,17 @@ export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-navy via-transparent to-transparent"
       />
+
+      <div className="sr-only">
+        <h2>Edge compute &amp; multilayer PCB subsystems</h2>
+        <ul>
+          {PCB_COMPONENTS.map((comp) => (
+            <li key={comp.id}>
+              <strong>{comp.label}:</strong> {comp.detail}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

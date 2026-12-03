@@ -367,14 +367,14 @@ export function CinematicFooter({ site }: CinematicFooterProps) {
               <p className="font-mono text-xs text-pod-accent">
                 {site.company.legalName} · {site.company.tagline}
               </p>
-              <h2 className="mt-3 font-heading text-4xl font-medium tracking-tight text-white sm:text-6xl">
+              <p className="mt-3 font-heading text-4xl font-medium tracking-tight text-white sm:text-6xl">
                 Engineering What Comes Next
-              </h2>
+              </p>
             </div>
 
             <div ref={linksRef} className="mt-8 flex w-full flex-col items-center gap-5">
               {/* Primary Product & Engineering Track Magnetic Pills */}
-              <div className="flex w-full flex-wrap justify-center gap-3">
+              <nav aria-label="Product and division navigation" className="flex w-full flex-wrap justify-center gap-3">
                 <MagneticButton
                   href="/qura"
                   activeMotion={footerInRange}
@@ -420,16 +420,16 @@ export function CinematicFooter({ site }: CinematicFooterProps) {
                   <span>Open enquiry form</span>
                   <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
                 </MagneticButton>
-              </div>
+              </nav>
 
               {/* Secondary Company, Registry & Legal Pills */}
-              <div className="flex w-full flex-wrap justify-center gap-2.5">
+              <nav aria-label="Company and legal navigation" className="flex w-full flex-wrap justify-center gap-2.5">
                 {site.footer.labsLinks.slice(1).map((link) => (
                   <MagneticButton
                     key={link.href}
                     href={link.href}
                     activeMotion={footerInRange}
-                    className="footer-glass-pill rounded-full px-4 py-2 text-xs font-medium text-muted-dark hover:text-white"
+                    className="footer-glass-pill rounded-full px-4 py-2.5 text-xs font-medium text-muted-dark hover:text-white"
                   >
                     {link.label}
                   </MagneticButton>
@@ -439,12 +439,12 @@ export function CinematicFooter({ site }: CinematicFooterProps) {
                     key={legal.href}
                     href={legal.href}
                     activeMotion={footerInRange}
-                    className="footer-glass-pill rounded-full px-4 py-2 text-xs font-medium text-muted-dark hover:text-white"
+                    className="footer-glass-pill rounded-full px-4 py-2.5 text-xs font-medium text-muted-dark hover:text-white"
                   >
                     {legal.label}
                   </MagneticButton>
                 ))}
-              </div>
+              </nav>
 
               {/* Verified contact placeholder & social placeholders */}
               <div className="mt-1 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center font-mono text-xs text-muted-dark">
@@ -461,16 +461,24 @@ export function CinematicFooter({ site }: CinematicFooterProps) {
               {site.company.copyright}
             </div>
 
-            <div className="footer-glass-pill order-1 flex flex-wrap items-center justify-center gap-4 rounded-full px-5 py-2 text-xs text-muted-dark md:order-2">
-              {site.footer.socialLinks.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  className="font-mono text-[11px] transition-colors duration-150 hover:text-white"
-                >
-                  {social.label}
-                </Link>
-              ))}
+            <div className="footer-glass-pill order-1 flex flex-wrap items-center justify-center gap-4 rounded-full px-5 py-2.5 text-xs text-muted-dark md:order-2">
+              {site.footer.socialLinks.map((social) =>
+                social.href.startsWith('http') ? (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[11px] transition-colors duration-150 hover:text-white"
+                  >
+                    {social.label}
+                  </a>
+                ) : (
+                  <span key={social.label} className="font-mono text-[11px] text-muted-dark/75">
+                    {social.label}
+                  </span>
+                ),
+              )}
               <span aria-hidden="true" className="text-white/20">
                 |
               </span>

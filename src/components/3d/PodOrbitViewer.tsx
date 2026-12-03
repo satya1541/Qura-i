@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { POD_CONFIG } from '@content/pod.config';
@@ -65,8 +66,13 @@ export function PodOrbitViewer({
               canvasReady && showCanvas ? 'opacity-0' : 'opacity-100'
             }`}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={posterSrc} alt={posterAlt} className="h-full w-full object-cover" />
+            <Image
+              src={posterSrc}
+              alt={posterAlt}
+              fill
+              sizes="(max-width: 1023px) 100vw, 66vw"
+              className="object-cover"
+            />
           </div>
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-navy/85 px-4 py-2 text-xs text-muted-dark backdrop-blur-sm">
@@ -132,6 +138,18 @@ export function PodOrbitViewer({
             {activeHotspot.summary}
           </p>
         </div>
+
+        {/* All modular subsystem descriptions exposed for SSR and assistive technology */}
+        <dl className="sr-only">
+          {POD_CONFIG.modules.map((mod) => (
+            <div key={mod.id}>
+              <dt>
+                {mod.label} ({mod.category})
+              </dt>
+              <dd>{mod.summary}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   );

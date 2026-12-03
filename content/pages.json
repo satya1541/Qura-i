@@ -2,7 +2,7 @@
   "technology": {
     "seo": {
       "title": "Technology Capabilities | ThynxAI",
-      "description": "Core capabilities across Artificial Intelligence, Hybrid AI, Edge Computing, IoT/AIoT, Embedded Systems, Electronics Engineering, Cloud Technologies, and Product Engineering."
+      "description": "Explore ThynxAI's core engineering stack across AI, Hybrid AI, Edge Computing, IoT/AIoT, Embedded Systems, Electronics, Cloud, and Product Engineering."
     },
     "eyebrow": "Technology · Thynx AI Private Limited",
     "heading": "Full-stack deep-tech engineering from silicon to cloud",
@@ -11,7 +11,7 @@
   "about": {
     "seo": {
       "title": "About Us | Thynx AI Private Limited",
-      "description": "Learn about Thynx AI Private Limited, our two core pillars QurA-I and Thynx Labs, and our engineering philosophy."
+      "description": "Learn about Thynx AI Private Limited, uniting the QurA-I healthcare intelligence platform and Thynx Labs IoT and embedded engineering."
     },
     "eyebrow": "About Us · Thynx AI Private Limited",
     "heading": "Building Intelligence. Engineering the Future.",
@@ -33,7 +33,7 @@
       "title": "Our Teams | QurA-I — Thynx AI Private Limited",
       "description": "Meet the leadership and engineering team driving QurA-I healthcare infrastructure, clinical software, and Thynx Labs product engineering."
     },
-    "title": "TEAMS",
+    "title": "ThynxAI & QurA-I Leadership Team",
     "description": "The leadership and engineering minds uniting QurA-I modular healthcare infrastructure, clinical interoperability software, and Thynx Labs embedded innovation.",
     "ctaLabel": "Work with us",
     "ctaHref": "/contact",
@@ -49,19 +49,19 @@
   "recognition": {
     "seo": {
       "title": "Institutional Recognition & Compliance | ThynxAI",
-      "description": "Verified registrations, ecosystem affiliations, and compliance governance for Thynx AI Private Limited."
+      "description": "Official verification registry and compliance governance policies for Thynx AI Private Limited, publishing display-authorized items only."
     },
     "eyebrow": "Recognition · Verification Registry",
     "heading": "Institutional registrations, standards & compliance governance",
-    "description": "In accordance with PRD §9 Module 10, this page displays only items verified with public display authorization. Pending, expired, or unapproved items remain hidden from active badges.",
+    "description": "This verification registry publishes institutional registrations and programme memberships strictly once verification documents and public display authorization are confirmed.",
     "emptyStateTitle": "No verified public recognitions are active yet",
-    "emptyStateBody": "[OWNER TO SUPPLY] — Certificate IDs, verification documents, and signed public-display authorizations for Startup India, Startup Odisha, MSME/Udyam, and STPI Gangtok are tracked in docs/open-items.md.",
+    "emptyStateBody": "[OWNER TO SUPPLY] — Certificate IDs, verification documents, and signed public-display authorizations for Startup India, Startup Odisha, MSME/Udyam, and STPI Gangtok are pending release.",
     "complianceNote": "Regulatory governance notice: HIPAA is a legal and regulatory compliance framework rather than a certification, and CE marking applies strictly to eligible conforming products."
   },
   "insights": {
     "seo": {
       "title": "Insights & Engineering Notes | ThynxAI",
-      "description": "Engineering perspectives, product architecture notes, and official updates from ThynxAI, QurA-I, and Thynx Labs."
+      "description": "Engineering perspectives, hardware architecture walkthroughs, and official updates covering ThynxAI, QurA-I, and Thynx Labs systems."
     },
     "eyebrow": "Insights · Journal & Announcements",
     "heading": "Engineering notes and product announcements",
@@ -79,7 +79,7 @@
   "privacy": {
     "seo": {
       "title": "Privacy Policy (Draft) | ThynxAI",
-      "description": "Draft privacy policy notice for Thynx AI Private Limited pending legal review."
+      "description": "Draft privacy and data-handling notice for Thynx AI Private Limited enquiry intake, document uploads, and cookie consent preferences."
     },
     "eyebrow": "Draft Legal Document",
     "heading": "Privacy Policy [Draft — OWNER TO SUPPLY]",
@@ -97,7 +97,7 @@
   "terms": {
     "seo": {
       "title": "Terms & Conditions (Draft) | ThynxAI",
-      "description": "Draft terms and conditions notice for Thynx AI Private Limited pending legal review."
+      "description": "Draft terms governing the Thynx AI Private Limited website, concept visualisations, and QurA-I or Thynx Labs engineering enquiry tracks."
     },
     "eyebrow": "Draft Legal Document",
     "heading": "Terms & Conditions [Draft — OWNER TO SUPPLY]",

@@ -26,7 +26,7 @@ export function GoogleAnalytics() {
 function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('js', new Date());
-gtag('config', '${measurementId}', { anonymize_ip: true });`}
+gtag('config', ${JSON.stringify(measurementId)}, { anonymize_ip: true });`}
       </Script>
     </>
   );

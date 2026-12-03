@@ -40,7 +40,7 @@ export function CookieConsentBanner() {
             type="button"
             data-testid="cookie-decline-btn"
             onClick={() => updateCookieConsent('declined')}
-            className="inline-flex h-9 items-center rounded-lg border border-charcoal/20 bg-offwhite px-3.5 font-heading text-xs font-medium text-charcoal transition-colors duration-150 hover:border-charcoal"
+            className="inline-flex h-11 items-center rounded-lg border border-charcoal/20 bg-offwhite px-4 font-heading text-xs font-medium text-charcoal transition-colors duration-150 hover:border-charcoal"
           >
             Decline optional
           </button>
@@ -48,7 +48,7 @@ export function CookieConsentBanner() {
             type="button"
             data-testid="cookie-accept-btn"
             onClick={() => updateCookieConsent('accepted')}
-            className="inline-flex h-9 items-center rounded-lg bg-navy px-4 font-heading text-xs font-medium text-white transition-colors duration-150 hover:bg-electric"
+            className="inline-flex h-11 items-center rounded-lg bg-navy px-4 font-heading text-xs font-medium text-white transition-colors duration-150 hover:bg-electric"
           >
             Accept analytics
           </button>

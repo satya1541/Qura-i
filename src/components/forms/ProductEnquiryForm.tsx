@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -268,7 +269,12 @@ export function ProductEnquiryForm({ track, forms }: ProductEnquiryFormProps) {
           {...register('privacyConsent', { required: 'Privacy consent is mandatory' })}
           className="mt-0.5 h-4 w-4 rounded border-charcoal/30"
         />
-        <span>{forms.privacyNotice}</span>
+        <span>
+          {forms.privacyNotice}{' '}
+          <Link href="/privacy" className="font-medium underline underline-offset-2 hover:text-electric">
+            View Privacy Policy
+          </Link>
+        </span>
       </label>
       {errors.privacyConsent && <p className={errClass}>{errors.privacyConsent.message}</p>}
 

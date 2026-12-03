@@ -4,7 +4,13 @@ import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { getFormsContent, getQuraPodContent, getSiteContent } from '@/lib/content';
 import { hasSuppliedPodGlb } from '@/lib/pod-asset';
-import { buildPageMetadata, getSiteBaseUrl } from '@/lib/seo';
+import {
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  getOrganizationId,
+  getSiteBaseUrl,
+  getWebsiteId,
+} from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { PodSequenceStage } from '@/components/3d/PodSequenceStage';
 import { PodOrbitViewer } from '@/components/3d/PodOrbitViewer';
@@ -19,6 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pod.seo.title,
     description: pod.seo.description,
     path: '/qura/pod',
+    ogImage: '/images/generated/pod-hero-twilight.jpg',
+    siteName: 'QurA-I',
   });
 }
 
@@ -35,14 +43,41 @@ export default function QuraPodPage() {
         id="jsonld-qura-pod"
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: 'QurA-Pod',
-          description: pod.seo.description,
-          url: `${baseUrl}/qura/pod`,
-          image: `${baseUrl}/images/generated/pod-hero-twilight.jpg`,
-          brand: { '@type': 'Brand', name: site.company.name },
-          manufacturer: { '@type': 'Organization', name: site.company.legalName },
-          category: 'Modular Containerized Healthcare Pod',
+          '@graph': [
+            buildBreadcrumbListJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'QurA-I', path: '/qura' },
+              { name: 'QurA-Pod', path: '/qura/pod' },
+            ]),
+            {
+              '@type': 'WebPage',
+              '@id': `${baseUrl}/qura/pod#webpage`,
+              url: `${baseUrl}/qura/pod`,
+              name: pod.seo.title,
+              description: pod.seo.description,
+              isPartOf: { '@id': getWebsiteId() },
+              about: { '@id': `${baseUrl}/qura/pod#product` },
+            },
+            {
+              '@type': 'Product',
+              '@id': `${baseUrl}/qura/pod#product`,
+              name: 'QurA-Pod',
+              description: pod.seo.description,
+              url: `${baseUrl}/qura/pod`,
+              image: [
+                `${baseUrl}/images/generated/pod-hero-twilight.jpg`,
+                `${baseUrl}/images/generated/pod-exploded-studio.jpg`,
+                `${baseUrl}/images/generated/pod-interior-studio.jpg`,
+              ],
+              brand: { '@type': 'Brand', name: 'QurA-I' },
+              manufacturer: { '@id': getOrganizationId() },
+              category: 'Modular Containerized Healthcare Pod',
+              isRelatedTo: [
+                { '@id': `${baseUrl}/qura#product` },
+                { '@id': `${baseUrl}/qura/connect#software` },
+              ],
+            },
+          ],
         }}
       />
       {/* 1. Hero + 4-stage interactive 3D scroll sequence (PRD §7.2 #1) */}
@@ -149,9 +184,9 @@ export default function QuraPodPage() {
               <Image
                 src={pod.containerInfra.visualSrc}
                 alt={pod.containerInfra.visualAlt}
-                width={1408}
+                width={1376}
                 height={768}
-                loading="eager"
+                sizes="(max-width: 1023px) 100vw, 58vw"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -177,9 +212,9 @@ export default function QuraPodPage() {
                   <Image
                     src={item.src}
                     alt={item.alt}
-                    width={1280}
-                    height={800}
-                    loading="eager"
+                    width={1376}
+                    height={768}
+                    sizes="(max-width: 1023px) 100vw, 33vw"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -235,9 +270,9 @@ export default function QuraPodPage() {
                   <Image
                     src={photo.src}
                     alt={photo.alt}
-                    width={1280}
-                    height={720}
-                    loading="eager"
+                    width={1376}
+                    height={768}
+                    sizes="(max-width: 767px) 100vw, 50vw"
                     className="h-full w-full object-cover object-right transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                   />
                 </div>
@@ -322,13 +357,24 @@ export default function QuraPodPage() {
               <Image
                 src={pod.edgeAiSection.visualSrc}
                 alt={pod.edgeAiSection.visualAlt}
-                width={1408}
+                width={1376}
                 height={768}
-                loading="eager"
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 className="h-auto w-full object-cover"
               />
             </div>
           </div>
+        </div>
+        <div className="mx-auto mt-10 flex max-w-7xl flex-wrap gap-6 border-t border-white/10 px-4 pt-6 text-sm sm:px-6 lg:px-8">
+          <Link href="/qura/connect" className="font-heading font-medium text-pod-accent hover:text-white">
+            Pair with QurA-Connect clinical SaaS →
+          </Link>
+          <Link href="/technology" className="font-heading font-medium text-pod-accent hover:text-white">
+            Explore Hybrid AI &amp; edge architecture →
+          </Link>
+          <Link href="/labs/iot-aiot-product-development" className="font-heading font-medium text-pod-accent hover:text-white">
+            Thynx Labs hardware engineering →
+          </Link>
         </div>
       </section>
 

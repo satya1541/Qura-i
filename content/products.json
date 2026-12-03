@@ -23,7 +23,7 @@
     "documents": [],
     "seo": {
       "title": "QurA-I | Healthcare Intelligence Platform — ThynxAI",
-      "description": "QurA-I is ThynxAI's healthcare intelligence platform unifying QurA-Pod modular infrastructure and QurA-Connect SaaS."
+      "description": "QurA-I is Thynx AI Private Limited's parent healthcare intelligence platform uniting QurA-Pod infrastructure and QurA-Connect SaaS."
     },
     "status": "published"
   },
@@ -52,8 +52,8 @@
     ],
     "documents": [],
     "seo": {
-      "title": "QurA-Pod | Modular Healthcare Infrastructure — QurA-I by ThynxAI",
-      "description": "QurA-Pod is an intelligent modular container-based healthcare facility engineered for last-mile clinical delivery."
+      "title": "QurA-Pod | Modular Healthcare Infrastructure by QurA-I",
+      "description": "An intelligent, modular container-based healthcare facility engineered for smart sub-centres and last-mile clinical delivery."
     },
     "status": "published"
   },
@@ -81,8 +81,8 @@
     ],
     "documents": [],
     "seo": {
-      "title": "QurA-Connect | Healthcare SaaS & Integration Ecosystem — QurA-I",
-      "description": "QurA-Connect is a healthcare SaaS ecosystem engineered to integrate with existing healthcare providers and digital platforms."
+      "title": "QurA-Connect | Clinical SaaS & Integration Ecosystem",
+      "description": "QurA-Connect is an intelligent healthcare SaaS ecosystem built to integrate alongside existing clinics, hospitals, and digital health platforms reliably."
     },
     "status": "published"
   }

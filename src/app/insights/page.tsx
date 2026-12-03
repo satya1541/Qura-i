@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getInsightPosts, getPagesContent } from '@/lib/content';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  getOrganizationId,
+  getSiteBaseUrl,
+  getWebsiteId,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 
@@ -11,15 +18,50 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pages.insights.seo.title,
     description: pages.insights.seo.description,
     path: '/insights',
+    ogImage: '/images/generated/insights-hero-studio.jpg',
+    siteName: 'ThynxAI',
   });
 }
 
 export default function InsightsPage() {
   const { insights } = getPagesContent();
   const posts = getInsightPosts();
+  const publishedPosts = posts.filter((p) => !p.draft);
+  const baseUrl = getSiteBaseUrl();
 
   return (
     <article className="bg-offwhite text-charcoal">
+      <JsonLd
+        id="jsonld-insights"
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildBreadcrumbListJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Insights', path: '/insights' },
+            ]),
+            {
+              '@type': 'Blog',
+              '@id': `${baseUrl}/insights#webpage`,
+              url: `${baseUrl}/insights`,
+              name: insights.seo.title,
+              description: insights.seo.description,
+              isPartOf: { '@id': getWebsiteId() },
+              publisher: { '@id': getOrganizationId() },
+              ...(publishedPosts.length > 0
+                ? {
+                    blogPost: publishedPosts.map((p) => ({
+                      '@type': 'BlogPosting',
+                      headline: p.title,
+                      url: `${baseUrl}/insights/${p.slug}`,
+                      datePublished: p.date,
+                    })),
+                  }
+                : {}),
+            },
+          ],
+        }}
+      />
       <EditorialHero
         variant="dark"
         visualSrc="/images/generated/insights-hero-studio.jpg"

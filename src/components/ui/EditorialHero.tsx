@@ -44,7 +44,8 @@ export function EditorialHero({
             alt={visualAlt}
             fill
             priority
-            sizes="100vw"
+            fetchPriority="high"
+            sizes="(max-width: 1023px) 100vw, 82vw"
             className="object-cover object-right"
           />
           <div

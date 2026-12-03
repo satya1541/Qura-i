@@ -68,6 +68,7 @@ export function ConnectArchitectureSvg({ nodes }: ConnectArchitectureSvgProps) {
                 aria-pressed={selected}
                 className="cursor-pointer focus:outline-none"
               >
+                <title>{`${node.label}: ${node.role}`}</title>
                 <rect
                   x="-74"
                   y="-44"
@@ -110,29 +111,42 @@ export function ConnectArchitectureSvg({ nodes }: ConnectArchitectureSvgProps) {
       </div>
 
       {activeNode && (
-        <div className="mt-4 flex flex-col justify-between gap-4 border-t border-charcoal/[0.08] pt-4 sm:flex-row sm:items-center">
-          <div>
+        <div className="mt-4 border-t border-charcoal/[0.08] pt-5">
+          <div className="mb-4 rounded-xl border border-connect-accent/20 bg-connect-accent-soft/40 p-4">
             <p className="font-mono text-xs text-connect-accent">{activeNode.role}</p>
             <h3 className="mt-1 font-heading text-lg font-medium text-charcoal">
               {activeNode.label}
             </h3>
             <p className="mt-1 text-sm text-muted-light">{activeNode.detail}</p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-1.5">
-            {nodes.map((n) => (
-              <button
-                key={n.id}
-                type="button"
-                onClick={() => setActiveId(n.id)}
-                className={`rounded border px-2.5 py-1 font-mono text-xs transition-colors duration-150 ${
-                  n.id === activeId
-                    ? 'border-connect-accent bg-connect-accent text-white'
-                    : 'border-charcoal/10 bg-offwhite text-muted-light hover:text-charcoal'
-                }`}
-              >
-                {n.label}
-              </button>
-            ))}
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="QurA-Connect API architecture stages">
+            {nodes.map((n, idx) => {
+              const selected = n.id === activeId;
+              return (
+                <button
+                  key={n.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setActiveId(n.id)}
+                  className={`flex flex-col items-start rounded-xl border p-4 text-left transition-colors duration-150 ${
+                    selected
+                      ? 'border-connect-accent bg-surface-light shadow-xs'
+                      : 'border-charcoal/10 bg-offwhite hover:border-connect-accent/50'
+                  }`}
+                >
+                  <span className="font-mono text-xs text-connect-accent">
+                    0{idx + 1} · {n.label}
+                  </span>
+                  <span className="mt-1 font-heading text-sm font-medium text-charcoal">
+                    {n.role}
+                  </span>
+                  <span className="mt-1.5 text-xs leading-relaxed text-muted-light">
+                    {n.detail}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}

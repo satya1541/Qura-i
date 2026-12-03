@@ -91,8 +91,10 @@ export const TeamSection = React.forwardRef<HTMLElement, TeamSectionProps>(
           {/* Header Section */}
           <div className="flex flex-col items-center justify-between gap-6 border-b border-charcoal/[0.08] pb-10 text-center md:flex-row md:items-end md:text-left lg:gap-8">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs tracking-[0.28em] text-electric sm:text-sm">OUR</p>
-              <h1 className="mt-2 font-heading text-4xl font-medium tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
+              <p className="font-mono text-xs tracking-[0.22em] text-electric sm:text-sm">
+                OUR LEADERSHIP &amp; BUILDERS
+              </p>
+              <h1 className="mt-2 font-heading text-3xl font-medium tracking-tight text-charcoal sm:text-5xl">
                 {title}
               </h1>
               <p className="mt-4 text-base leading-relaxed text-muted-light sm:text-lg">

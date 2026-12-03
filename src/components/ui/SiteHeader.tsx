@@ -162,9 +162,30 @@ export function SiteHeader({ site }: SiteHeaderProps) {
             width={160}
             height={47}
             priority
+            sizes="160px"
             className="h-8 w-auto object-contain sm:h-9"
           />
         </Link>
+
+        {/* SSR-crawlable complete site navigation directory for desktop & mobile-first crawlers */}
+        <nav aria-label="Full site directory" className="sr-only">
+          <ul>
+            {site.navigation.map((item) => (
+              <li key={item.label}>
+                <Link href={item.href}>{item.label}</Link>
+                {item.children && item.children.length > 0 && (
+                  <ul>
+                    {item.children.map((child) => (
+                      <li key={child.href}>
+                        <Link href={child.href}>{child.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Desktop navigation: magnetic Framer Motion Dock + centered translucent Products sub-dock */}
         <nav
@@ -210,6 +231,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                       }`}
                     >
                       {renderNavIcon(item.href, 'h-4 w-4')}
+                      <span className="sr-only">{item.label}</span>
                     </button>
                   );
                 }
@@ -228,6 +250,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                     }`}
                   >
                     {renderNavIcon(item.href, 'h-4 w-4')}
+                    <span className="sr-only">{item.label}</span>
                   </Link>
                 );
               })}
@@ -260,7 +283,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border backdrop-blur-md transition-colors duration-150 lg:hidden ${
+            className={`inline-flex h-12 w-12 items-center justify-center rounded-lg border backdrop-blur-md transition-colors duration-150 lg:hidden ${
               useLightChrome
                 ? 'border-charcoal/15 bg-surface-light/85 text-navy hover:border-charcoal/30'
                 : 'border-white/15 bg-navy/45 text-white hover:border-white/30'
@@ -290,7 +313,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className={`block rounded-lg px-3 py-2.5 font-heading text-base font-medium transition-colors duration-150 ${
+                    className={`block rounded-lg px-3 py-3 font-heading text-base font-medium transition-colors duration-150 ${
                       active
                         ? 'bg-white/[0.08] text-white'
                         : 'text-muted-dark hover:bg-white/[0.05] hover:text-white'

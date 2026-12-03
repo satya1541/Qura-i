@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { useCapabilityTier } from '@/components/3d/capability-tier';
 
@@ -73,12 +74,14 @@ export function HeroVideoStage({
           allowMotion && videoReady ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={posterSrc}
           alt={posterAlt}
+          fill
+          priority
           fetchPriority="high"
-          className="h-full w-full object-cover object-center"
+          sizes="100vw"
+          className="object-cover object-center"
         />
       </div>
 

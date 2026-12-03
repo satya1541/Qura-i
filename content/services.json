@@ -3,13 +3,30 @@
     "slug": "iot-aiot-product-development",
     "title": "IoT and AIoT Product Development",
     "description": "End-to-end architecture and engineering of connected sensors, edge gateways, and intelligent IoT devices.",
+    "overview": "IoT and AIoT product development at Thynx Labs spans physical sensor acquisition, low-power wireless or wired connectivity, compact edge compute gateways, and resilient cloud ingestion pipelines. Our engineering workflow emphasizes field reliability under intermittent backhaul—combining local inference, deterministic store-and-forward telemetry buffering, and secure over-the-air maintainability across multi-node deployments.",
+    "engineeringFocus": [
+      "Sensor selection, analog front-end signal conditioning, and digital bus interfacing (I2C, SPI, UART, RS-485, CAN) for clinical, commercial, and industrial environments.",
+      "Edge-to-cloud telemetry transport with structured payload serialization, local ring-buffer persistence during outages, and idempotent upstream sync.",
+      "Power budgeting across battery-operated endpoints, solar-assisted gateways, and continuous AC/DC industrial installations.",
+      "On-device AIoT inference architecture partitioning time-critical preprocessing at the node from fleet analytics in the cloud."
+    ],
+    "faqs": [
+      {
+        "question": "What stages are included in a Thynx Labs IoT or AIoT engagement?",
+        "answer": "Projects typically progress from requirements and architecture definition through schematic and PCB layout, firmware and cloud telemetry integration, and physical prototype validation."
+      },
+      {
+        "question": "How do you engineer devices for regions with unstable cellular or backhaul coverage?",
+        "answer": "Gateways and endpoints implement local store-and-forward queuing, priority alert synchronization, and compact binary telemetry payloads so field nodes remain operational offline."
+      }
+    ],
     "capabilities": ["Connected sensor architecture", "Edge-to-cloud telemetry", "AIoT system integration"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Concept", "Architecture", "Prototype", "Validation"],
     "cta": { "label": "Discuss IoT Project", "href": "/labs#enquiry" },
     "seo": {
       "title": "IoT and AIoT Product Development | Thynx Labs",
-      "description": "End-to-end IoT and AIoT product engineering services by Thynx Labs."
+      "description": "End-to-end IoT and AIoT engineering by Thynx Labs: connected sensor architecture, edge telemetry gateways, cloud sync, and validation."
     },
     "relatedCaseStudies": []
   },
@@ -17,13 +34,30 @@
     "slug": "pcb-design-electronics-engineering",
     "title": "PCB Design and Electronics Engineering",
     "description": "Multi-layer schematic capture, mixed-signal PCB layout, and power subsystem engineering.",
+    "overview": "Electronics hardware must withstand real-world electrical noise, thermal dissipation constraints, and volume assembly tolerances. Thynx Labs engineers mixed-signal, high-speed digital, RF, and multi-rail power supply boards using structured design reviews from schematic netlists to fabrication and assembly handover packages.",
+    "engineeringFocus": [
+      "Modular multi-sheet schematic capture with clean functional partitioning across MCU/SoC compute, power trees, analog acquisition, and protection circuitry.",
+      "Controlled-impedance multi-layer PCB stackups isolating sensitive analog sensor planes, switching regulator currents, and high-speed differential interfaces.",
+      "Surge, ESD, reverse-polarity, and over-current protection tailored for ruggedized medical, industrial, and unattended field enclosures.",
+      "Design for Manufacturing (DFM), Design for Testability (DFT) test-point coverage, and alternate-component BOM hygiene prior to fabrication."
+    ],
+    "faqs": [
+      {
+        "question": "Can Thynx Labs audit an existing schematic or PCB layout before prototype fabrication?",
+        "answer": "Yes. Teams regularly engage us to review power distribution, impedance matching, creepage/clearance margins, and BOM availability before generating Gerbers."
+      },
+      {
+        "question": "How is EMI/EMC resilience addressed during layout?",
+        "answer": "Reference plane continuity, return-path stitching, decoupling placement, and filtered connector transitions are engineered directly into the initial stackup and routing rules."
+      }
+    ],
     "capabilities": ["Schematic design", "Multi-layer PCB layout", "Power & signal integrity"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Schematic", "Layout", "DFM Review", "Bring-up"],
     "cta": { "label": "Discuss PCB Design", "href": "/labs#enquiry" },
     "seo": {
       "title": "PCB Design and Electronics Engineering | Thynx Labs",
-      "description": "Custom PCB layout and electronics engineering by Thynx Labs."
+      "description": "Custom multi-layer PCB layout, mixed-signal schematics, power architecture, and DFM-ready electronics engineering services by Thynx Labs."
     },
     "relatedCaseStudies": []
   },
@@ -31,13 +65,30 @@
     "slug": "embedded-systems-development",
     "title": "Embedded Systems Development",
     "description": "Bare-metal, RTOS, and embedded Linux systems engineered for reliability in field environments.",
+    "overview": "Reliable embedded products require cohesive integration between silicon peripherals, memory architectures, operating environments, and enclosure thermals. Thynx Labs builds deterministic microcontroller and embedded Linux platforms engineered for predictable boot behavior, safe peripheral control, and long operational lifetimes.",
+    "engineeringFocus": [
+      "Board bring-up validation across custom SOM carriers and discrete MCU/SoC boards, verifying clock trees, PMIC sequencing, and memory interfaces.",
+      "Real-time task scheduling with RTOS architectures for latency-sensitive acquisition alongside Yocto/Buildroot or Debian embedded Linux images for edge gateways.",
+      "Custom device drivers and hardware abstraction layers cleanly decoupling board-specific pinmuxing from higher-level application logic.",
+      "Watchdog supervision, brownout recovery, and read-only or dual-partition rootfs strategies to prevent filesystem corruption after sudden power loss."
+    ],
+    "faqs": [
+      {
+        "question": "How do you decide between RTOS and embedded Linux for a product?",
+        "answer": "Hard real-time microcontrollers suit ultra-low-power sensing and tight control loops, while embedded Linux excels on gateways needing edge AI models, local displays, or rich networking."
+      },
+      {
+        "question": "Do you support custom carrier board bring-up?",
+        "answer": "Yes. Bring-up covers rail sequencing verification, bootloader configuration, device-tree mapping, and functional stress checks across every external interface."
+      }
+    ],
     "capabilities": ["MCU & SoC bring-up", "Embedded Linux", "Device driver integration"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Board bring-up", "HAL", "System integration"],
     "cta": { "label": "Discuss Embedded Systems", "href": "/labs#enquiry" },
     "seo": {
       "title": "Embedded Systems Development | Thynx Labs",
-      "description": "Embedded systems engineering by Thynx Labs."
+      "description": "Production embedded systems engineering by Thynx Labs covering MCU/SoC board bring-up, RTOS, embedded Linux, and custom drivers."
     },
     "relatedCaseStudies": []
   },
@@ -45,13 +96,30 @@
     "slug": "firmware-development",
     "title": "Firmware Development",
     "description": "Deterministic device firmware supporting secure telemetry, OTA updates, and peripheral protocols.",
+    "overview": "Firmware turns static electronics into dependable products in the field. Thynx Labs structures modular, testable firmware stacks with explicit state machines, defensive communication framing, power-mode management, and rollback-safe over-the-air update lifecycles.",
+    "engineeringFocus": [
+      "Low-power sleep scheduling, DMA-assisted peripheral sampling, and interrupt latency tuning to maximize battery endurance.",
+      "Protocol implementation across BLE, Wi-Fi, LoRa, Cellular modems, MQTT, Modbus, and encrypted REST/TLS endpoints.",
+      "Cryptographic boot verification, secure credential storage boundaries, and A/B dual-bank OTA update recovery against interrupted flashes.",
+      "Structured telemetry logging and bench fault-injection harnesses verifying graceful degradation under packet loss or sensor faults."
+    ],
+    "faqs": [
+      {
+        "question": "How does your OTA update architecture protect deployed hardware?",
+        "answer": "Dual-partition or A/B image slots verify image integrity and run post-boot health checks before committing a release, automatically rolling back if startup fails."
+      },
+      {
+        "question": "Can firmware be refactored alongside hardware revisions?",
+        "answer": "Yes. Strict hardware abstraction layers allow board revisions and alternate sensor ICs to swap cleanly with minimal impact on application state machines."
+      }
+    ],
     "capabilities": ["Low-power firmware", "Protocol stacks", "OTA architecture"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Architecture", "Implementation", "Bench testing"],
     "cta": { "label": "Discuss Firmware", "href": "/labs#enquiry" },
     "seo": {
       "title": "Firmware Development | Thynx Labs",
-      "description": "Production firmware engineering by Thynx Labs."
+      "description": "Deterministic embedded firmware engineering by Thynx Labs featuring low-power modes, wireless protocols, and rollback-safe OTA."
     },
     "relatedCaseStudies": []
   },
@@ -59,13 +127,30 @@
     "slug": "hardware-prototyping",
     "title": "Hardware Prototyping",
     "description": "Rapid engineering prototypes combining electronics, mechanical enclosures, and test software.",
+    "overview": "Bridging initial proof-of-concept rigs and production-grade products demands iterative functional hardware that teams can actually handle, mount, and field-test. Thynx Labs integrates custom PCBs, CNC/3D-printed mechanical housings, internal harnesses, and diagnostic UI tools into demonstrable bench and pilot units.",
+    "engineeringFocus": [
+      "Rapid PCB spin coordination paired with mechanical enclosure CAD clearance checks for connectors, thermal airflow, and optical windows.",
+      "Wire harness specification, internal mounting bracketry, and ruggedized service-access layout balancing assembly speed with field maintainability.",
+      "Companion bring-up and calibration test utilities enabling stakeholders to exercise sensors and UI displays right on the lab bench.",
+      "Structured prototype issue tracking feeding mechanical, thermal, and electrical refinements directly into the next revision."
+    ],
+    "faqs": [
+      {
+        "question": "What does a functional hardware prototype demonstrate?",
+        "answer": "It integrates target electronics, embedded firmware, mechanical enclosure ergonomics, and real-world I/O so stakeholders can test system behavior before pilot tooling."
+      },
+      {
+        "question": "Do prototypes align with future enclosure manufacturing methods?",
+        "answer": "Yes. Early SLA/CNC or sheet-metal builds respect draft angles, fastener bosses, and harness routing planned for low- to mid-volume production."
+      }
+    ],
     "capabilities": ["Functional bench builds", "Enclosure integration", "Rapid iteration"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Specification", "Assembly", "Functional demo"],
     "cta": { "label": "Start a Prototype", "href": "/labs#enquiry" },
     "seo": {
       "title": "Hardware Prototyping | Thynx Labs",
-      "description": "Hardware prototyping services by Thynx Labs."
+      "description": "Integrated hardware prototyping by Thynx Labs combining custom electronics, mechanical enclosures, test harnesses, and rapid iteration."
     },
     "relatedCaseStudies": []
   },
@@ -73,13 +158,30 @@
     "slug": "industrial-iot-solutions",
     "title": "Industrial IoT Solutions",
     "description": "Ruggedized monitoring gateways, field protocols, and operational telemetry systems.",
+    "overview": "Industrial sites expose hardware to wide temperature swings, electrical transients, vibration, and legacy machine interfaces. Thynx Labs develops ruggedized edge gateways and telemetry interfaces engineered to extract clean operational signals from field equipment safely and reliably.",
+    "engineeringFocus": [
+      "Galvanically isolated industrial field buses (RS-485, Modbus RTU/TCP, CAN, 4–20 mA analog loops) engineered to protect host processors.",
+      "Multi-path WAN resilience combining wired Ethernet, cellular failover, and local edge buffering across remote or noisy facilities.",
+      "Ingress-aware enclosure planning, wide-input DC power stages, and thermal derating analysis for unattended industrial deployment.",
+      "Centralized device health heartbeats tracking link uptime, temperature margins, storage wear, and remote diagnostic logs."
+    ],
+    "faqs": [
+      {
+        "question": "Can Industrial IoT gateways bridge legacy non-networked equipment?",
+        "answer": "Yes. Edge nodes interface via isolated serial buses, current loops, and dry-contact inputs to digitize legacy equipment signals without halting existing workflows."
+      },
+      {
+        "question": "How is electrical safety handled on noisy industrial buses?",
+        "answer": "Field I/O ports incorporate galvanic isolation, TVS transient suppression, and isolated DC/DC rails separating field wiring from logic ground."
+      }
+    ],
     "capabilities": ["Industrial telemetry", "Field gateways", "Resilient connectivity"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Site survey", "Gateway engineering", "Field pilot"],
     "cta": { "label": "Discuss Industrial IoT", "href": "/labs#enquiry" },
     "seo": {
       "title": "Industrial IoT Solutions | Thynx Labs",
-      "description": "Industrial IoT hardware and telemetry engineering by Thynx Labs."
+      "description": "Ruggedized Industrial IoT gateways, isolated field telemetry interfaces, and resilient edge connectivity engineered by Thynx Labs."
     },
     "relatedCaseStudies": []
   },
@@ -87,13 +189,30 @@
     "slug": "edge-ai-development",
     "title": "Edge AI Development",
     "description": "On-device AI inference pipelines engineered for compact edge compute hardware.",
+    "overview": "Latency, privacy boundaries, and offline operation make cloud-only inference impractical for many medical and industrial systems. Thynx Labs designs compact edge AI pipelines that quantize, accelerate, and monitor real-time signal and vision models directly inside thermal and memory-constrained enclosures.",
+    "engineeringFocus": [
+      "Hardware-aware workload profiling across NPU, DSP, and ARM compute targets matching thermal envelopes and BOM cost constraints.",
+      "Model quantization and runtime optimization reducing memory footprint while monitoring numerical drift against baseline reference sets.",
+      "Zero-copy signal and frame acquisition pipelines keeping CPU headroom free for telemetry, UI rendering, and storage encryption.",
+      "Structured confidence scoring and anomaly-flagging outputs designed for human-in-the-loop review rather than opaque automation."
+    ],
+    "faqs": [
+      {
+        "question": "Why run AI inference at the edge instead of purely in the cloud?",
+        "answer": "Local execution guarantees sub-second response times, preserves raw signal privacy on site, reduces backhaul bandwidth cost, and maintains core features offline."
+      },
+      {
+        "question": "Does Thynx Labs match inference pipelines to custom hardware?",
+        "answer": "Yes. We co-design compute module selection, thermal dissipation, memory bandwidth, and quantized runtimes together so models sustain real-world duty cycles."
+      }
+    ],
     "capabilities": ["Edge compute integration", "Local model deployment", "Low-latency pipelines"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Benchmarking", "Optimization", "Hardware deployment"],
     "cta": { "label": "Discuss Edge AI", "href": "/labs#enquiry" },
     "seo": {
       "title": "Edge AI Development | Thynx Labs",
-      "description": "On-device Edge AI engineering services by Thynx Labs."
+      "description": "Compact on-device Edge AI inference pipelines, hardware benchmarking, and low-latency signal models engineered by Thynx Labs."
     },
     "relatedCaseStudies": []
   },
@@ -101,13 +220,30 @@
     "slug": "proof-of-concept-development",
     "title": "Proof of Concept Development",
     "description": "Focused feasibility builds validating technical hypotheses before full product investment.",
+    "overview": "Major hardware and AIoT investments fail when fundamental physics, sensor sensitivity, RF range, or thermal assumptions remain untested until full PCB tooling. Thynx Labs executes focused Proof of Concept (PoC) sprints that verify core technical feasibility rapidly and isolate key engineering unknowns.",
+    "engineeringFocus": [
+      "Clear hypothesis framing separating critical technical risks (sensor signal-to-noise, power draw, RF link margin) from cosmetic product polish.",
+      "Evaluation-board and modular breadboard/carrier integration accelerated to generate repeatable empirical lab measurements.",
+      "Quantitative feasibility test execution documenting throughput, power profiles, and edge-case failure modes.",
+      "Go/no-go engineering readout outlining BOM implications, custom silicon requirements, and realistic roadmap stages."
+    ],
+    "faqs": [
+      {
+        "question": "When is a Proof of Concept better than jumping straight to custom PCBs?",
+        "answer": "Whenever core sensor accuracy, wireless propagation, edge compute feasibility, or power autonomy must be proven empirically before committing layout and tooling budgets."
+      },
+      {
+        "question": "Can PoC learnings roll directly into full product engineering?",
+        "answer": "Yes. Validated component choices, pin mappings, and firmware drivers from a PoC form the exact baseline for custom hardware architecture."
+      }
+    ],
     "capabilities": ["Feasibility engineering", "Subsystem validation", "Technical risk reduction"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Discovery", "PoC build", "Readout"],
     "cta": { "label": "Build a PoC", "href": "/labs#enquiry" },
     "seo": {
       "title": "Proof of Concept Development | Thynx Labs",
-      "description": "Hardware and IoT Proof of Concept engineering by Thynx Labs."
+      "description": "Targeted hardware and IoT Proof of Concept engineering by Thynx Labs to validate technical feasibility before full production tooling."
     },
     "relatedCaseStudies": []
   },
@@ -115,13 +251,30 @@
     "slug": "product-engineering-consultation",
     "title": "Product Engineering Consultation",
     "description": "Structured technical advisory across system architecture, BOM selection, and roadmap execution.",
+    "overview": "Early component or platform missteps cascade into months of redesign and supply-chain delays. Thynx Labs provides senior multidisciplinary product engineering consultation covering make-vs-buy trade-offs, silicon lifecycle longevity, target BOM cost modeling, and staged engineering roadmaps.",
+    "engineeringFocus": [
+      "Systematic evaluation of off-the-shelf SOMs versus chip-down designs across volume economics, NRE cost, and certification timelines.",
+      "Component obsolescence checks, single-source risk elimination, and pin-compatible secondary sourcing across critical ICs.",
+      "Subsystem interface definition cleanly bounding electrical, firmware, mechanical, and cloud responsibilities.",
+      "Realistic engineering dependency mapping tying prototyping milestones directly to funding or regulatory verification gates."
+    ],
+    "faqs": [
+      {
+        "question": "Who typically engages Thynx Labs for product engineering consultation?",
+        "answer": "Hardware founders, clinical technology teams, and OEM R&D leads seeking an independent technical architecture and BOM audit before scaling engineering spend."
+      },
+      {
+        "question": "Can consultation pair with internal engineering teams?",
+        "answer": "Yes. We frequently serve alongside in-house software or mechanical teams as specialized electronics, embedded, and AIoT advisors."
+      }
+    ],
     "capabilities": ["System tradeoffs", "Component selection", "Architecture review"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Review", "Recommendations", "Execution plan"],
     "cta": { "label": "Book Consultation", "href": "/labs#enquiry" },
     "seo": {
       "title": "Product Engineering Consultation | Thynx Labs",
-      "description": "Product engineering consultation by Thynx Labs."
+      "description": "Senior product engineering consultation by Thynx Labs covering system architecture, component BOM strategy, and execution roadmaps."
     },
     "relatedCaseStudies": []
   },
@@ -129,13 +282,30 @@
     "slug": "product-testing-and-validation",
     "title": "Product Testing and Validation",
     "description": "Verification plans, functional test harnesses, and pre-compliance engineering checks.",
+    "overview": "Shipping connected hardware without structured bench verification invites costly field returns. Thynx Labs builds automated functional test fixtures, environmental and soak-test routines, and pre-compliance diagnostic protocols that catch hardware and firmware defects prior to pilot deployment.",
+    "engineeringFocus": [
+      "Requirements traceability matrices tying every electrical, firmware, and UX requirement to repeatable verification criteria.",
+      "Custom pogo-pin bed-of-nails or automated bench harnesses automating power-rail checks, flashing, and peripheral self-tests.",
+      "Long-duration thermal soak, power-cycling fault injection, and connectivity drop recovery tests.",
+      "Pre-compliance conducted/radiated debugging guidelines reducing surprises ahead of formal accredited test lab submissions."
+    ],
+    "faqs": [
+      {
+        "question": "Does Thynx Labs build automated production test jigs as well as R&D harnesses?",
+        "answer": "Yes. Test harnesses designed during engineering validation often evolve cleanly into end-of-line quality assurance fixtures for contract manufacturers."
+      },
+      {
+        "question": "Does pre-compliance testing replace formal accredited lab certification?",
+        "answer": "No. Pre-compliance bench checks isolate noise sources and design risks early so units enter accredited certification labs with higher first-pass confidence."
+      }
+    ],
     "capabilities": ["Test harness engineering", "Subsystem verification", "Reliability validation"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Test planning", "Execution", "Sign-off report"],
     "cta": { "label": "Discuss Validation", "href": "/labs#enquiry" },
     "seo": {
       "title": "Product Testing and Validation | Thynx Labs",
-      "description": "Hardware testing and validation services by Thynx Labs."
+      "description": "Hardware verification planning, automated bench test harnesses, and pre-compliance engineering validation services by Thynx Labs."
     },
     "relatedCaseStudies": []
   },
@@ -143,13 +313,30 @@
     "slug": "manufacturing-readiness-consultation",
     "title": "Manufacturing Readiness Consultation",
     "description": "DFM, DFT, and production handover readiness across electronics and mechanical assemblies.",
+    "overview": "A working lab prototype is rarely ready for automated SMT assembly, consistent mechanical tolerances, and repeatable end-of-line calibration. Thynx Labs conducts rigorous Design for Manufacturing (DFM) and Design for Testability (DFT) audits to prepare hardware designs for contract manufacturing partners.",
+    "engineeringFocus": [
+      "PCB panelization, courtyard spacing, fiducial placement, and solder-mask dam reviews aligned with contract assembler guidelines.",
+      "BOM scrubbing for lifecycle status (NRND/obsolete parts), alternate vendor cross-references, and packaging reel readiness.",
+      "DFT test-point coverage planning enabling rapid factory fixture probing, serial provisioning, and calibration write-back.",
+      "Complete production handover packages detailing assembly drawings, torque/adhesive callouts, firmware binaries, and QC checklists."
+    ],
+    "faqs": [
+      {
+        "question": "What happens during a Thynx Labs DFM/DFT audit?",
+        "answer": "Engineers inspect Gerbers, pick-and-place centroids, 3D STEP assemblies, and BOMs to flag assembly yield risks, lead-time bottlenecks, and missing factory test points."
+      },
+      {
+        "question": "Do you support pilot run debug with contract manufacturers?",
+        "answer": "Yes. We assist with engineering pilot bring-up, golden-sample verification, and yield troubleshooting during initial manufacturing batches."
+      }
+    ],
     "capabilities": ["DFM/DFT audits", "BOM resilience", "Production tooling support"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Design audit", "Pilot run prep", "Manufacturing handover"],
     "cta": { "label": "Prepare for Production", "href": "/labs#enquiry" },
     "seo": {
       "title": "Manufacturing Readiness Consultation | Thynx Labs",
-      "description": "Manufacturing readiness and DFM engineering consultation by Thynx Labs."
+      "description": "Manufacturing readiness, DFM/DFT audits, resilient BOM engineering, and pilot production handover services by Thynx Labs."
     },
     "relatedCaseStudies": []
   },
@@ -157,13 +344,30 @@
     "slug": "technical-architecture-consultation",
     "title": "Technical Architecture Consultation",
     "description": "End-to-end hardware, embedded, connectivity, and cloud system architecture design.",
+    "overview": "Complex connected products sit across four coupled layers: physical hardware, embedded firmware, network transport, and cloud APIs. Thynx Labs delivers holistic system architecture blueprints that align every subsystem around latency, security boundaries, unit economics, and regulatory scalability.",
+    "engineeringFocus": [
+      "Full-stack data flow modeling from physical transducer through edge compute, encryption boundaries, and cloud storage schemas.",
+      "Clean API and protocol contract specification allowing hardware, firmware, and backend teams to develop cleanly in parallel.",
+      "Threat surface modeling covering device identity provisioning, key lifecycle, transport security, and OTA trust roots.",
+      "Scalability review verifying telemetry ingestion capacity, multi-site fleet monitoring, and long-term maintenance cost."
+    ],
+    "faqs": [
+      {
+        "question": "Why hire an integrated firm for technical architecture rather than separate hardware and cloud consultants?",
+        "answer": "Partitioning computation, memory, security keys, and backhaul buffering across hardware and cloud requires unified tradeoffs that prevent mismatched requirements."
+      },
+      {
+        "question": "What form do architecture outputs take?",
+        "answer": "Outputs are structured around concrete subsystem block diagrams, protocol contracts, threat-boundary definitions, and execution phasing tailored during scoping."
+      }
+    ],
     "capabilities": ["End-to-end system blueprints", "Protocol design", "Security & scalability review"],
     "deliverables": ["[OWNER TO SUPPLY]"],
     "stages": ["Assessment", "Blueprint", "Architecture sign-off"],
     "cta": { "label": "Review Architecture", "href": "/labs#enquiry" },
     "seo": {
       "title": "Technical Architecture Consultation | Thynx Labs",
-      "description": "Technical architecture consultation by Thynx Labs."
+      "description": "End-to-end hardware, embedded firmware, wireless connectivity, and cloud systems architecture consultation by Thynx Labs."
     },
     "relatedCaseStudies": []
   }

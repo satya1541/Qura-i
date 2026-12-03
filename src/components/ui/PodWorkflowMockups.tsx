@@ -38,9 +38,9 @@ export function PodWorkflowMockups() {
 
             {/* Primary prompt pane */}
             <div className="flex flex-col justify-center rounded-xl border border-charcoal/[0.08] bg-surface-light p-5 text-center sm:col-span-4">
-              <h3 className="font-heading text-base font-medium leading-snug text-charcoal">
+              <p className="font-heading text-base font-medium leading-snug text-charcoal">
                 Guided Health Check
-              </h3>
+              </p>
               <p className="mt-1.5 text-[11px] text-muted-light">
                 Structured symptoms &amp; vitals
               </p>

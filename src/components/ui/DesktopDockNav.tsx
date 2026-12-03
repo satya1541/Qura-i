@@ -65,6 +65,7 @@ export default function DesktopDockNav({
                   className="flex h-full w-full items-center justify-center rounded-lg focus-visible:outline-none"
                 >
                   <DockIcon>{renderNavIcon(item.href)}</DockIcon>
+                  <span className="sr-only">{item.label}</span>
                 </button>
                 {(childActive || productsOpen) && (
                   <span
@@ -94,6 +95,7 @@ export default function DesktopDockNav({
                 className="flex h-full w-full items-center justify-center rounded-lg focus-visible:outline-none"
               >
                 <DockIcon>{renderNavIcon(item.href)}</DockIcon>
+                <span className="sr-only">{item.label}</span>
               </Link>
               {active && (
                 <span

@@ -10,6 +10,15 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/api/'],
       },
+      {
+        userAgent: ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'],
+        allow: '/',
+        disallow: ['/api/'],
+      },
+      {
+        userAgent: ['CCBot', 'Bytespider'],
+        disallow: '/',
+      },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };

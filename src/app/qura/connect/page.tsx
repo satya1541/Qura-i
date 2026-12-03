@@ -2,8 +2,14 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getFormsContent, getQuraConnectContent, getSiteContent } from '@/lib/content';
-import { buildPageMetadata, getSiteBaseUrl } from '@/lib/seo';
+import { getFormsContent, getQuraConnectContent } from '@/lib/content';
+import {
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  getOrganizationId,
+  getSiteBaseUrl,
+  getWebsiteId,
+} from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { ConnectArchitectureSvg } from '@/components/ui/ConnectArchitectureSvg';
@@ -17,6 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
     description: data.seo.description,
     path: '/qura/connect',
     ogImage: '/images/product/qura-dashboard-ui.png',
+    ogImageWidth: 1400,
+    ogImageHeight: 788,
+    siteName: 'QurA-I',
   });
 }
 
@@ -25,7 +34,6 @@ export async function generateMetadata(): Promise<Metadata> {
  * Visually distinct light/indigo product-led layout with ZERO 3D canvas.
  */
 export default function QuraConnectPage() {
-  const site = getSiteContent();
   const data = getQuraConnectContent();
   const forms = getFormsContent();
   const baseUrl = getSiteBaseUrl();
@@ -36,21 +44,54 @@ export default function QuraConnectPage() {
         id="jsonld-qura-connect"
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: 'QurA-Connect',
-          description: data.seo.description,
-          url: `${baseUrl}/qura/connect`,
-          image: `${baseUrl}/images/product/qura-dashboard-ui.png`,
-          brand: { '@type': 'Brand', name: site.company.name },
-          manufacturer: { '@type': 'Organization', name: site.company.legalName },
-          category: 'Clinical Healthcare SaaS & Operations Software',
+          '@graph': [
+            buildBreadcrumbListJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'QurA-I', path: '/qura' },
+              { name: 'QurA-Connect', path: '/qura/connect' },
+            ]),
+            {
+              '@type': 'WebApplication',
+              '@id': `${baseUrl}/qura/connect#software`,
+              name: 'QurA-Connect',
+              description: data.seo.description,
+              url: `${baseUrl}/qura/connect`,
+              applicationCategory: 'HealthApplication',
+              operatingSystem: 'Web browser',
+              browserRequirements: 'Requires modern web browser',
+              image: `${baseUrl}/images/product/qura-dashboard-ui.png`,
+              screenshot: data.overview.screens.map((s) => `${baseUrl}${s.src}`),
+              featureList: [
+                'Non-disruptive integration alongside existing provider workflows',
+                'Hybrid AI and cloud workflow orchestration',
+                'Provider consultation, triage, and monitoring interfaces',
+              ],
+              provider: { '@id': getOrganizationId() },
+              isPartOf: { '@id': getWebsiteId() },
+            },
+            {
+              '@type': 'Product',
+              '@id': `${baseUrl}/qura/connect#product`,
+              name: 'QurA-Connect',
+              description: data.seo.description,
+              url: `${baseUrl}/qura/connect`,
+              image: `${baseUrl}/images/product/qura-dashboard-ui.png`,
+              brand: { '@type': 'Brand', name: 'QurA-I' },
+              manufacturer: { '@id': getOrganizationId() },
+              category: 'Clinical Healthcare SaaS & Operations Software',
+              isRelatedTo: [
+                { '@id': `${baseUrl}/qura#product` },
+                { '@id': `${baseUrl}/qura/pod#product` },
+              ],
+            },
+          ],
         }}
       />
       {/* 1. Hero (light clinical SaaS aesthetic — deliberately distinct from QurA-Pod's dark hardware look) */}
       <EditorialHero
         variant="light"
         visualSrc="/images/generated/connect-hero-studio.jpg"
-        visualAlt="Brushed aluminum clinical workstation monitor beside a compact white and cyan ThynxAI edge bridge unit on a clean off-white clinical desk"
+        visualAlt="Clinical workstation monitor beside a compact white and cyan ThynxAI edge bridge on an off-white desk"
         topSlot={
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
@@ -110,9 +151,9 @@ export default function QuraConnectPage() {
                   <Image
                     src={screen.src}
                     alt={screen.alt}
-                    width={1280}
-                    height={720}
-                    loading="eager"
+                    width={1400}
+                    height={788}
+                    sizes="(max-width: 1023px) 100vw, 50vw"
                     className="h-auto w-full object-cover"
                   />
                 </div>
@@ -210,6 +251,14 @@ export default function QuraConnectPage() {
           <p className="text-base leading-relaxed text-muted-light lg:col-span-7">
             {data.hybridAi.description}
           </p>
+        </div>
+        <div className="mx-auto mt-8 flex max-w-7xl flex-wrap gap-6 border-t border-charcoal/[0.08] px-4 pt-6 text-sm sm:px-6 lg:px-8">
+          <Link href="/qura/pod" className="font-heading font-medium text-connect-accent hover:text-charcoal">
+            Hardware pairing: QurA-Pod container unit →
+          </Link>
+          <Link href="/technology" className="font-heading font-medium text-connect-accent hover:text-charcoal">
+            Review Hybrid AI &amp; cloud engineering capabilities →
+          </Link>
         </div>
       </section>
 

@@ -169,6 +169,16 @@ export const ServiceSchema = z.object({
   slug: z.string(),
   title: z.string(),
   description: z.string(),
+  overview: z.string().optional(),
+  engineeringFocus: z.array(z.string()).optional(),
+  faqs: z
+    .array(
+      z.object({
+        question: z.string(),
+        answer: z.string(),
+      }),
+    )
+    .optional(),
   capabilities: z.array(z.string()),
   deliverables: z.array(z.string()),
   stages: z.array(z.string()),

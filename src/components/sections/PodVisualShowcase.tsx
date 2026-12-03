@@ -52,8 +52,7 @@ export function PodVisualShowcase({ visuals }: PodVisualShowcaseProps) {
             src={active.src}
             alt={active.alt}
             fill
-            loading="eager"
-            sizes="(max-width: 1024px) 100vw, 60vw"
+            sizes="(max-width: 1023px) 100vw, 58vw"
             className="object-cover object-center"
           />
         </div>
@@ -81,7 +80,7 @@ export function PodVisualShowcase({ visuals }: PodVisualShowcaseProps) {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setMode(key)}
-                className={`rounded-md px-3 py-1.5 font-mono text-xs transition-[background-color,color,transform] duration-150 active:scale-[0.98] ${
+                className={`min-h-10 rounded-md px-3.5 py-2 font-mono text-xs transition-[background-color,color,transform] duration-150 active:scale-[0.98] ${
                   selected ? 'bg-offwhite text-navy' : 'text-muted-dark hover:text-white'
                 }`}
               >
@@ -92,6 +91,16 @@ export function PodVisualShowcase({ visuals }: PodVisualShowcaseProps) {
         </div>
         <span className="font-mono text-xs text-muted-dark">Concept visualisation</span>
       </div>
+
+      {/* SSR-accessible perspective summary across all 3 views */}
+      <dl className="sr-only">
+        {(Object.keys(views) as PodViewMode[]).map((key) => (
+          <div key={key}>
+            <dt>QurA-Pod {views[key].label} View</dt>
+            <dd>{views[key].alt}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

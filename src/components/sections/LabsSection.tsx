@@ -24,7 +24,6 @@ export function LabsSection({ section, services }: LabsSectionProps) {
             src={section.visualSrc}
             alt={section.visualAlt}
             fill
-            loading="eager"
             sizes="100vw"
             className="object-cover object-right"
           />
@@ -69,7 +68,7 @@ export function LabsSection({ section, services }: LabsSectionProps) {
           {featuredServices.map((service, idx) => (
             <Link
               key={service.slug}
-              href="/labs"
+              href={`/labs/${service.slug}`}
               className="group block border-white/[0.08] py-6 transition-colors duration-150 hover:bg-white/[0.02] md:border-b md:px-4 md:first:pl-0"
             >
               <div className="flex items-baseline gap-3">

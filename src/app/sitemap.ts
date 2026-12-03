@@ -1,33 +1,80 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { MetadataRoute } from 'next';
-import { getInsightPosts, getServicesContent } from '@/lib/content';
+import {
+  getInsightPosts,
+  getPagesContent,
+  getServicesContent,
+  getVerifiedRecognitions,
+} from '@/lib/content';
 import { getSiteBaseUrl } from '@/lib/seo';
+
+function contentMtimeOrFallback(contentFile: string, fallback: Date): Date {
+  try {
+    const stat = fs.statSync(path.join(/*turbopackIgnore: true*/ process.cwd(), 'content', contentFile));
+    return stat.mtime;
+  } catch {
+    return fallback;
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteBaseUrl();
-  const staticRoutes = [
-    '',
-    '/qura',
-    '/qura/pod',
-    '/qura/connect',
-    '/labs',
-    '/technology',
-    '/about',
-    '/team',
-    '/recognition',
-    '/insights',
-    '/contact',
-    '/privacy',
-    '/terms',
+  const pages = getPagesContent();
+  const verifiedRecognitions = getVerifiedRecognitions();
+  const fallbackDate = new Date('2026-12-03T00:00:00.000Z');
+
+  const staticRouteSources: Array<{ route: string; contentFile: string; include: boolean }> = [
+    { route: '', contentFile: 'home.json', include: true },
+    { route: '/qura', contentFile: 'qura-parent.json', include: true },
+    { route: '/qura/pod', contentFile: 'qura-pod.json', include: true },
+    { route: '/qura/connect', contentFile: 'qura-connect.json', include: true },
+    { route: '/labs', contentFile: 'services.json', include: true },
+    { route: '/technology', contentFile: 'pages.json', include: true },
+    { route: '/about', contentFile: 'pages.json', include: true },
+    { route: '/team', contentFile: 'pages.json', include: true },
+    { route: '/insights', contentFile: 'pages.json', include: true },
+    { route: '/contact', contentFile: 'pages.json', include: true },
+    {
+      route: '/recognition',
+      contentFile: 'recognitions.json',
+      include: verifiedRecognitions.length > 0,
+    },
+    {
+      route: '/privacy',
+      contentFile: 'pages.json',
+      include:
+        !pages.privacy.heading.includes('[Draft') &&
+        !pages.privacy.heading.includes('OWNER TO SUPPLY'),
+    },
+    {
+      route: '/terms',
+      contentFile: 'pages.json',
+      include:
+        !pages.terms.heading.includes('[Draft') &&
+        !pages.terms.heading.includes('OWNER TO SUPPLY'),
+    },
   ];
 
-  const serviceRoutes = getServicesContent().map((s) => `/labs/${s.slug}`);
-  const insightRoutes = getInsightPosts().map((p) => `/insights/${p.slug}`);
-  const now = new Date();
+  const staticEntries: MetadataRoute.Sitemap = staticRouteSources
+    .filter((entry) => entry.include)
+    .map((entry) => ({
+      url: `${baseUrl}${entry.route}`,
+      lastModified: contentMtimeOrFallback(entry.contentFile, fallbackDate),
+    }));
 
-  return [...staticRoutes, ...serviceRoutes, ...insightRoutes].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: now,
-    changeFrequency: route === '' || route.startsWith('/qura') ? 'weekly' : 'monthly',
-    priority: route === '' ? 1 : route.startsWith('/qura') || route === '/labs' ? 0.9 : 0.7,
+  const servicesMtime = contentMtimeOrFallback('services.json', fallbackDate);
+  const serviceEntries: MetadataRoute.Sitemap = getServicesContent().map((s) => ({
+    url: `${baseUrl}/labs/${s.slug}`,
+    lastModified: servicesMtime,
   }));
+
+  const insightEntries: MetadataRoute.Sitemap = getInsightPosts()
+    .filter((p) => !p.draft)
+    .map((p) => ({
+      url: `${baseUrl}/insights/${p.slug}`,
+      lastModified: new Date(p.date),
+    }));
+
+  return [...staticEntries, ...serviceEntries, ...insightEntries];
 }

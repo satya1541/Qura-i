@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { QuraPodContent } from '@/lib/content';
@@ -99,7 +100,7 @@ export function PodSequenceStage({
     return (
       <section aria-label="QurA-Pod 4-stage visual walkthrough" className="bg-navy py-16 text-white">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
-          {stages.map((stage) => (
+          {stages.map((stage, idx) => (
             <div
               key={stage.id}
               data-stage-id={stage.id}
@@ -116,12 +117,15 @@ export function PodSequenceStage({
                 <p className="mt-4 font-mono text-xs text-muted-dark">{conceptCaption}</p>
               </div>
               <div className="lg:col-span-7">
-                <div className="overflow-hidden rounded-xl border border-white/10 bg-navy-deep">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-navy-deep">
+                  <Image
                     src={stage.posterSrc}
                     alt={stage.posterAlt}
-                    className="h-auto w-full object-cover"
+                    fill
+                    priority={idx === 0}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
+                    sizes="(max-width: 1023px) 100vw, 58vw"
+                    className="object-cover"
                   />
                 </div>
               </div>
@@ -167,12 +171,34 @@ export function PodSequenceStage({
             canvasReady && showCanvas ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={currentStage.posterSrc}
             alt={currentStage.posterAlt}
-            className="h-full w-full object-cover"
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover"
           />
+        </div>
+
+        {/* All 4 architectural stages & subsystem callouts exposed in SSR HTML for crawlers */}
+        <div className="sr-only">
+          {stages.map((stage) => (
+            <div key={stage.id}>
+              <h2>
+                Stage {stage.step}: {stage.title}
+              </h2>
+              <p>{stage.summary}</p>
+            </div>
+          ))}
+          <ul>
+            {explodedCallouts.map((mod) => (
+              <li key={mod.id}>
+                {mod.category}: {mod.label} — {mod.summary}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Top stage narrative & step selector */}
@@ -203,7 +229,7 @@ export function PodSequenceStage({
                       window.scrollTo({ top: top + height * targetRatio, behavior: 'smooth' });
                     }
                   }}
-                  className={`rounded px-2.5 py-1 font-mono text-xs transition-colors duration-150 ${
+                  className={`min-h-9 min-w-9 rounded px-2.5 py-1.5 font-mono text-xs transition-colors duration-150 ${
                     idx === activeStage
                       ? 'bg-offwhite text-navy'
                       : 'text-muted-dark hover:text-white'

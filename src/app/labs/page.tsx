@@ -3,30 +3,78 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getFormsContent, getHomeContent, getPromoContent, getServicesContent } from '@/lib/content';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildBreadcrumbListJsonLd,
+  buildPageMetadata,
+  getOrganizationId,
+  getSiteBaseUrl,
+  getWebsiteId,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/ui/JsonLd';
 import { LabsPcbStage } from '@/components/3d/LabsPcbStage';
 import { LabsEnquiryForm } from '@/components/forms/LabsEnquiryForm';
 import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Thynx Labs | IoT, PCB & Embedded Product Engineering — ThynxAI',
+  title: 'Thynx Labs | IoT, PCB & Embedded Engineering — ThynxAI',
   description:
     'Thynx Labs is the engineering division of Thynx AI Private Limited for IoT, AIoT, PCB design, embedded systems, and hardware prototyping.',
   path: '/labs',
   ogImage: '/images/generated/labs-edge-pcb.jpg',
+  siteName: 'Thynx Labs',
 });
 
 /**
- * Thynx Labs landing page: 3D PCB Hero, dynamic promo slot, and 12 service category pages (PRD §8.1).
+ * Thynx Labs landing page: 3D PCB Hero, dynamic promo slot, 12 service categories,
+ * structured engineering overview & FAQ, and 7-step consultation intake.
  */
 export default function LabsPage() {
   const { labsSection } = getHomeContent();
   const services = getServicesContent();
   const promo = getPromoContent();
   const forms = getFormsContent();
+  const baseUrl = getSiteBaseUrl();
 
   return (
     <article className="bg-offwhite text-charcoal">
+      <JsonLd
+        id="jsonld-labs"
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildBreadcrumbListJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Thynx Labs', path: '/labs' },
+            ]),
+            {
+              '@type': 'CollectionPage',
+              '@id': `${baseUrl}/labs#webpage`,
+              url: `${baseUrl}/labs`,
+              name: 'Thynx Labs | IoT, PCB & Embedded Engineering — ThynxAI',
+              description:
+                'Thynx Labs is the engineering division of Thynx AI Private Limited for IoT, AIoT, PCB design, embedded systems, and hardware prototyping.',
+              isPartOf: { '@id': getWebsiteId() },
+              about: { '@id': `${baseUrl}/labs#thynx-labs` },
+              mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: services.length,
+                itemListElement: services.map((service, idx) => ({
+                  '@type': 'ListItem',
+                  position: idx + 1,
+                  item: {
+                    '@type': 'Service',
+                    name: service.title,
+                    url: `${baseUrl}/labs/${service.slug}`,
+                    description: service.description,
+                    provider: { '@id': getOrganizationId() },
+                  },
+                })),
+              },
+            },
+          ],
+        }}
+      />
+
       {/* 1. 3D PCB Hero */}
       <section className="bg-navy pb-16 pt-24 text-white sm:pb-24 sm:pt-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -87,7 +135,10 @@ export default function LabsPage() {
                   className="group inline-flex h-11 items-center gap-2 rounded-lg bg-navy px-5 font-heading text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-electric active:scale-[0.98]"
                 >
                   <span>{promo.ctaLabel}</span>
-                  <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                  <ArrowRight
+                    strokeWidth={1.5}
+                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                  />
                 </Link>
               </div>
             </div>
@@ -106,16 +157,23 @@ export default function LabsPage() {
         </section>
       )}
 
-      {/* 3. All 12 Service Categories linking to dedicated pages (PRD §8.1) */}
-      <section id="labs-services" className="bg-offwhite py-16 sm:py-24">
+      {/* 3. All 12 Service Categories linking to dedicated pages */}
+      <section id="labs-services" className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <p className="font-mono text-xs text-electric">Service catalogue (12 disciplines)</p>
             <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-              Hardware, embedded, and IoT engineering services
+              What engineering services does Thynx Labs deliver?
             </h2>
-            <p className="mt-3 text-base text-muted-light">
-              Select any capability to inspect stages, technical focus areas, and deliverables.
+            <p className="mt-3 text-base leading-relaxed text-muted-light">
+              Thynx Labs is the dedicated hardware, IoT, PCB design, firmware, and embedded systems
+              engineering division of Thynx AI Private Limited. Teams can engage a single discipline
+              or partner across full-cycle architecture, physical bench prototyping, validation
+              testing, and production readiness handover alongside{' '}
+              <Link href="/technology" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                core platform engineering capabilities
+              </Link>
+              .
             </p>
           </div>
 
@@ -136,7 +194,7 @@ export default function LabsPage() {
                 </div>
                 <p className="text-sm text-muted-light sm:col-span-5">{service.description}</p>
                 <span className="font-mono text-xs text-electric sm:col-span-2 sm:text-right">
-                  Inspect →
+                  Inspect scope →
                 </span>
               </Link>
             ))}
@@ -144,10 +202,120 @@ export default function LabsPage() {
         </div>
       </section>
 
-      {/* 4. 7-step Thynx Labs Consultation & Technical Enquiry (PRD §8.3) */}
+      {/* 4. Engineering delivery lifecycle & common client questions */}
+      <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="font-mono text-xs text-electric">Delivery governance</p>
+              <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
+                How projects progress from feasibility to pilot manufacturing
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-light">
+                Every Thynx Labs programme follows gated engineering milestones designed to retire
+                technical, electrical, and supply-chain risk before tooling or pilot runs begin. The
+                same internal rigor powers the hardware nodes inside{' '}
+                <Link href="/qura" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                  QurA-I
+                </Link>{' '}
+                and{' '}
+                <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                  QurA-Pod
+                </Link>
+                .
+              </p>
+
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-charcoal/15 font-mono text-xs text-muted-light">
+                      <th className="py-2.5 pr-4 font-normal">Gate</th>
+                      <th className="py-2.5 font-normal">Engineering Focus</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-charcoal/[0.08]">
+                    <tr>
+                      <td className="py-3 pr-4 font-medium text-charcoal">01 · Discovery &amp; PoC</td>
+                      <td className="py-3 text-muted-light">
+                        System requirements, BOM feasibility, sensor selection, and risk validation.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-medium text-charcoal">02 · Schematic &amp; PCB</td>
+                      <td className="py-3 text-muted-light">
+                        Multi-layer schematic capture, power/RF isolation, layout, and DFM review.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-medium text-charcoal">03 · Firmware &amp; Edge AI</td>
+                      <td className="py-3 text-muted-light">
+                        Board bring-up, RTOS or embedded Linux drivers, telemetry stacks, and OTA.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-medium text-charcoal">04 · Validation &amp; DFM</td>
+                      <td className="py-3 text-muted-light">
+                        Test harnesses, pre-compliance bench checks, and pilot production handover.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <p className="font-mono text-xs text-electric">Frequently asked questions</p>
+              <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
+                Common questions about Thynx Labs engagements
+              </h2>
+              <div className="mt-6 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+                <div className="py-4">
+                  <h3 className="font-heading text-base font-medium text-charcoal">
+                    Is Thynx Labs a separate company from Thynx AI Private Limited?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-light">
+                    No. Thynx Labs operates as the dedicated IoT, embedded systems, PCB, and product
+                    engineering division within{' '}
+                    <Link href="/about" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                      Thynx AI Private Limited
+                    </Link>
+                    , sharing unified engineering standards and leadership.
+                  </p>
+                </div>
+                <div className="py-4">
+                  <h3 className="font-heading text-base font-medium text-charcoal">
+                    Can clients book PCB layout, firmware, or architecture reviews independently?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-light">
+                    Yes. While many programmes run end to end from concept through pilot readiness,
+                    teams regularly engage Thynx Labs for focused architecture audits, schematic
+                    reviews, board bring-up, or manufacturing-readiness consultation.
+                  </p>
+                </div>
+                <div className="py-4">
+                  <h3 className="font-heading text-base font-medium text-charcoal">
+                    How are project files and NDA preferences handled during scoping?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-light">
+                    NDA preference is captured in the consultation form below before engineering review,
+                    and supporting specifications (PDF, DOC/DOCX, or CAD exports up to 20 MB) are
+                    stored in private intake storage governed by our{' '}
+                    <Link href="/privacy" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. 7-step Thynx Labs Consultation & Technical Enquiry */}
       <section
         id="enquiry"
-        className="border-t border-charcoal/[0.08] bg-surface-light py-16 sm:py-24"
+        className="border-t border-charcoal/[0.08] bg-offwhite py-16 sm:py-24"
       >
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">

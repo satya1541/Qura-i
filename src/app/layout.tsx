@@ -9,7 +9,8 @@ import { SmoothScrollProvider } from '@/components/ui/SmoothScrollProvider';
 import { AppMotionProvider, PageTransition } from '@/components/ui/MotionPrimitives';
 import { CookieConsentBanner } from '@/components/ui/CookieConsentBanner';
 import { GoogleAnalytics } from '@/components/ui/GoogleAnalytics';
-import { getSiteBaseUrl } from '@/lib/seo';
+import { JsonLd } from '@/components/ui/JsonLd';
+import { getOrganizationId, getSiteBaseUrl, getWebsiteId } from '@/lib/seo';
 
 const sora = Sora({
   subsets: ['latin'],
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'QurA-I',
     type: 'website',
-    images: [{ url: '/images/generated/pod-hero-twilight.jpg', width: 1200, height: 675 }],
+    images: [{ url: '/images/generated/pod-hero-twilight.jpg', width: 1376, height: 768 }],
   },
 };
 
@@ -63,6 +64,19 @@ export default function RootLayout({
         <style id="thynx-design-tokens" dangerouslySetInnerHTML={{ __html: tokensToCssString() }} />
       </head>
       <body className="flex min-h-screen flex-col bg-offwhite text-charcoal">
+        <JsonLd
+          id="jsonld-website"
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            '@id': getWebsiteId(),
+            name: 'QurA-I',
+            alternateName: [site.company.name, site.company.legalName],
+            url: getSiteBaseUrl(),
+            inLanguage: 'en',
+            publisher: { '@id': getOrganizationId() },
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-electric focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

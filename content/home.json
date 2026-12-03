@@ -14,7 +14,7 @@
     "conceptCaption": "Concept assembly film — QurA-Pod modular sub-centre deployment",
     "videoSrc": "/videos/hero-pod.mp4",
     "posterSrc": "/posters/home-hero.jpg",
-    "posterAlt": "Assembled modular QurA-I clinical container pod with rooftop solar panels, satellite telemetry link, and illuminated interior exam bay",
+    "posterAlt": "Assembled modular QurA-I clinical container pod with rooftop solar panels, satellite dish, and illuminated exam bay",
     "backdropWordmark": "THYNX AI"
   },
   "recognitionSection": {
@@ -39,7 +39,7 @@
       "exteriorSrc": "/images/generated/pod-hero-twilight.jpg",
       "exteriorAlt": "Architectural concept render of the modular blue and white QurA-Pod container healthcare unit at dusk",
       "interiorSrc": "/images/generated/pod-interior-studio.jpg",
-      "interiorAlt": "Clean architectural interior view of the modular consultation desk, clinical exam bed, monitor cart, and point-of-care diagnostics bay",
+      "interiorAlt": "Architectural interior view of modular consultation desk, clinical exam bed, monitor cart, and diagnostics bench",
       "explodedSrc": "/images/generated/pod-exploded-studio.jpg",
       "explodedAlt": "Exploded architectural studio view separating solar array, roof deck, glass doors, power bay, and clinical interior"
     },

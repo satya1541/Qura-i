@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.5.10] - 2026-12-05 (3D-Only /labs Hero Viewport)
+- Removed the fallback poster `<Image>` (`labs-edge-pcb.jpg`) overlay from `src/components/3d/LabsPcbStage.tsx` and its unused `posterSrc`/`posterAlt` props from `src/app/labs/page.tsx` so the `/labs` hero viewport renders exclusively the live front-facing 3D PCB model.
+
 ## [0.5.9] - 2026-12-05 (Front-Facing 3D PCB Hero Orientation)
 - Oriented the `/labs` 3D PCB & Edge Compute hardware assembly in `src/components/3d/LabsPcbCanvas.tsx` squarely front-facing (`0` yaw, symmetric camera alignment) and added front-face honeycomb exhaust vents on the anodized cyan collar.
 

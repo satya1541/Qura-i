@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useCapabilityTier } from './capability-tier';
@@ -11,17 +10,12 @@ const LazyLabsPcbCanvas = dynamic(() => import('./LabsPcbCanvas'), {
   loading: () => null,
 });
 
-interface LabsPcbStageProps {
-  posterSrc: string;
-  posterAlt: string;
-}
-
 /**
  * Thynx Labs 3D PCB Hero viewport featuring the front-facing white & cyan Edge Compute
  * cube mounted on a cobalt multilayer PCB with subtle scroll zoom & pointer parallax.
  * Mounts zero WebGL canvas on Static tier or prefers-reduced-motion.
  */
-export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
+export function LabsPcbStage() {
   const tier = useCapabilityTier();
   const [canvasReady, setCanvasReady] = useState(false);
 
@@ -97,7 +91,11 @@ export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
       aria-label="Interactive 3D PCB hardware assembly with ThynxAI Edge Compute enclosure"
     >
       {showCanvas && (
-        <div className="absolute inset-0 z-10">
+        <div
+          className={`absolute inset-0 z-10 transition-opacity duration-300 ${
+            canvasReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
           <LazyLabsPcbCanvas
             tier={tier}
             scrollProgressRef={scrollProgressRef}
@@ -106,22 +104,6 @@ export function LabsPcbStage({ posterSrc, posterAlt }: LabsPcbStageProps) {
           />
         </div>
       )}
-
-      <div
-        className={`poster-fade pointer-events-none absolute inset-0 z-20 ${
-          canvasReady && showCanvas ? 'opacity-0' : 'opacity-100'
-        }`}
-      >
-        <Image
-          src={posterSrc}
-          alt={posterAlt}
-          fill
-          priority
-          fetchPriority="high"
-          sizes="(max-width: 1023px) 100vw, 58vw"
-          className="object-cover"
-        />
-      </div>
 
       <div
         aria-hidden="true"

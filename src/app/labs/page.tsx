@@ -105,10 +105,7 @@ export default function LabsPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <LabsPcbStage
-                posterSrc="/images/generated/labs-edge-pcb.jpg"
-                posterAlt="Studio macro of the matte white and cyan ThynxAI edge compute enclosure mounted on a multilayer cobalt PCB"
-              />
+              <LabsPcbStage />
             </div>
           </div>
         </div>

@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, Volume2, VolumeX } from 'lucide-react';
 import type { ConceptContent } from '@/lib/content';
 import { useCapabilityTier } from '@/components/3d/capability-tier';
@@ -11,47 +12,179 @@ interface ConceptShowcaseVideoStageProps {
 }
 
 /**
- * Full-viewport cinema stage on /concept for the 90s QurA-I & QurA-Pod showcase film.
- * - Starts muted for compliant autoplay when a stream URL is configured, with native playback
- *   controls and a dedicated sound toggle button.
- * - Keeps the entire 16:9 frame uncropped (object-contain) so software UI telemetry stays readable.
- * - Renders an eager still poster fallback on SSR, reduced-motion, or before an S3 stream URL is wired.
+ * Full-viewport borderless cinema stage on /concept for the 90s QurA-I & QurA-Pod showcase film.
+ * - Keeps video & audio active while the user is on /concept with an active tab (automatically
+ *   falling back to muted autoplay + first-gesture unmute when browser policy requires it).
+ * - Immediately pauses video and silences audio on tab switch (visibilitychange), pagehide, or
+ *   route navigation away from /concept, and resumes when returning to the active /concept tab.
  */
 export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStageProps) {
+  const pathname = usePathname();
   const tier = useCapabilityTier();
   const allowMotion = tier === 'high' || tier === 'mid';
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isMuted, setIsMuted] = useState(true);
+  const userManuallyMutedRef = useRef(false);
+  const userPausedRef = useRef(false);
+  const autoPausedByVisibilityRef = useRef(false);
+  const programmaticMuteRef = useRef(false);
+  const onConceptRouteRef = useRef(pathname === '/concept');
+
+  const [isMuted, setIsMuted] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
   const trimmedSrc = video.videoSrc.trim();
   const hasStream = trimmedSrc.length > 0 && !videoError;
+  const isOnConceptRoute = pathname === '/concept';
 
   useEffect(() => {
-    const el = videoRef.current;
-    if (!hasStream || !allowMotion || !el) return;
+    onConceptRouteRef.current = isOnConceptRoute;
+  }, [isOnConceptRoute]);
 
-    el.muted = true;
-    el.defaultMuted = true;
-    if (el.paused) {
-      void el.play().catch(() => {
-        // Browser autoplay blocked; native controls and crisp poster remain interactive.
-      });
+  const startPlaybackWithAudioPreference = useCallback(async () => {
+    const el = videoRef.current;
+    if (
+      !el ||
+      !hasStream ||
+      !allowMotion ||
+      document.hidden ||
+      !onConceptRouteRef.current ||
+      userPausedRef.current
+    ) {
+      return;
+    }
+
+    el.volume = 1;
+    el.muted = userManuallyMutedRef.current;
+
+    try {
+      await el.play();
+    } catch {
+      // Browser blocked unmuted autoplay without a prior user gesture:
+      // begin silent playback immediately and unmute on the first user interaction.
+      if (!el.muted) {
+        programmaticMuteRef.current = true;
+        el.muted = true;
+        setIsMuted(true);
+        programmaticMuteRef.current = false;
+        try {
+          await el.play();
+        } catch {
+          // Poster remains visible cleanly until the user taps Play.
+        }
+      }
     }
   }, [hasStream, allowMotion]);
+
+  // Pause immediately when leaving /concept via client-side navigation or unmount.
+  useEffect(() => {
+    onConceptRouteRef.current = isOnConceptRoute;
+    const el = videoRef.current;
+    if (!el) return;
+
+    if (!isOnConceptRoute) {
+      autoPausedByVisibilityRef.current = true;
+      el.pause();
+      programmaticMuteRef.current = true;
+      el.muted = true;
+      programmaticMuteRef.current = false;
+      return;
+    }
+
+    if (hasStream && allowMotion) {
+      autoPausedByVisibilityRef.current = false;
+      void startPlaybackWithAudioPreference();
+    }
+  }, [isOnConceptRoute, hasStream, allowMotion, startPlaybackWithAudioPreference]);
+
+  // Pause on tab switch / pagehide, resume on return, and unlock audio on first gesture if blocked.
+  useEffect(() => {
+    if (!hasStream) return;
+    const activeVideo = videoRef.current;
+
+    const handleVisibilityChange = () => {
+      const el = videoRef.current;
+      if (!el) return;
+
+      if (document.hidden || !onConceptRouteRef.current) {
+        if (!el.paused) {
+          autoPausedByVisibilityRef.current = true;
+          el.pause();
+        }
+      } else if (allowMotion && !userPausedRef.current) {
+        if (autoPausedByVisibilityRef.current || el.paused) {
+          autoPausedByVisibilityRef.current = false;
+          void startPlaybackWithAudioPreference();
+        }
+      }
+    };
+
+    const handlePageHide = () => {
+      const el = videoRef.current;
+      if (!el) return;
+      autoPausedByVisibilityRef.current = true;
+      el.pause();
+      programmaticMuteRef.current = true;
+      el.muted = true;
+      programmaticMuteRef.current = false;
+    };
+
+    const handleFirstInteraction = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest('[data-sound-toggle="true"]')) {
+        return;
+      }
+      const el = videoRef.current;
+      if (
+        !el ||
+        document.hidden ||
+        !onConceptRouteRef.current ||
+        userManuallyMutedRef.current
+      ) {
+        return;
+      }
+
+      if (el.muted) {
+        el.muted = false;
+        el.volume = 1;
+        setIsMuted(false);
+      }
+      if (el.paused && !userPausedRef.current) {
+        void el.play().catch(() => {});
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { passive: true });
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+
+      if (activeVideo) {
+        activeVideo.pause();
+        programmaticMuteRef.current = true;
+        activeVideo.muted = true;
+        programmaticMuteRef.current = false;
+      }
+    };
+  }, [hasStream, allowMotion, startPlaybackWithAudioPreference]);
 
   const handleToggleSound = () => {
     const el = videoRef.current;
     const nextMuted = !isMuted;
+    userManuallyMutedRef.current = nextMuted;
     setIsMuted(nextMuted);
     if (el) {
       el.muted = nextMuted;
+      el.volume = 1;
       if (!nextMuted && el.paused) {
-        void el.play().catch(() => {
-          // User gesture handles unmute; fallback gracefully if browser rejects play.
-        });
+        userPausedRef.current = false;
+        void el.play().catch(() => {});
       }
     }
   };
@@ -66,7 +199,7 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
       aria-label={video.title}
       data-video-active={hasStream ? 'true' : 'false'}
       data-video-ready={hasStream && videoReady ? 'true' : 'false'}
-      className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden border-b border-white/10 bg-navy pt-20 pb-6 text-white sm:pt-24 sm:pb-8"
+      className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden bg-navy pt-20 pb-6 text-white sm:pt-24 sm:pb-8"
     >
       {/* Top Cinema Header & Controls */}
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -89,6 +222,7 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
           {hasStream && (
             <button
               type="button"
+              data-sound-toggle="true"
               onClick={handleToggleSound}
               aria-pressed={!isMuted}
               aria-label={isMuted ? 'Unmute showcase video' : 'Mute showcase video'}
@@ -99,7 +233,7 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
               ) : (
                 <Volume2 strokeWidth={1.6} className="h-4 w-4 text-pod-accent" />
               )}
-              <span>{isMuted ? 'Unmute audio' : 'Sound on'}</span>
+              <span>{isMuted ? 'Enable audio' : 'Sound on'}</span>
             </button>
           )}
 
@@ -114,25 +248,48 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
         </div>
       </div>
 
-      {/* Main 16:9 Video Viewport (uncropped clinical HUD telemetry) */}
+      {/* Borderless exact-16:9 video container with zero sidebars */}
       <div className="mx-auto my-6 flex w-full max-w-7xl items-center justify-center px-4 sm:my-auto sm:flex-1 sm:px-6 lg:px-8">
-        <div className="relative aspect-video w-full max-h-[calc(100dvh-13.5rem)] overflow-hidden rounded-2xl border border-white/15 bg-navy-elevated shadow-2xl">
+        <div className="relative aspect-video w-full max-w-[min(100%,calc((100dvh-13.5rem)*16/9))] overflow-hidden">
           {hasStream && (
             <video
               ref={videoRef}
               src={trimmedSrc}
               poster={video.posterSrc}
-              autoPlay={allowMotion}
               loop
-              muted={isMuted}
               playsInline
               controls
               preload="metadata"
-              onLoadedData={() => setVideoReady(true)}
-              onPlaying={() => setVideoReady(true)}
-              onVolumeChange={(e) => setIsMuted(e.currentTarget.muted || e.currentTarget.volume === 0)}
+              onLoadedData={() => {
+                setVideoReady(true);
+                if (allowMotion) {
+                  void startPlaybackWithAudioPreference();
+                }
+              }}
+              onPlaying={() => {
+                setVideoReady(true);
+                userPausedRef.current = false;
+                autoPausedByVisibilityRef.current = false;
+              }}
+              onPause={(e) => {
+                if (
+                  !document.hidden &&
+                  onConceptRouteRef.current &&
+                  !autoPausedByVisibilityRef.current &&
+                  !e.currentTarget.ended
+                ) {
+                  userPausedRef.current = true;
+                }
+              }}
+              onVolumeChange={(e) => {
+                const nowMuted = e.currentTarget.muted || e.currentTarget.volume === 0;
+                setIsMuted(nowMuted);
+                if (!programmaticMuteRef.current) {
+                  userManuallyMutedRef.current = nowMuted;
+                }
+              }}
               onError={() => setVideoError(true)}
-              className="relative z-10 h-full w-full object-contain"
+              className="relative z-10 block h-full w-full object-cover"
             />
           )}
 
@@ -148,7 +305,7 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
               fill
               priority
               sizes="(max-width: 1280px) 100vw, 1280px"
-              className="object-contain"
+              className="object-cover"
             />
           </div>
         </div>

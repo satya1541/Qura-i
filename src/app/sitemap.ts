@@ -24,22 +24,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const verifiedRecognitions = getVerifiedRecognitions();
   const fallbackDate = new Date('2026-12-03T00:00:00.000Z');
 
-  const staticRouteSources: Array<{ route: string; contentFile: string; include: boolean }> = [
-    { route: '', contentFile: 'home.json', include: true },
-    { route: '/qura', contentFile: 'qura-parent.json', include: true },
-    { route: '/qura/pod', contentFile: 'qura-pod.json', include: true },
-    { route: '/qura/connect', contentFile: 'qura-connect.json', include: true },
-    { route: '/concept', contentFile: 'concept.json', include: true },
-    { route: '/labs', contentFile: 'services.json', include: true },
-    { route: '/technology', contentFile: 'pages.json', include: true },
-    { route: '/about', contentFile: 'pages.json', include: true },
-    { route: '/team', contentFile: 'pages.json', include: true },
-    { route: '/insights', contentFile: 'pages.json', include: true },
-    { route: '/contact', contentFile: 'pages.json', include: true },
+  const staticRouteSources: Array<{
+    route: string;
+    contentFile: string;
+    include: boolean;
+    priority: number;
+    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+  }> = [
+    { route: '', contentFile: 'home.json', include: true, priority: 1.0, changeFrequency: 'weekly' },
+    { route: '/qura', contentFile: 'qura-parent.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
+    { route: '/qura/pod', contentFile: 'qura-pod.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
+    { route: '/qura/connect', contentFile: 'qura-connect.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
+    { route: '/concept', contentFile: 'concept.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
+    { route: '/labs', contentFile: 'services.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
+    { route: '/technology', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
+    { route: '/about', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
+    { route: '/team', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
+    { route: '/insights', contentFile: 'pages.json', include: true, priority: 0.7, changeFrequency: 'weekly' },
+    { route: '/contact', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
     {
       route: '/recognition',
       contentFile: 'recognitions.json',
       include: verifiedRecognitions.length > 0,
+      priority: 0.7,
+      changeFrequency: 'monthly',
     },
     {
       route: '/privacy',
@@ -47,6 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       include:
         !pages.privacy.heading.includes('[Draft') &&
         !pages.privacy.heading.includes('OWNER TO SUPPLY'),
+      priority: 0.4,
+      changeFrequency: 'yearly',
     },
     {
       route: '/terms',
@@ -54,6 +64,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       include:
         !pages.terms.heading.includes('[Draft') &&
         !pages.terms.heading.includes('OWNER TO SUPPLY'),
+      priority: 0.4,
+      changeFrequency: 'yearly',
     },
   ];
 
@@ -62,12 +74,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((entry) => ({
       url: `${baseUrl}${entry.route}`,
       lastModified: contentMtimeOrFallback(entry.contentFile, fallbackDate),
+      changeFrequency: entry.changeFrequency,
+      priority: entry.priority,
     }));
 
   const servicesMtime = contentMtimeOrFallback('services.json', fallbackDate);
   const serviceEntries: MetadataRoute.Sitemap = getServicesContent().map((s) => ({
     url: `${baseUrl}/labs/${s.slug}`,
     lastModified: servicesMtime,
+    changeFrequency: 'monthly',
+    priority: 0.8,
   }));
 
   const insightEntries: MetadataRoute.Sitemap = getInsightPosts()
@@ -75,6 +91,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((p) => ({
       url: `${baseUrl}/insights/${p.slug}`,
       lastModified: new Date(p.date),
+      changeFrequency: 'monthly',
+      priority: 0.7,
     }));
 
   return [...staticEntries, ...serviceEntries, ...insightEntries];

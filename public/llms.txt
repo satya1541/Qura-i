@@ -3,35 +3,36 @@
 > Thynx AI Private Limited is a deep-tech product and engineering company uniting QurA-I (modular healthcare infrastructure via QurA-Pod and non-disruptive clinical SaaS via QurA-Connect) with Thynx Labs (IoT, AIoT, PCB design, embedded systems, and hardware product engineering).
 
 ## Core Platform & Products (QurA-I)
-- [QurA-I Healthcare Intelligence Platform](https://www.thynxai.com/qura): Parent platform uniting physical clinical container infrastructure (QurA-Pod) and non-disruptive SaaS interoperability (QurA-Connect) around hybrid AI and edge telemetry workflows.
-- [QurA-Pod Modular Healthcare Infrastructure](https://www.thynxai.com/qura/pod): Modular container-based smart sub-centre engineered for connected last-mile clinical delivery, integrating consultation spaces, solar power provisions, UPS backup, backhaul connectivity, local edge compute, and diagnostics bays.
-- [QurA-Connect Healthcare SaaS & Integration Ecosystem](https://www.thynxai.com/qura/connect): Non-disruptive clinical SaaS and API integration layer built to sit alongside existing hospitals, clinics, and digital platforms for real-time monitoring, triage, and specialist teleconsultation.
-- [Interactive 3D Product Use-Case Concepts](https://www.thynxai.com/concept): Scroll-choreographed 3D visualization of QurA-Pod rural sub-centres, campus medical stations, QurA-Connect hospital interoperability, and district hub-and-spoke fleets.
+- [QurA-I Healthcare Intelligence Platform](https://qura.thynxai.com/qura): Parent platform uniting physical clinical container infrastructure (QurA-Pod) and non-disruptive SaaS interoperability (QurA-Connect) around hybrid AI and edge telemetry workflows.
+- [QurA-Pod Modular Healthcare Infrastructure](https://qura.thynxai.com/qura/pod): Modular container-based smart sub-centre engineered for connected last-mile clinical delivery, integrating consultation spaces, solar power provisions, UPS backup, backhaul connectivity, local edge compute, and diagnostics bays.
+- [QurA-Connect Healthcare SaaS & Integration Ecosystem](https://qura.thynxai.com/qura/connect): Non-disruptive clinical SaaS and API integration layer built to sit alongside existing hospitals, clinics, and digital platforms for real-time monitoring, triage, and specialist teleconsultation.
+- [Interactive 3D Product Use-Case Concepts](https://qura.thynxai.com/concept): Scroll-choreographed 3D visualization of QurA-Pod rural sub-centres, campus medical stations, QurA-Connect hospital interoperability, and district hub-and-spoke fleets.
 
 ## Thynx Labs Engineering Division
-- [Thynx Labs Overview](https://www.thynxai.com/labs): Hardware, IoT, AIoT, PCB, firmware, and embedded systems engineering division of Thynx AI Private Limited (not a separate legal entity), supporting projects from feasibility concept through DFM and production handover.
-- [IoT and AIoT Product Development](https://www.thynxai.com/labs/iot-aiot-product-development): Connected sensor architecture, edge-to-cloud telemetry, and AIoT system integration.
-- [PCB Design and Electronics Engineering](https://www.thynxai.com/labs/pcb-design-electronics-engineering): Multi-layer schematic capture, mixed-signal PCB layout, and power and signal integrity engineering.
-- [Embedded Systems Development](https://www.thynxai.com/labs/embedded-systems-development): MCU and SoC board bring-up, RTOS, Embedded Linux, and device driver integration.
-- [Firmware Development](https://www.thynxai.com/labs/firmware-development): Low-power device firmware, protocol stacks, and OTA update architecture.
-- [Hardware Prototyping](https://www.thynxai.com/labs/hardware-prototyping): Functional bench builds, enclosure integration, and rapid engineering iteration.
-- [Industrial IoT Solutions](https://www.thynxai.com/labs/industrial-iot-solutions): Ruggedized telemetry gateways, field protocols, and resilient industrial connectivity.
-- [Edge AI Development](https://www.thynxai.com/labs/edge-ai-development): On-device AI inference pipelines engineered for compact edge compute hardware.
-- [Proof of Concept Development](https://www.thynxai.com/labs/proof-of-concept-development): Focused technical feasibility builds and subsystem validation.
-- [Product Engineering Consultation](https://www.thynxai.com/labs/product-engineering-consultation): System architecture tradeoffs, BOM component selection, and execution roadmaps.
-- [Product Testing and Validation](https://www.thynxai.com/labs/product-testing-and-validation): Test harness engineering, subsystem verification, and pre-compliance reliability checks.
-- [Manufacturing Readiness Consultation](https://www.thynxai.com/labs/manufacturing-readiness-consultation): DFM/DFT audits, BOM resilience, and pilot-run production handover support.
-- [Technical Architecture Consultation](https://www.thynxai.com/labs/technical-architecture-consultation): End-to-end hardware, embedded, connectivity, and cloud system blueprints.
+- [Thynx Labs Overview](https://qura.thynxai.com/labs): Hardware, IoT, AIoT, PCB, firmware, and embedded systems engineering division of Thynx AI Private Limited (not a separate legal entity), supporting projects from feasibility concept through DFM and production handover.
+- [IoT and AIoT Product Development](https://qura.thynxai.com/labs/iot-aiot-product-development): Connected sensor architecture, edge-to-cloud telemetry, and AIoT system integration.
+- [PCB Design and Electronics Engineering](https://qura.thynxai.com/labs/pcb-design-electronics-engineering): Multi-layer schematic capture, mixed-signal PCB layout, and power and signal integrity engineering.
+- [Embedded Systems Development](https://qura.thynxai.com/labs/embedded-systems-development): MCU and SoC board bring-up, RTOS, Embedded Linux, and device driver integration.
+- [Firmware Development](https://qura.thynxai.com/labs/firmware-development): Low-power device firmware, protocol stacks, and OTA update architecture.
+- [Hardware Prototyping](https://qura.thynxai.com/labs/hardware-prototyping): Functional bench builds, enclosure integration, and rapid engineering iteration.
+- [Industrial IoT Solutions](https://qura.thynxai.com/labs/industrial-iot-solutions): Ruggedized telemetry gateways, field protocols, and resilient industrial connectivity.
+- [Edge AI Development](https://qura.thynxai.com/labs/edge-ai-development): On-device AI inference pipelines engineered for compact edge compute hardware.
+- [Proof of Concept Development](https://qura.thynxai.com/labs/proof-of-concept-development): Focused technical feasibility builds and subsystem validation.
+- [Product Engineering Consultation](https://qura.thynxai.com/labs/product-engineering-consultation): System architecture tradeoffs, BOM component selection, and execution roadmaps.
+- [Product Testing and Validation](https://qura.thynxai.com/labs/product-testing-and-validation): Test harness engineering, subsystem verification, and pre-compliance reliability checks.
+- [Manufacturing Readiness Consultation](https://qura.thynxai.com/labs/manufacturing-readiness-consultation): DFM/DFT audits, BOM resilience, and pilot-run production handover support.
+- [Technical Architecture Consultation](https://qura.thynxai.com/labs/technical-architecture-consultation): End-to-end hardware, embedded, connectivity, and cloud system blueprints.
 
 ## Company, Technology & Governance
-- [Homepage](https://www.thynxai.com/): Corporate overview, QurA-I product showcase, Thynx Labs disciplines, technology stack, and enquiry entry points.
-- [Technology Capabilities](https://www.thynxai.com/technology): Eight core disciplines spanning Artificial Intelligence, Hybrid AI, Edge Computing, IoT and AIoT, Embedded Systems, Electronics Engineering, Cloud Technologies, and Product Engineering.
-- [About Thynx AI Private Limited](https://www.thynxai.com/about): Corporate structure covering the QurA-I healthcare platform and Thynx Labs engineering division.
-- [Leadership & Teams](https://www.thynxai.com/team): Leadership profile for Er. Subham Subhadarshi Panda (Founder & CEO).
-- [Recognition & Compliance Governance](https://www.thynxai.com/recognition): Public institutional registration verification policy (only verified, display-authorized credentials are published).
-- [Contact & Enquiries](https://www.thynxai.com/contact): Structured enquiry intake routes for QurA-I, QurA-Pod, QurA-Connect, and Thynx Labs.
+- [Homepage](https://qura.thynxai.com/): Corporate overview, QurA-I product showcase, Thynx Labs disciplines, technology stack, and enquiry entry points.
+- [Technology Capabilities](https://qura.thynxai.com/technology): Eight core disciplines spanning Artificial Intelligence, Hybrid AI, Edge Computing, IoT and AIoT, Embedded Systems, Electronics Engineering, Cloud Technologies, and Product Engineering.
+- [About Thynx AI Private Limited](https://qura.thynxai.com/about): Corporate structure covering the QurA-I healthcare platform and Thynx Labs engineering division.
+- [Leadership & Teams](https://qura.thynxai.com/team): Leadership profile for Er. Subham Subhadarshi Panda (Founder & CEO).
+- [Recognition & Compliance Governance](https://qura.thynxai.com/recognition): Public institutional registration verification policy (only verified, display-authorized credentials are published).
+- [Contact & Enquiries](https://qura.thynxai.com/contact): Structured enquiry intake routes for QurA-I, QurA-Pod, QurA-Connect, and Thynx Labs.
 
 ## Key Facts & Verification Boundaries
+- Primary Domain: `https://qura.thynxai.com` (`https://www.qura.thynxai.com` permanently redirects to `https://qura.thynxai.com`).
 - Legal Entity: Thynx AI Private Limited (`ThynxAI`); Tagline: "Building Intelligence. Engineering the Future."
 - Flagship Platform: `QurA-I` (uniting `QurA-Pod` physical infrastructure and `QurA-Connect` clinical SaaS).
 - Hardware Division: `Thynx Labs` (operating division of Thynx AI Private Limited).

@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 
-const DEFAULT_SITE_URL = 'https://www.thynxai.com';
+const DEFAULT_SITE_URL = 'https://qura.thynxai.com';
 const DEFAULT_OG_IMAGE = '/images/generated/pod-hero-twilight.jpg';
 const DEFAULT_OG_WIDTH = 1376;
 const DEFAULT_OG_HEIGHT = 768;
 
 export function getSiteBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const base = configured && configured.length > 0 ? configured : DEFAULT_SITE_URL;
-  return base.replace(/\/+$/, '');
+  const raw = configured && configured.length > 0 ? configured : DEFAULT_SITE_URL;
+  return raw
+    .replace(/\/+$/, '')
+    .replace(/^https?:\/\/www\.qura\.thynxai\.com$/i, 'https://qura.thynxai.com');
 }
 
 export function getOrganizationId(): string {
@@ -86,19 +88,28 @@ export function buildPageMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
-    ...(noIndex
+    robots: noIndex
       ? {
-          robots: {
-            index: false,
-            follow: true,
-          },
+          index: false,
+          follow: true,
         }
-      : {}),
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        },
     openGraph: {
       title,
       description,
       url: canonicalUrl,
       siteName: resolvedSiteName,
+      locale: 'en_IN',
       type: ogType,
       ...(ogType === 'article' && publishedTime ? { publishedTime } : {}),
       ...(ogType === 'article' && authors && authors.length > 0 ? { authors } : {}),

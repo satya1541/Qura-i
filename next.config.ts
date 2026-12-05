@@ -26,6 +26,16 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   transpilePackages: ['three'],
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.qura.thynxai.com' }],
+        destination: 'https://qura.thynxai.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

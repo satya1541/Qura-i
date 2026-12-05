@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.5.11] - 2026-12-05 (Direct 3D Hero Entry on /qura/pod)
+- Removed the upper text hero banner from `src/app/qura/pod/page.tsx` so `/qura/pod` opens directly on the interactive 4-stage 3D `PodSequenceStage` (`Stage 01 / 04`), keeping an accessible `sr-only` `<h1>` landmark and clean header clearance (`pt-16` / `pt-24 sm:pt-28` static fallback) in `src/components/3d/PodSequenceStage.tsx`.
+
 ## [0.5.10] - 2026-12-05 (3D-Only /labs Hero Viewport)
 - Removed the fallback poster `<Image>` (`labs-edge-pcb.jpg`) overlay from `src/components/3d/LabsPcbStage.tsx` and its unused `posterSrc`/`posterAlt` props from `src/app/labs/page.tsx` so the `/labs` hero viewport renders exclusively the live front-facing 3D PCB model.
 

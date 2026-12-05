@@ -98,7 +98,7 @@ export function PodSequenceStage({
   // Static tier & reduced motion: clean 4-stage vertical editorial sequence with pre-rendered stage posters
   if (tier === 'static') {
     return (
-      <section aria-label="QurA-Pod 4-stage visual walkthrough" className="bg-navy py-16 text-white">
+      <section aria-label="QurA-Pod 4-stage visual walkthrough" className="bg-navy pb-16 pt-24 text-white sm:pt-28">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
           {stages.map((stage, idx) => (
             <div
@@ -140,7 +140,7 @@ export function PodSequenceStage({
     <section
       ref={wrapperRef}
       aria-label="QurA-Pod 4-stage interactive scroll sequence"
-      className="relative h-[300vh] bg-navy"
+      className="relative h-[300vh] bg-navy pt-16"
     >
       <div
         id="pod-sequence-viewport"

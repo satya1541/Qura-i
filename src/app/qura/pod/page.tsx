@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { getFormsContent, getQuraPodContent, getSiteContent } from '@/lib/content';
 import { hasSuppliedPodGlb } from '@/lib/pod-asset';
 import {
@@ -80,62 +80,13 @@ export default function QuraPodPage() {
           ],
         }}
       />
-      {/* 1. Hero + 4-stage interactive 3D scroll sequence (PRD §7.2 #1) */}
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pt-28">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
-            <Link
-              href="/qura"
-              className="inline-flex items-center gap-3 text-xs text-muted-dark transition-colors duration-150 hover:text-white"
-            >
-              <Image
-                src="/images/logos/qura-white.png"
-                alt="QurA-I official logo"
-                width={112}
-                height={32}
-                className="h-6 w-auto object-contain"
-              />
-              <span className="h-3.5 w-px bg-white/15" />
-              <span>{pod.parentAssociation}</span>
-            </Link>
-            <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">{pod.hero.eyebrow}</span>
-          </div>
-
-          <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <h1 className="font-heading text-4xl font-medium leading-[1.06] text-white sm:text-5xl lg:text-6xl">
-                {pod.hero.heading}
-              </h1>
-            </div>
-            <div className="lg:col-span-4">
-              <p className="text-sm leading-relaxed text-muted-dark sm:text-base">
-                {pod.hero.description}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href={pod.hero.primaryCta.href}
-                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy transition-colors duration-150 hover:bg-white"
-                >
-                  <span>{pod.hero.primaryCta.label}</span>
-                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
-                </a>
-                <a
-                  href={pod.hero.secondaryCta.href}
-                  className="inline-flex h-11 items-center rounded-lg border border-white/15 px-4 font-heading text-sm font-medium text-white transition-colors duration-150 hover:border-pod-accent"
-                >
-                  {pod.hero.secondaryCta.label}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <PodSequenceStage
-          stages={pod.scrollStages}
-          conceptCaption={pod.conceptCaption}
-          hasCustomGlb={hasCustomGlb}
-        />
-      </section>
+      {/* 1. 4-stage interactive 3D scroll sequence as the immediate hero canvas */}
+      <h1 className="sr-only">{pod.hero.heading}</h1>
+      <PodSequenceStage
+        stages={pod.scrollStages}
+        conceptCaption={pod.conceptCaption}
+        hasCustomGlb={hasCustomGlb}
+      />
 
       {/* 2. Product overview (PRD §7.2 #2) */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">

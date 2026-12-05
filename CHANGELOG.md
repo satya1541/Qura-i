@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.5.9] - 2026-12-05 (Front-Facing 3D PCB Hero Orientation)
+- Oriented the `/labs` 3D PCB & Edge Compute hardware assembly in `src/components/3d/LabsPcbCanvas.tsx` squarely front-facing (`0` yaw, symmetric camera alignment) and added front-face honeycomb exhaust vents on the anodized cyan collar.
+
 ## [0.5.8] - 2026-12-03 (/recognition Supported By Showcase)
 - Added a "Supported by" architectural logo showcase on `/recognition` (`src/app/recognition/page.tsx`) featuring Startup India, Startup Odisha, and STPI from `public/supported by/`, backed by typed CMS data in `content/pages.json` and `src/lib/content.ts` (`PagesContentSchema.recognition.supportedBy`).
 - Trimmed excess transparent padding losslessly across all three logo PNGs in `public/supported by/` for optical balance while preserving strict Spec M3 verification gating on certificate records.

@@ -146,7 +146,7 @@ function EdgeCubeModule({ tier }: { tier: Exclude<CapabilityTier, 'static'> }) {
     };
   }, [topPlateGeom, materials]);
 
-  // Populate cyan collar right/left honeycomb vents cleanly
+  // Populate cyan collar right, left, and front honeycomb vents cleanly
   useEffect(() => {
     if (!sidePoresRef.current) return;
     const dummy = new THREE.Object3D();
@@ -162,6 +162,17 @@ function EdgeCubeModule({ tier }: { tier: Exclude<CapabilityTier, 'static'> }) {
           dummy.updateMatrix();
           sidePoresRef.current.setMatrixAt(idx++, dummy.matrix);
         }
+      }
+    }
+    // Front face honeycomb apertures (visible head-on in front-facing orientation)
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 11; c++) {
+        const xOffset = -0.51 + c * 0.1 + (r % 2 === 0 ? 0 : 0.045);
+        const yOffset = -0.175 + r * 0.046;
+        dummy.position.set(xOffset, yOffset, 0.691);
+        dummy.rotation.set(Math.PI / 2, 0, 0);
+        dummy.updateMatrix();
+        sidePoresRef.current.setMatrixAt(idx++, dummy.matrix);
       }
     }
     sidePoresRef.current.instanceMatrix.needsUpdate = true;
@@ -211,8 +222,8 @@ function EdgeCubeModule({ tier }: { tier: Exclude<CapabilityTier, 'static'> }) {
         material={materials.cyanCollar}
       />
 
-      {/* Side cyan vent honeycomb apertures (clearly visible in 3/4 view) */}
-      <instancedMesh ref={sidePoresRef} args={[undefined, undefined, 66]} material={materials.matteInterior}>
+      {/* Side & front cyan vent honeycomb apertures */}
+      <instancedMesh ref={sidePoresRef} args={[undefined, undefined, 99]} material={materials.matteInterior}>
         <cylinderGeometry args={[0.02, 0.02, 0.012, 6]} />
       </instancedMesh>
 
@@ -384,21 +395,21 @@ function ProceduralPcbAssembly({
     const pointer = pointerRef.current;
 
     if (easelRef.current) {
-      // Gentle pointer parallax while keeping the honeycomb face & PCB tilted squarely toward screen
-      const targetRotX = 0.68 - pointer.y * 0.08;
-      const targetRotY = -0.34 + pointer.x * 0.12;
+      // Gentle pointer parallax keeping the PCB & Edge Compute unit squarely front-facing
+      const targetRotX = 0.88 - pointer.y * 0.07;
+      const targetRotY = pointer.x * 0.08;
       easelRef.current.rotation.x = THREE.MathUtils.lerp(easelRef.current.rotation.x, targetRotX, 0.08);
       easelRef.current.rotation.y = THREE.MathUtils.lerp(easelRef.current.rotation.y, targetRotY, 0.08);
     }
 
-    const targetZ = THREE.MathUtils.lerp(3.15, 2.35, scroll);
-    const targetY = THREE.MathUtils.lerp(0.28, 0.22, scroll);
-    camera.position.lerp(new THREE.Vector3(0.08, targetY, targetZ), 0.08);
-    camera.lookAt(0.08, 0.14, 0);
+    const targetZ = THREE.MathUtils.lerp(3.45, 2.55, scroll);
+    const targetY = THREE.MathUtils.lerp(0.12, 0.08, scroll);
+    camera.position.lerp(new THREE.Vector3(0, targetY, targetZ), 0.08);
+    camera.lookAt(0, 0.05, 0);
   });
 
   return (
-    <group ref={easelRef} position={[0.16, 0.04, 0]} rotation={[0.68, -0.34, 0]}>
+    <group ref={easelRef} position={[0, -0.03, 0]} rotation={[0.88, 0, 0]}>
       {/* Main Multilayer PCB Substrate */}
       <mesh position={[0, 0, 0]} receiveShadow={tier === 'high'} material={materials.boardEdge}>
         <boxGeometry args={[4.8, 0.1, 3.05]} />
@@ -520,7 +531,7 @@ export default function LabsPcbCanvas({
       frameloop={isVisible && isTabActive ? 'always' : 'never'}
       dpr={tier === 'high' ? [1, 1.75] : [1, 1.25]}
       shadows={tier === 'high'}
-      camera={{ position: [0.08, 0.28, 3.15], fov: 35, near: 0.1, far: 30 }}
+      camera={{ position: [0, 0.12, 3.45], fov: 35, near: 0.1, far: 30 }}
       gl={{
         antialias: true,
         toneMapping: THREE.ACESFilmicToneMapping,

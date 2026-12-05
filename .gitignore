@@ -23,3 +23,13 @@ storage/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local source media, raw assets, and owner documents (do not commit to Git)
+QurA-I/
+*.mp4
+*.mov
+*.docx
+/Showpase video.mp4
+/Thynxai logo.png
+/qura-blue.png
+/qura-white.png

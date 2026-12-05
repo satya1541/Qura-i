@@ -13,10 +13,10 @@ interface ConceptShowcaseVideoStageProps {
 
 /**
  * Full-viewport borderless cinema stage on /concept for the 90s QurA-I & QurA-Pod showcase film.
- * - Keeps video & audio active while the user is on /concept with an active tab (automatically
- *   falling back to muted autoplay + first-gesture unmute when browser policy requires it).
- * - Immediately pauses video and silences audio on tab switch (visibilitychange), pagehide, or
- *   route navigation away from /concept, and resumes when returning to the active /concept tab.
+ * - Plays with audio ON whenever the user is on /concept with an active tab (falling back cleanly to
+ *   muted autoplay on cold loads without prior gesture and immediately unmuting on first interaction).
+ * - Immediately pauses video and silences audio whenever switching browser tabs, leaving /concept,
+ *   or navigating to another page, and resumes with audio when returning.
  */
 export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStageProps) {
   const pathname = usePathname();
@@ -27,10 +27,12 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
   const userManuallyMutedRef = useRef(false);
   const userPausedRef = useRef(false);
   const autoPausedByVisibilityRef = useRef(false);
-  const programmaticMuteRef = useRef(false);
+  // Tracks programmatic el.muted assignments so the async DOM volumechange event never poisons userManuallyMutedRef.
+  const expectedMutedRef = useRef<boolean | null>(null);
   const onConceptRouteRef = useRef(pathname === '/concept');
 
   const [isMuted, setIsMuted] = useState(false);
+  const [needsGestureForAudio, setNeedsGestureForAudio] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
@@ -38,9 +40,10 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
   const hasStream = trimmedSrc.length > 0 && !videoError;
   const isOnConceptRoute = pathname === '/concept';
 
-  useEffect(() => {
-    onConceptRouteRef.current = isOnConceptRoute;
-  }, [isOnConceptRoute]);
+  const setElementMuted = useCallback((el: HTMLVideoElement, nextMuted: boolean) => {
+    expectedMutedRef.current = nextMuted;
+    el.muted = nextMuted;
+  }, []);
 
   const startPlaybackWithAudioPreference = useCallback(async () => {
     const el = videoRef.current;
@@ -56,28 +59,32 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
     }
 
     el.volume = 1;
-    el.muted = userManuallyMutedRef.current;
+    const targetMuted = userManuallyMutedRef.current;
+    setElementMuted(el, targetMuted);
 
     try {
       await el.play();
-    } catch {
-      // Browser blocked unmuted autoplay without a prior user gesture:
-      // begin silent playback immediately and unmute on the first user interaction.
+      setIsMuted(el.muted);
       if (!el.muted) {
-        programmaticMuteRef.current = true;
-        el.muted = true;
+        setNeedsGestureForAudio(false);
+      }
+    } catch {
+      // Browser autoplay policy blocked unmuted playback on cold load before user interaction:
+      // keep video running silently and unmute on the first click/tap/keypress anywhere on the page.
+      if (!userManuallyMutedRef.current) {
+        setElementMuted(el, true);
         setIsMuted(true);
-        programmaticMuteRef.current = false;
+        setNeedsGestureForAudio(true);
         try {
           await el.play();
         } catch {
-          // Poster remains visible cleanly until the user taps Play.
+          // Poster remains visible cleanly until the user interacts or presses Play.
         }
       }
     }
-  }, [hasStream, allowMotion]);
+  }, [hasStream, allowMotion, setElementMuted]);
 
-  // Pause immediately when leaving /concept via client-side navigation or unmount.
+  // Keep route state synced and immediately pause video + audio when leaving /concept.
   useEffect(() => {
     onConceptRouteRef.current = isOnConceptRoute;
     const el = videoRef.current;
@@ -86,9 +93,7 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
     if (!isOnConceptRoute) {
       autoPausedByVisibilityRef.current = true;
       el.pause();
-      programmaticMuteRef.current = true;
-      el.muted = true;
-      programmaticMuteRef.current = false;
+      setElementMuted(el, true);
       return;
     }
 
@@ -96,9 +101,9 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
       autoPausedByVisibilityRef.current = false;
       void startPlaybackWithAudioPreference();
     }
-  }, [isOnConceptRoute, hasStream, allowMotion, startPlaybackWithAudioPreference]);
+  }, [isOnConceptRoute, hasStream, allowMotion, startPlaybackWithAudioPreference, setElementMuted]);
 
-  // Pause on tab switch / pagehide, resume on return, and unlock audio on first gesture if blocked.
+  // Pause video & silence audio on tab switch / pagehide / unmount; resume + unlock audio when active.
   useEffect(() => {
     if (!hasStream) return;
     const activeVideo = videoRef.current;
@@ -108,15 +113,14 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
       if (!el) return;
 
       if (document.hidden || !onConceptRouteRef.current) {
-        if (!el.paused) {
+        if (!el.paused || !el.muted) {
           autoPausedByVisibilityRef.current = true;
           el.pause();
+          setElementMuted(el, true);
         }
       } else if (allowMotion && !userPausedRef.current) {
-        if (autoPausedByVisibilityRef.current || el.paused) {
-          autoPausedByVisibilityRef.current = false;
-          void startPlaybackWithAudioPreference();
-        }
+        autoPausedByVisibilityRef.current = false;
+        void startPlaybackWithAudioPreference();
       }
     };
 
@@ -125,9 +129,7 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
       if (!el) return;
       autoPausedByVisibilityRef.current = true;
       el.pause();
-      programmaticMuteRef.current = true;
-      el.muted = true;
-      programmaticMuteRef.current = false;
+      setElementMuted(el, true);
     };
 
     const handleFirstInteraction = (e: Event) => {
@@ -145,9 +147,10 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
       }
 
       if (el.muted) {
-        el.muted = false;
         el.volume = 1;
+        setElementMuted(el, false);
         setIsMuted(false);
+        setNeedsGestureForAudio(false);
       }
       if (el.paused && !userPausedRef.current) {
         void el.play().catch(() => {});
@@ -166,22 +169,23 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
       window.removeEventListener('keydown', handleFirstInteraction);
 
       if (activeVideo) {
+        autoPausedByVisibilityRef.current = true;
         activeVideo.pause();
-        programmaticMuteRef.current = true;
+        expectedMutedRef.current = true;
         activeVideo.muted = true;
-        programmaticMuteRef.current = false;
       }
     };
-  }, [hasStream, allowMotion, startPlaybackWithAudioPreference]);
+  }, [hasStream, allowMotion, startPlaybackWithAudioPreference, setElementMuted]);
 
   const handleToggleSound = () => {
     const el = videoRef.current;
     const nextMuted = !isMuted;
     userManuallyMutedRef.current = nextMuted;
     setIsMuted(nextMuted);
+    setNeedsGestureForAudio(false);
     if (el) {
-      el.muted = nextMuted;
       el.volume = 1;
+      setElementMuted(el, nextMuted);
       if (!nextMuted && el.paused) {
         userPausedRef.current = false;
         void el.play().catch(() => {});
@@ -233,7 +237,13 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
               ) : (
                 <Volume2 strokeWidth={1.6} className="h-4 w-4 text-pod-accent" />
               )}
-              <span>{isMuted ? 'Enable audio' : 'Sound on'}</span>
+              <span>
+                {isMuted
+                  ? needsGestureForAudio
+                    ? 'Tap anywhere for sound'
+                    : 'Sound muted'
+                  : 'Sound on'}
+              </span>
             </button>
           )}
 
@@ -284,9 +294,13 @@ export function ConceptShowcaseVideoStage({ video }: ConceptShowcaseVideoStagePr
               onVolumeChange={(e) => {
                 const nowMuted = e.currentTarget.muted || e.currentTarget.volume === 0;
                 setIsMuted(nowMuted);
-                if (!programmaticMuteRef.current) {
-                  userManuallyMutedRef.current = nowMuted;
+                if (expectedMutedRef.current !== null && expectedMutedRef.current === nowMuted) {
+                  expectedMutedRef.current = null;
+                  return;
                 }
+                expectedMutedRef.current = null;
+                userManuallyMutedRef.current = nowMuted;
+                setNeedsGestureForAudio(false);
               }}
               onError={() => setVideoError(true)}
               className="relative z-10 block h-full w-full object-cover"

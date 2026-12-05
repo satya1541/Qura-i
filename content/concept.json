@@ -1,40 +1,40 @@
 {
   "seo": {
     "title": "3D Use-Case Concept Showcase | QurA-I & Thynx Labs — ThynxAI",
-    "description": "Explore interactive Three.js 3D architectural concepts illustrating how QurA-Pod, QurA-Connect, and Thynx Labs edge hardware operate across rural, clinical, hospital, and fleet environments."
+    "description": "Full-page scroll-choreographed Three.js 3D architectural showcase depicting real-world use cases across QurA-Pod rural clinics, campus stations, QurA-Connect hospital SaaS, and district AIoT fleets."
   },
   "eyebrow": "Product Concepts · Interactive 3D Showcase",
   "heading": "Real-World Product Use Cases in 3D",
-  "conceptCaption": "Concept visualisation — QurA-I & Thynx Labs deployment topologies",
+  "conceptCaption": "Interactive 3D Concept — Scroll to transform across 4 deployment models",
   "scrollStages": [
     {
       "id": "rural-subcentre",
       "step": "01",
       "badge": "Use Case 01 / 04 · QurA-Pod Infrastructure",
       "title": "Rural & Remote Smart Sub-Centres",
-      "summary": "Autonomous solar-assisted modular sub-centres deploy rapidly onto underserved plinths with dual photovoltaic canopies, UPS continuity bays, and orbital satellite backhaul uplinks.",
+      "summary": "A self-contained 20-ft clinical pod deploys onto underserved terrain with rooftop solar arrays, LiFePO4 UPS power continuity, glazed consultation & diagnostics bays, and satellite backhaul linking remote care to specialists.",
       "productLabel": "Explore QurA-Pod Infrastructure",
       "productHref": "/qura/pod",
       "theme": "dark",
       "highlights": [
-        "Off-grid solar roof wings + UPS power continuity",
-        "Store-and-forward edge telemetry during low connectivity",
-        "Remote satellite or cellular MIMO specialist uplink"
+        "Tilted 6-panel solar roof & side glass UPS battery rack",
+        "Illuminated interior exam bed, diagnostics & kiosk station",
+        "Store-and-forward edge sync over orbital satellite dish"
       ]
     },
     {
       "id": "campus-station",
       "step": "02",
       "badge": "Use Case 02 / 04 · QurA-Pod + Edge Telemetry",
-      "title": "Campus & Occupational Medical Stations",
-      "summary": "Rapid-commission medical booths built for manufacturing zones, industrial townships, and university campuses with guided intake kiosks, multiparameter vital capture, and on-device screening.",
-      "productLabel": "Explore Edge Capabilities",
-      "productHref": "/technology",
+      "title": "Industrial & Campus Medical Stations",
+      "summary": "Glazed sliding entry opens onto an active multi-vital screening suite combining an exterior arrival check-in kiosk, multiparameter vital capture, and our perforated honeycomb Edge AI compute node analyzing streams locally.",
+      "productLabel": "Inspect Edge Capabilities",
+      "productHref": "/labs",
       "theme": "light",
       "highlights": [
-        "Zoned digital arrival kiosk & guided triage bay",
-        "Local edge compute analyzing vitals in real time",
-        "Compact clinical diagnostics & vital-signs monitoring"
+        "Interactive patient check-in terminal with live ECG trace",
+        "Perforated honeycomb Edge AI gateway computing locally",
+        "Rapid primary care & occupational health commissioning"
       ]
     },
     {
@@ -42,14 +42,14 @@
       "step": "03",
       "badge": "Use Case 03 / 04 · QurA-Connect SaaS",
       "title": "Hospital & Clinic Interoperability Hub",
-      "summary": "Non-disruptive API gateway and Hybrid AI core layering teleconsultation consoles, bedside vital aggregation, and AI risk synthesis alongside existing hospital software systems.",
+      "summary": "Non-disruptive clinical SaaS bridging existing multi-wing hospital portals and bedside monitors cleanly through QurA-Connect's Hybrid AI Gateway core into unified clinician teleconsultation consoles—without replacing host systems.",
       "productLabel": "Explore QurA-Connect SaaS",
       "productHref": "/qura/connect",
       "theme": "light",
       "highlights": [
-        "Zero rip-and-replace integration over host portals",
-        "Authenticated REST & telemetry ingestion gateway",
-        "Unified browser console for multi-specialist review"
+        "Zero rip-and-replace overlay atop legacy hospital EMRs",
+        "Hybrid AI crystal gateway routing encrypted clinical events",
+        "Synchronized clinician monitoring & specialist review desks"
       ]
     },
     {
@@ -57,27 +57,15 @@
       "step": "04",
       "badge": "Use Case 04 / 04 · Unified QurA-I Fleet & Thynx Labs",
       "title": "District Hub-and-Spoke Command Fleet",
-      "summary": "Synchronized hub-and-spoke healthcare networks linking field QurA-Pod clinics and bespoke Thynx Labs AIoT hardware nodes directly into centralized district oversight hubs.",
-      "productLabel": "Explore Thynx Labs Engineering",
-      "productHref": "/labs",
+      "summary": "Scaled across an entire region, multiple field QurA-Pod sub-centres and custom Thynx Labs AIoT edge hardware sensors transmit continuous telemetry over contoured terrain directly into a centralized district command hub.",
+      "productLabel": "Start a deployment brief",
+      "productHref": "/contact",
       "theme": "dark",
       "highlights": [
-        "Multi-site district command supervision & routing",
-        "Custom Thynx Labs IoT/AIoT & PCB peripheral nodes",
-        "End-to-end continuity from remote village to hub hospital"
+        "Regional command tower overseeing multi-site clinical nodes",
+        "Mixed fleet combining field QurA-Pods & Thynx Labs AIoT pods",
+        "Continuous district continuity across hills & rural blocks"
       ]
     }
-  ],
-  "detailsSection": {
-    "eyebrow": "System-to-Field Topology",
-    "heading": "How the QurA-I platform adapts across physical and cloud environments",
-    "description": "Every 3D stage above isolates a validated operational model uniting containerized infrastructure (QurA-Pod), interoperability software (QurA-Connect), and edge hardware engineering (Thynx Labs)."
-  },
-  "ctaSection": {
-    "eyebrow": "Deploy or Co-Engineer",
-    "heading": "Discuss your healthcare infrastructure or product concept",
-    "description": "Connect with the Thynx AI Private Limited team to scope regional QurA-Pod rollouts, QurA-Connect API integrations, or custom hardware engineering programmes.",
-    "primaryCta": { "label": "Start consultation", "href": "/contact" },
-    "secondaryCta": { "label": "Inspect QurA-I Platform", "href": "/qura" }
-  }
+  ]
 }

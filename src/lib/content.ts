@@ -600,18 +600,6 @@ export const ConceptPageSchema = z.object({
       highlights: z.array(z.string()),
     }),
   ),
-  detailsSection: z.object({
-    eyebrow: z.string(),
-    heading: z.string(),
-    description: z.string(),
-  }),
-  ctaSection: z.object({
-    eyebrow: z.string(),
-    heading: z.string(),
-    description: z.string(),
-    primaryCta: LinkSchema,
-    secondaryCta: LinkSchema,
-  }),
 });
 
 export type ConceptContent = z.infer<typeof ConceptPageSchema>;

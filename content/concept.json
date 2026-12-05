@@ -6,6 +6,15 @@
   "eyebrow": "Product Concepts · Interactive 3D Showcase",
   "heading": "Real-World Product Use Cases in 3D",
   "conceptCaption": "Interactive 3D Concept — Scroll to transform across 4 deployment models",
+  "showcaseVideo": {
+    "eyebrow": "Showcase Film · QurA-I & QurA-Pod",
+    "title": "End-to-End Smart Sub-Centre & Clinical Telemetry Walkthrough",
+    "durationLabel": "01:30 Full Film",
+    "videoSrc": "",
+    "posterSrc": "/posters/concept-showcase.jpg",
+    "posterAlt": "QurA-I modular smart sub-centre exterior bay with glass battery enclosure and edge hardware telemetry panel",
+    "caption": "Architectural pod walkthrough, architectural blueprint, teleconsultation suite, patient vitals monitor, and live clinical telemetry."
+  },
   "scrollStages": [
     {
       "id": "rural-subcentre",

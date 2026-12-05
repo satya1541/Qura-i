@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUp } from 'lucide-react';
 import type { ConceptContent } from '@/lib/content';
 import { useCapabilityTier } from './capability-tier';
 
@@ -46,6 +46,7 @@ export function ConceptSequenceStage({
           setForcedStage(parsed);
           setActiveStage(parsed);
           setScrollPct(Math.round(([0.05, 0.36, 0.62, 0.9][parsed] ?? 0) * 100));
+          wrapperRef.current?.scrollIntoView({ behavior: 'auto' });
         }
       }
     });
@@ -140,6 +141,7 @@ export function ConceptSequenceStage({
 
   return (
     <section
+      id="concept-sequence-stage"
       ref={wrapperRef}
       aria-label="QurA-I & Thynx Labs 3D product use-case showcase"
       className="relative h-[440vh] bg-navy pt-16"
@@ -239,41 +241,50 @@ export function ConceptSequenceStage({
             </div>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Select 3D use-case stage"
-            className="pointer-events-auto flex w-fit gap-1.5 rounded-lg border border-white/15 bg-navy/92 p-1 text-white backdrop-blur-md"
-          >
-            {stages.map((stage, idx) => (
-              <button
-                key={stage.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeStage}
-                aria-label={`Stage ${stage.step}: ${stage.title}`}
-                onClick={() => {
-                  if (typeof forcedStage === 'number') {
-                    setForcedStage(idx);
-                    setActiveStage(idx);
-                    setScrollPct(Math.round(([0.05, 0.36, 0.62, 0.9][idx] ?? 0) * 100));
-                    return;
-                  }
-                  if (wrapperRef.current) {
-                    const top = wrapperRef.current.offsetTop;
-                    const height = wrapperRef.current.offsetHeight - window.innerHeight;
-                    const targetRatio = [0.05, 0.36, 0.62, 0.9][idx] ?? 0;
-                    window.scrollTo({ top: top + height * targetRatio, behavior: 'smooth' });
-                  }
-                }}
-                className={`min-h-9 min-w-9 rounded px-2.5 py-1.5 font-mono text-xs tabular-nums transition-colors duration-150 ${
-                  idx === activeStage
-                    ? 'bg-offwhite text-navy'
-                    : 'text-muted-dark hover:text-white'
-                }`}
-              >
-                {stage.step}
-              </button>
-            ))}
+          <div className="pointer-events-auto flex w-fit items-center gap-1.5 rounded-lg border border-white/15 bg-navy/92 p-1 text-white backdrop-blur-md">
+            <button
+              type="button"
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              aria-label="Back to showcase film"
+              className="inline-flex min-h-9 items-center gap-1 rounded px-2.5 py-1.5 font-heading text-xs font-medium text-pod-accent transition-colors duration-150 hover:bg-white/10 hover:text-white"
+            >
+              <ArrowUp strokeWidth={1.6} className="h-3.5 w-3.5" />
+              <span>Film</span>
+            </button>
+            <div role="tablist" aria-label="Select 3D use-case stage" className="flex gap-1.5">
+              {stages.map((stage, idx) => (
+                <button
+                  key={stage.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeStage}
+                  aria-label={`Stage ${stage.step}: ${stage.title}`}
+                  onClick={() => {
+                    if (typeof forcedStage === 'number') {
+                      setForcedStage(idx);
+                      setActiveStage(idx);
+                      setScrollPct(Math.round(([0.05, 0.36, 0.62, 0.9][idx] ?? 0) * 100));
+                      return;
+                    }
+                    if (wrapperRef.current) {
+                      const top = wrapperRef.current.offsetTop;
+                      const height = wrapperRef.current.offsetHeight - window.innerHeight;
+                      const targetRatio = [0.05, 0.36, 0.62, 0.9][idx] ?? 0;
+                      window.scrollTo({ top: top + height * targetRatio, behavior: 'smooth' });
+                    }
+                  }}
+                  className={`min-h-9 min-w-9 rounded px-2.5 py-1.5 font-mono text-xs tabular-nums transition-colors duration-150 ${
+                    idx === activeStage
+                      ? 'bg-offwhite text-navy'
+                      : 'text-muted-dark hover:text-white'
+                  }`}
+                >
+                  {stage.step}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 

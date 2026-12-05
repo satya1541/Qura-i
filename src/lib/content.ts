@@ -587,6 +587,15 @@ export const ConceptPageSchema = z.object({
   eyebrow: z.string(),
   heading: z.string(),
   conceptCaption: z.string(),
+  showcaseVideo: z.object({
+    eyebrow: z.string(),
+    title: z.string(),
+    durationLabel: z.string(),
+    videoSrc: z.string(),
+    posterSrc: z.string(),
+    posterAlt: z.string(),
+    caption: z.string(),
+  }),
   scrollStages: z.array(
     z.object({
       id: z.string(),

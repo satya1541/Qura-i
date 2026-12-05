@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.12] - 2026-12-05 (/concept Interactive 3D Product Use-Case Showcase)
+- Created `src/app/concept/page.tsx` (`/concept`) backed by typed schema data in `content/concept.json` and `src/lib/content.ts` (`ConceptPageSchema`, `getConceptContent()`), plus structured System-to-Field Topology matrix and consultation CTA.
+- Built the 4-stage scroll-choreographed Three.js experience (`src/components/3d/ConceptUseCaseScene.tsx`, `src/components/3d/ConceptSequenceCanvas.tsx`, `src/components/3d/ConceptSequenceStage.tsx`) demonstrating Rural Sub-Centres, Campus Medical Stations, Hospital SaaS Interoperability (`QurA-Connect`), and District Hub-and-Spoke Command Fleets (`QurA-I + Thynx Labs`), complete with GSAP ScrollTrigger scrubbing, pointer parallax, clickable stage controls, resource disposal, and zero-WebGL static fallback.
+- Wired `/concept` into header navigation (`content/site.json`, `src/components/ui/nav-icons.tsx`), `motion-footer.tsx`, `src/app/sitemap.ts`, `public/llms.txt`, and `scripts/check-content.ts`.
+
 ## [0.5.11] - 2026-12-05 (Direct 3D Hero Entry on /qura/pod)
 - Removed the upper text hero banner from `src/app/qura/pod/page.tsx` so `/qura/pod` opens directly on the interactive 4-stage 3D `PodSequenceStage` (`Stage 01 / 04`), keeping an accessible `sr-only` `<h1>` landmark and clean header clearance (`pt-16` / `pt-24 sm:pt-28` static fallback) in `src/components/3d/PodSequenceStage.tsx`.
 

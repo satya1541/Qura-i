@@ -1,6 +1,7 @@
 import {
   Award,
   BookOpen,
+  Box,
   Building2,
   Cpu,
   Home,
@@ -17,6 +18,8 @@ export function renderNavIcon(href: string, className = 'h-full w-full') {
       return <Home {...iconProps} />;
     case '/qura':
       return <Layers {...iconProps} />;
+    case '/concept':
+      return <Box {...iconProps} />;
     case '/labs':
       return <Microchip {...iconProps} />;
     case '/technology':

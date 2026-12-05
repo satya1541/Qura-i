@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUp, Cpu, Layers, Mail, Microchip } from 'lucide-react';
+import { ArrowRight, ArrowUp, Box, Cpu, Layers, Mail, Microchip } from 'lucide-react';
 import type { SiteContent } from '@/lib/content';
 import { cn } from '@/lib/utils';
 import { CookieSettingsTrigger } from './CookieSettingsTrigger';
@@ -400,6 +400,15 @@ export function CinematicFooter({ site }: CinematicFooterProps) {
                 >
                   <Layers strokeWidth={1.5} className="h-4 w-4 text-pod-accent" />
                   <span>QurA-Connect SaaS</span>
+                </MagneticButton>
+
+                <MagneticButton
+                  href="/concept"
+                  activeMotion={footerInRange}
+                  className="footer-glass-pill group flex items-center gap-2.5 rounded-full px-6 py-3 font-heading text-sm font-medium text-white"
+                >
+                  <Box strokeWidth={1.5} className="h-4 w-4 text-pod-accent" />
+                  <span>3D Use Cases</span>
                 </MagneticButton>
 
                 <MagneticButton

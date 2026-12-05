@@ -34,6 +34,7 @@
         }
       ]
     },
+    { "label": "Concept", "href": "/concept" },
     { "label": "Thynx Labs", "href": "/labs" },
     { "label": "Technology", "href": "/technology" },
     { "label": "About Us", "href": "/about" },
@@ -46,10 +47,12 @@
     "productLinks": [
       { "label": "QurA-I Platform", "href": "/qura" },
       { "label": "QurA-Pod Infrastructure", "href": "/qura/pod" },
-      { "label": "QurA-Connect SaaS", "href": "/qura/connect" }
+      { "label": "QurA-Connect SaaS", "href": "/qura/connect" },
+      { "label": "3D Use Cases Concept", "href": "/concept" }
     ],
     "labsLinks": [
-      { "label": "Thynx Labs", "href": "/labs" },
+      { "label": "Concept", "href": "/concept" },
+    { "label": "Thynx Labs", "href": "/labs" },
       { "label": "Technology", "href": "/technology" },
       { "label": "About Us", "href": "/about" },
       { "label": "Our Teams", "href": "/team" },

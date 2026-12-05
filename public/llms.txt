@@ -6,6 +6,7 @@
 - [QurA-I Healthcare Intelligence Platform](https://www.thynxai.com/qura): Parent platform uniting physical clinical container infrastructure (QurA-Pod) and non-disruptive SaaS interoperability (QurA-Connect) around hybrid AI and edge telemetry workflows.
 - [QurA-Pod Modular Healthcare Infrastructure](https://www.thynxai.com/qura/pod): Modular container-based smart sub-centre engineered for connected last-mile clinical delivery, integrating consultation spaces, solar power provisions, UPS backup, backhaul connectivity, local edge compute, and diagnostics bays.
 - [QurA-Connect Healthcare SaaS & Integration Ecosystem](https://www.thynxai.com/qura/connect): Non-disruptive clinical SaaS and API integration layer built to sit alongside existing hospitals, clinics, and digital platforms for real-time monitoring, triage, and specialist teleconsultation.
+- [Interactive 3D Product Use-Case Concepts](https://www.thynxai.com/concept): Scroll-choreographed 3D visualization of QurA-Pod rural sub-centres, campus medical stations, QurA-Connect hospital interoperability, and district hub-and-spoke fleets.
 
 ## Thynx Labs Engineering Division
 - [Thynx Labs Overview](https://www.thynxai.com/labs): Hardware, IoT, AIoT, PCB, firmware, and embedded systems engineering division of Thynx AI Private Limited (not a separate legal entity), supporting projects from feasibility concept through DFM and production handover.

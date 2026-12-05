@@ -582,6 +582,39 @@ export const FormsContentSchema = z.object({
   }),
 });
 
+export const ConceptPageSchema = z.object({
+  seo: z.object({ title: z.string(), description: z.string() }),
+  eyebrow: z.string(),
+  heading: z.string(),
+  conceptCaption: z.string(),
+  scrollStages: z.array(
+    z.object({
+      id: z.string(),
+      step: z.string(),
+      badge: z.string(),
+      title: z.string(),
+      summary: z.string(),
+      productLabel: z.string(),
+      productHref: z.string(),
+      theme: z.enum(['dark', 'light']),
+      highlights: z.array(z.string()),
+    }),
+  ),
+  detailsSection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+  }),
+  ctaSection: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    primaryCta: LinkSchema,
+    secondaryCta: LinkSchema,
+  }),
+});
+
+export type ConceptContent = z.infer<typeof ConceptPageSchema>;
 export type FormsContent = z.infer<typeof FormsContentSchema>;
 export type QuraParentContent = z.infer<typeof QuraParentPageSchema>;
 export type QuraConnectContent = z.infer<typeof QuraConnectPageSchema>;
@@ -626,6 +659,10 @@ export function getQuraParentContent(): QuraParentContent {
 
 export function getQuraConnectContent(): QuraConnectContent {
   return readJsonFile('qura-connect.json', QuraConnectPageSchema);
+}
+
+export function getConceptContent(): ConceptContent {
+  return readJsonFile('concept.json', ConceptPageSchema);
 }
 
 export function getPromoContent(): PromoContent | null {

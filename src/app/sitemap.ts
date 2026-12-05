@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/qura', contentFile: 'qura-parent.json', include: true },
     { route: '/qura/pod', contentFile: 'qura-pod.json', include: true },
     { route: '/qura/connect', contentFile: 'qura-connect.json', include: true },
+    { route: '/concept', contentFile: 'concept.json', include: true },
     { route: '/labs', contentFile: 'services.json', include: true },
     { route: '/technology', contentFile: 'pages.json', include: true },
     { route: '/about', contentFile: 'pages.json', include: true },

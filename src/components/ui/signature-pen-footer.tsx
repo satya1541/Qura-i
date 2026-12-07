@@ -6,13 +6,8 @@ import { usePathname } from 'next/navigation';
 import { TOKENS } from '@/styles/tokens';
 
 /**
- * Signature Pen Footer — a closing sign-off where a white stylus writes one
- * word in a flowing script, stroke by stroke, then rests beside it. A closing
- * line, a short note, two actions and a quiet legal bar settle in underneath.
- *
- * Derived glyph geometry from EMS Allure (OFL 1.1) with Catmull-Rom smoothing,
- * dynamic drop/contact shadow tracking, pointer-following interactive ink, and
- * tokenized colour styling compliant with ThynxAI design governance.
+ * Signature Pen Footer — interactive white stylus closing sign-off paired with an
+ * architectural multi-column footer grid compliant with ThynxAI design governance.
  */
 
 export const GLYPHS: Record<string, [number, string]> = {
@@ -371,13 +366,27 @@ export type FooterAction = {
 
 export type FooterLink = { label: string; href?: string };
 
+export type FooterColumn = {
+  heading: string;
+  items: FooterLink[];
+};
+
+export type FooterOfficeInfo = {
+  email: string;
+  phone: string;
+  offices: string[];
+};
+
 export type SignaturePenFooterProps = {
   word?: string;
   title?: string;
   description?: string;
   actions?: FooterAction[];
   brand?: string;
-  links?: FooterLink[];
+  brandSlot?: React.ReactNode;
+  columns?: FooterColumn[];
+  contact?: FooterOfficeInfo;
+  legalLinks?: FooterLink[];
   legal?: string;
   stamp?: string;
   trigger?: 'view' | 'scroll';
@@ -386,13 +395,10 @@ export type SignaturePenFooterProps = {
   theme?: 'auto' | 'light' | 'dark';
   inkFrom?: string;
   inkTo?: string;
-  accent?: string;
   background?: string;
   foreground?: string;
-  height?: string;
   fontSans?: string;
   extraMeta?: React.ReactNode;
-  contactLine?: React.ReactNode;
   onSigned?: () => void;
   className?: string;
 };
@@ -402,70 +408,30 @@ const DEFAULT_ACTIONS: FooterAction[] = [
   { label: 'Open enquiry form', href: '/contact', variant: 'primary' },
 ];
 
-const DEFAULT_LINKS: FooterLink[] = [
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms & Conditions', href: '/terms' },
-  { label: 'Contact', href: '/contact' },
-];
-
 const NIB = 26;
 const CONE = 300;
 const RAD = 74;
 const ANGLE = -31;
 
-const CSS =
-  '.spf{--spf-bg:var(--token-offwhite);--spf-fg:var(--token-charcoal);--spf-muted:var(--token-muted-light);--spf-line:color-mix(in srgb,var(--token-charcoal) 10%,transparent);--spf-card:var(--token-surface-light);--spf-card-line:color-mix(in srgb,var(--token-charcoal) 16%,transparent);--spf-accent:var(--token-electric);--spf-accent-fg:var(--token-white);--spf-shade:.26;--spf-pen-hi:rgb(255 255 255);--spf-pen-mid:rgb(242 242 240);--spf-pen-lo:rgb(201 201 198);--spf-pen-edge:rgb(174 174 171);' +
-  'position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;width:100%;background:var(--spf-bg);color:var(--spf-fg);font-family:var(--spf-sans);-webkit-font-smoothing:antialiased;}' +
-  '.spf[data-theme=dark],.dark .spf[data-theme=auto]{--spf-bg:var(--token-navy-deep);--spf-fg:var(--token-offwhite);--spf-muted:var(--token-muted-dark);--spf-line:color-mix(in srgb,var(--token-white) 10%,transparent);--spf-card:var(--token-navy-elevated);--spf-card-line:color-mix(in srgb,var(--token-white) 16%,transparent);--spf-accent:var(--token-electric);--spf-accent-fg:var(--token-white);--spf-shade:.62;--spf-pen-hi:rgb(251 251 251);--spf-pen-mid:rgb(228 228 226);--spf-pen-lo:rgb(169 169 166);--spf-pen-edge:rgb(125 125 122);}' +
-  ':where(.spf) *,:where(.spf) *::before,:where(.spf) *::after{box-sizing:border-box;}' +
-  ':where(.spf) a{color:inherit;text-decoration:none;}' +
-  ':where(.spf) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;}' +
-  ':where(.spf) h2,:where(.spf) p,:where(.spf) ul{margin:0;padding:0;}' +
-  '.spf-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 50% 38%,rgba(255,255,255,.55),transparent 70%);}' +
-  '.spf[data-theme=dark] .spf-glow,.dark .spf[data-theme=auto] .spf-glow{background:radial-gradient(60% 55% at 50% 38%,color-mix(in srgb,var(--token-pod-accent) 9%,transparent),transparent 70%);}' +
-  '.spf-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(40px,7cqw,88px) 20px clamp(32px,5cqw,56px);text-align:center;}' +
-  '.spf-stage{position:relative;width:min(100%,calc(clamp(120px,17cqw,200px) * var(--spf-ar)));aspect-ratio:var(--spf-ar);margin-bottom:clamp(10px,2cqw,22px);touch-action:pan-y;}' +
+const PEN_CSS =
+  '.spf{--spf-bg:var(--token-navy-deep);--spf-fg:var(--token-offwhite);--spf-muted:var(--token-muted-dark);--spf-line:color-mix(in srgb,var(--token-white) 8%,transparent);--spf-card:var(--token-navy-elevated);--spf-shade:.62;--spf-pen-hi:rgb(251 251 251);--spf-pen-mid:rgb(228 228 226);--spf-pen-lo:rgb(169 169 166);--spf-pen-edge:rgb(125 125 122);}' +
+  '.spf[data-theme=light]{--spf-bg:var(--token-offwhite);--spf-fg:var(--token-charcoal);--spf-muted:var(--token-muted-light);--spf-line:color-mix(in srgb,var(--token-charcoal) 8%,transparent);--spf-card:var(--token-surface-light);--spf-shade:.26;--spf-pen-hi:rgb(255 255 255);--spf-pen-mid:rgb(242 242 240);--spf-pen-lo:rgb(201 201 198);--spf-pen-edge:rgb(174 174 171);}' +
+  '.spf-stage{position:relative;width:min(100%,calc(clamp(108px,14vw,176px) * var(--spf-ar)));aspect-ratio:var(--spf-ar);touch-action:pan-y;overflow:visible;}' +
   '.spf-stage[data-live]{cursor:none;}' +
   '.spf-svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;overflow:visible;}' +
-  '.spf-guide{transition:opacity .9s ease;}' +
+  '.spf-guide{transition:opacity .75s cubic-bezier(.22,1,.36,1);}' +
   '.spf[data-signed] .spf-guide{opacity:0;}' +
-  '.spf[data-theme=dark] .spf-inkg,.dark .spf[data-theme=auto] .spf-inkg{filter:brightness(1.18) saturate(1.08);}' +
-  '.spf-scrib{transition:opacity 1.4s ease;}' +
+  '.spf-scrib{transition:opacity 1.2s ease;}' +
   '.spf-scrib[data-dry]{opacity:0;}' +
-  '.spf-again{position:absolute;right:0;bottom:-6px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--spf-muted);background:var(--spf-card);box-shadow:0 0 0 1px var(--spf-line),0 6px 18px -10px rgba(0,0,0,.25);opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease,color .2s ease;pointer-events:none;cursor:pointer;}' +
+  '.spf-again{position:absolute;right:0;bottom:-8px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:6px;font-size:12px;font-weight:500;color:var(--spf-muted);background:var(--spf-card);border:1px solid color-mix(in srgb,var(--token-white) 12%,transparent);opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease,color .15s ease,border-color .15s ease;pointer-events:none;cursor:pointer;}' +
   '.spf[data-signed] .spf-stage:hover .spf-again,.spf[data-signed] .spf-again:focus-visible{opacity:1;transform:none;pointer-events:auto;}' +
-  '.spf-again:hover{color:var(--spf-fg);}' +
-  '.spf-again svg{width:13px;height:13px;max-width:none;transition:transform .5s cubic-bezier(.3,1.4,.5,1);}' +
+  '.spf-again:hover{color:var(--spf-fg);border-color:color-mix(in srgb,var(--token-white) 24%,transparent);}' +
+  '.spf-again svg{width:13px;height:13px;max-width:none;transition:transform .45s cubic-bezier(.22,1,.36,1);}' +
   '.spf-again:hover svg{transform:rotate(-200deg);}' +
-  '@media (hover:none){.spf[data-signed] .spf-again{opacity:.85;transform:none;pointer-events:auto;}}' +
-  '.spf-title{font-family:var(--font-sora),system-ui,sans-serif;font-size:clamp(22px,2.8cqw,34px);font-weight:500;letter-spacing:-.015em;line-height:1.25;text-wrap:balance;}' +
-  '.spf-w{display:inline-block;white-space:pre;}' +
-  '.spf-desc{margin-top:12px;max-width:68ch;font-size:clamp(13px,1.25cqw,14.5px);line-height:1.65;color:var(--spf-muted);text-wrap:pretty;}' +
-  '.spf-contact{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:12px;color:var(--spf-muted);}' +
-  '.spf-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;}' +
-  '.spf-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:8px;font-family:var(--font-sora),system-ui,sans-serif;font-size:13.5px;font-weight:500;letter-spacing:.005em;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s ease,background-color .2s ease,filter .2s ease;}' +
-  '.spf-btn-secondary{background:var(--spf-card);color:var(--spf-fg);box-shadow:inset 0 0 0 1px var(--spf-card-line),0 1px 2px rgba(0,0,0,.05);}' +
-  '.spf-btn-secondary:hover{box-shadow:inset 0 0 0 1px var(--spf-muted),0 8px 20px -12px rgba(0,0,0,.35);transform:translateY(-1px);}' +
-  '.spf-btn-primary{background:var(--spf-accent);color:var(--spf-accent-fg);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.12),0 8px 22px -12px var(--spf-accent);}' +
-  '.spf-btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(0,0,0,.12),0 14px 30px -12px var(--spf-accent);}' +
-  '.spf-btn:active{transform:translateY(0) scale(.98);}' +
-  '.spf-btn:focus-visible,.spf-again:focus-visible,.spf-link:focus-visible{outline:2px solid var(--spf-accent);outline-offset:3px;}' +
-  '.spf-bar{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin:0 clamp(16px,3cqw,40px);padding:20px 0 24px;border-top:1px solid var(--spf-line);font-size:12.5px;color:var(--spf-muted);}' +
-  '.spf-brand{display:inline-flex;align-items:center;gap:9px;color:var(--spf-fg);font-family:var(--font-sora),system-ui,sans-serif;font-weight:600;font-size:13.5px;letter-spacing:-.005em;}' +
-  '.spf-brand svg{width:20px;height:20px;max-width:none;flex:none;}' +
-  '.spf-links{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;}' +
-  '.spf-link{position:relative;padding:2px 0;transition:color .2s ease;}' +
-  '.spf-link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.6,0,.2,1);}' +
-  '.spf-link:hover{color:var(--spf-fg);}' +
-  '.spf-link:hover::after{transform:scaleX(1);transform-origin:left;}' +
-  '.spf-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}' +
-  '.spf-stamp{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-jetbrains-mono),ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.01em;color:var(--spf-muted);opacity:0;transform:translateY(3px);transition:opacity .8s ease .2s,transform .8s ease .2s;}' +
-  '.spf-stamp i{width:6px;height:6px;border-radius:99px;background:var(--spf-ink-from);box-shadow:0 0 0 3px color-mix(in srgb,var(--spf-ink-from) 20%,transparent);}' +
-  '.spf[data-signed] .spf-stamp{opacity:1;transform:none;}' +
-  '.spf-r{opacity:0;transform:translateY(12px);filter:blur(6px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.75,.15,1),filter .9s ease;transition-delay:calc(var(--i,0) * 70ms);}' +
-  '.spf[data-revealed] .spf-r{opacity:1;transform:none;filter:blur(0);}' +
-  '@container (max-width: 640px){.spf-line{stroke-width:13px;}.spf-bar{flex-direction:column;align-items:flex-start;}.spf-actions{width:100%;}.spf-btn{flex:1 1 140px;}}' +
-  '@media (prefers-reduced-motion: reduce){.spf-r,.spf-stamp,.spf-guide,.spf-again,.spf-btn,.spf-scrib,.spf-link::after{transition:none;}.spf-r{opacity:1;transform:none;filter:none;}}';
+  '@media (hover:none){.spf[data-signed] .spf-again{opacity:.9;transform:none;pointer-events:auto;}}' +
+  '.spf-stamp{display:inline-flex;align-items:center;gap:8px;opacity:0;transition:opacity .45s cubic-bezier(.22,1,.36,1);}' +
+  '.spf[data-signed] .spf-stamp{opacity:1;}' +
+  '@media (prefers-reduced-motion:reduce){.spf-stamp,.spf-guide,.spf-again,.spf-scrib{transition:none;}}';
 
 const reducedMotion = (): boolean =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -490,13 +456,41 @@ const isHashLink = (href?: string): boolean => !href || href === '#';
 const isInternalRoute = (href?: string): href is string =>
   typeof href === 'string' && href.startsWith('/');
 
+function FooterNavLink({ link, size = 'sm' }: { link: FooterLink; size?: 'sm' | 'xs' }) {
+  const isExt = typeof link.href === 'string' && link.href.startsWith('http');
+  const sizeCls = size === 'xs' ? 'text-xs' : 'text-sm';
+  const cls = `${sizeCls} font-normal text-muted-dark transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded`;
+  if (isInternalRoute(link.href)) {
+    return (
+      <Link href={link.href} className={cls}>
+        {link.label}
+      </Link>
+    );
+  }
+  return (
+    <a
+      href={link.href ?? '#'}
+      className={cls}
+      {...(isExt ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      onClick={(e) => {
+        if (isHashLink(link.href)) e.preventDefault();
+      }}
+    >
+      {link.label}
+    </a>
+  );
+}
+
 export default function SignaturePenFooter({
   word = 'ThynxAI',
   title = 'Engineering What Comes Next',
-  description = 'Thynx AI Private Limited unites QurA-I healthcare intelligence infrastructure with Thynx Labs deep-tech IoT, AIoT, PCB, and embedded systems engineering.',
+  description = 'Thynx AI Private Limited builds QurA-I modular healthcare infrastructure alongside Thynx Labs IoT, AIoT, PCB, and embedded systems engineering.',
   actions = DEFAULT_ACTIONS,
   brand = 'Thynx AI Private Limited',
-  links = DEFAULT_LINKS,
+  brandSlot,
+  columns = [],
+  contact,
+  legalLinks = [],
   legal,
   stamp,
   trigger = 'view',
@@ -505,13 +499,10 @@ export default function SignaturePenFooter({
   theme = 'dark',
   inkFrom = TOKENS.colors.podLedCyan,
   inkTo = TOKENS.colors.electric,
-  accent,
   background,
   foreground,
-  height = 'clamp(560px, 84svh, 760px)',
   fontSans = TOKENS.fonts.body,
   extraMeta,
-  contactLine,
   onSigned,
   className = '',
 }: SignaturePenFooterProps) {
@@ -547,7 +538,6 @@ export default function SignaturePenFooter({
     onSignedRef.current = onSigned;
   }, [onSigned]);
 
-  const [revealed, setRevealed] = React.useState(false);
   const [signed, setSigned] = React.useState(false);
   const [live, setLive] = React.useState(false);
   const [stampText, setStampText] = React.useState('');
@@ -618,7 +608,6 @@ export default function SignaturePenFooter({
       setInk(strokes.map(() => 1));
       paint();
       const rafInstant = requestAnimationFrame(() => {
-        setRevealed(true);
         setSigned(true);
         setStampText(formatStamp(word));
       });
@@ -630,12 +619,10 @@ export default function SignaturePenFooter({
     let raf = 0;
     let last = performance.now();
     let doneFired = false;
-    let revealFired = false;
     let vx = 0;
 
     const resetToWaiting = (fromCallback: boolean) => {
       doneFired = false;
-      revealFired = false;
       s.mode = 'wait';
       s.x = plan.start[0];
       s.y = plan.start[1];
@@ -650,7 +637,6 @@ export default function SignaturePenFooter({
         }
       }
       const clearUi = () => {
-        setRevealed(false);
         setSigned(false);
         setLive(false);
       };
@@ -684,10 +670,6 @@ export default function SignaturePenFooter({
         s.y = st.y;
         s.lift = st.lift;
         setInk(st.ink);
-        if (!revealFired && t >= plan.writeEnd * 0.72) {
-          revealFired = true;
-          setRevealed(true);
-        }
         if (t >= plan.total) {
           s.mode = 'rest';
           s.tx = plan.rest[0];
@@ -737,7 +719,12 @@ export default function SignaturePenFooter({
         (entries) => {
           const entry = entries[entries.length - 1];
           if (!entry) return;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+          if (
+            (entry.isIntersecting && entry.intersectionRatio >= 0.15) ||
+            (!entry.isIntersecting &&
+              entry.boundingClientRect.height > 0 &&
+              entry.boundingClientRect.bottom <= 0)
+          ) {
             begin();
           } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
             if (s.mode !== 'wait') {
@@ -745,7 +732,7 @@ export default function SignaturePenFooter({
             }
           }
         },
-        { threshold: [0, 0.25] },
+        { threshold: [0, 0.15] },
       );
       io.observe(stageRef.current ?? root);
     }
@@ -869,16 +856,12 @@ export default function SignaturePenFooter({
 
   const legalText = legal ?? (brand ? '© 2026 ' + brand : '');
   const stampShown = stamp ?? stampText;
-  const titleWords = String(title ?? '').split(/(\s+)/).filter(Boolean);
   const vars = {
     '--spf-ar': String(vb.w / vb.h),
-    '--spf-sans': fontSans,
     '--spf-ink-from': inkFrom,
-    '--spf-ink-to': inkTo,
-    minHeight: height,
-    ...(accent ? { '--spf-accent': accent } : {}),
-    ...(background ? { '--spf-bg': background } : {}),
-    ...(foreground ? { '--spf-fg': foreground } : {}),
+    fontFamily: fontSans,
+    ...(background ? { backgroundColor: background } : {}),
+    ...(foreground ? { color: foreground } : {}),
   } as React.CSSProperties;
 
   const ids = {
@@ -891,20 +874,19 @@ export default function SignaturePenFooter({
     blur2: 'spf-blur2-' + uid,
     wet: 'spf-wet-' + uid,
   };
-  let n = 0;
 
   return (
     <footer
       ref={rootRef}
-      className={('spf ' + className).trim()}
+      className={('spf relative isolate overflow-x-clip border-t border-white/[0.08] bg-navy-deep text-offwhite ' + className).trim()}
       data-theme={theme}
-      data-revealed={revealed ? '' : undefined}
       data-signed={signed ? '' : undefined}
       style={vars}
     >
-      <style>{CSS}</style>
-      <div className="spf-glow" aria-hidden="true" />
-      <div className="spf-main">
+      <style>{PEN_CSS}</style>
+
+      {/* Upper signature canvas band (preserved animated stylus performance) */}
+      <div className="mx-auto flex max-w-7xl justify-center px-4 pb-4 pt-10 sm:px-6 sm:pb-6 sm:pt-12 lg:px-8">
         <div ref={stageRef} className="spf-stage" data-live={live ? '' : undefined}>
           <svg
             ref={svgRef}
@@ -983,7 +965,6 @@ export default function SignaturePenFooter({
 
             <g
               ref={inkGroupRef}
-              className="spf-inkg"
               style={{ transition: 'opacity .45s ease' }}
               fill="none"
               strokeLinecap="round"
@@ -1003,7 +984,7 @@ export default function SignaturePenFooter({
                   />
                 ))}
               </g>
-              <g className="spf-line" stroke={'url(#' + ids.ink + ')'} strokeWidth="9">
+              <g stroke={'url(#' + ids.ink + ')'} strokeWidth="9">
                 {strokes.map((s, i) => (
                   <path
                     key={i}
@@ -1020,7 +1001,6 @@ export default function SignaturePenFooter({
             </g>
             <g
               ref={scribRef}
-              className="spf-inkg spf-line"
               fill="none"
               stroke={'url(#' + ids.ink + ')'}
               strokeWidth="9"
@@ -1147,117 +1127,139 @@ export default function SignaturePenFooter({
             Sign again
           </button>
         </div>
-
-        {title ? (
-          <h2 className="spf-title">
-            {titleWords.map((w, i) =>
-              /^\s+$/.test(w) ? (
-                w
-              ) : (
-                <span key={i} className="spf-w spf-r" style={{ '--i': n++ } as React.CSSProperties}>
-                  {w}
-                </span>
-              ),
-            )}
-          </h2>
-        ) : null}
-        {description ? (
-          <p className="spf-desc spf-r" style={{ '--i': n + 2 } as React.CSSProperties}>
-            {description}
-          </p>
-        ) : null}
-        {contactLine ? (
-          <div className="spf-contact spf-r font-mono" style={{ '--i': n + 3 } as React.CSSProperties}>
-            {contactLine}
-          </div>
-        ) : null}
-        {actions.length ? (
-          <div className="spf-actions">
-            {actions.map((a, i) => {
-              const cls =
-                'spf-btn spf-r spf-btn-' + (a.variant ?? (i === actions.length - 1 ? 'primary' : 'secondary'));
-              const style = { '--i': n + 4 + i } as React.CSSProperties;
-              if (isInternalRoute(a.href)) {
-                return (
-                  <Link key={a.label + i} href={a.href} className={cls} style={style}>
-                    {a.label}
-                  </Link>
-                );
-              }
-              return (
-                <a
-                  key={a.label + i}
-                  href={a.href ?? '#'}
-                  className={cls}
-                  style={style}
-                  onClick={(e) => {
-                    if (isHashLink(a.href)) e.preventDefault();
-                    a.onClick?.();
-                  }}
-                >
-                  {a.label}
-                </a>
-              );
-            })}
-          </div>
-        ) : null}
       </div>
 
-      <div className="spf-bar spf-r" style={{ '--i': n + 7 } as React.CSSProperties}>
-        {brand ? (
-          <span className="spf-brand">
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <rect width="20" height="20" rx="5.5" fill={inkTo} />
-              <path
-                d="M5 13.6c1.6-.2 2.6-3.8 3.7-3.8 1 0 .2 3 1.3 3 1.2 0 2.2-4.6 3.6-4.6.8 0 .5 1.4 1.4 1.4"
-                stroke="rgb(255 255 255)"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-            </svg>
-            {brand}
-          </span>
-        ) : null}
-        {links.length ? (
-          <nav aria-label="Footer">
-            <ul className="spf-links">
-              {links.map((l, i) => {
-                const isExt = typeof l.href === 'string' && l.href.startsWith('http');
-                return (
-                  <li key={l.label + i}>
-                    {isInternalRoute(l.href) ? (
-                      <Link className="spf-link" href={l.href}>
-                        {l.label}
+      {/* Lower structured ledger grid (quiet ink chrome, 4px scale, left-aligned hierarchy) */}
+      <div className="mx-auto max-w-7xl border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Identity, Summary & Dual Actions */}
+          <div className="lg:col-span-5">
+            {brandSlot && <div className="mb-4">{brandSlot}</div>}
+            {title && (
+              <h2 className="font-heading text-2xl font-medium tracking-tight text-white sm:text-3xl">
+                {title}
+              </h2>
+            )}
+            {description && (
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-dark">
+                {description}
+              </p>
+            )}
+            {actions.length > 0 && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {actions.map((a, i) => {
+                  const isPrimary = (a.variant ?? (i === actions.length - 1 ? 'primary' : 'secondary')) === 'primary';
+                  const cls = isPrimary
+                    ? 'inline-flex h-11 items-center justify-center rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy transition-[background-color,transform] duration-150 ease-out hover:bg-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric'
+                    : 'inline-flex h-11 items-center justify-center rounded-lg border border-white/[0.12] bg-navy-elevated/60 px-5 font-heading text-sm font-medium text-white transition-[border-color,background-color,transform] duration-150 ease-out hover:border-white/25 hover:bg-navy-elevated active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric';
+                  if (isInternalRoute(a.href)) {
+                    return (
+                      <Link key={a.label + i} href={a.href} className={cls}>
+                        {a.label}
                       </Link>
-                    ) : (
-                      <a
-                        className="spf-link"
-                        href={l.href ?? '#'}
-                        {...(isExt ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        onClick={(e) => {
-                          if (isHashLink(l.href)) e.preventDefault();
-                        }}
-                      >
-                        {l.label}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        ) : null}
-        <div className="spf-meta">
-          {stampShown ? (
-            <span className="spf-stamp" role="status">
-              <i aria-hidden="true" />
-              {stampShown}
-            </span>
-          ) : null}
-          {extraMeta}
-          {legalText ? <span>{legalText}</span> : null}
+                    );
+                  }
+                  return (
+                    <a
+                      key={a.label + i}
+                      href={a.href ?? '#'}
+                      className={cls}
+                      onClick={(e) => {
+                        if (isHashLink(a.href)) e.preventDefault();
+                        a.onClick?.();
+                      }}
+                    >
+                      {a.label}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* 3-Column Navigation & Contact Ledger */}
+          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
+            {columns.map((col) => (
+              <nav key={col.heading} aria-label={col.heading} className="space-y-3">
+                <h3 className="font-heading text-xs font-medium text-white">
+                  {col.heading}
+                </h3>
+                <ul className="space-y-2.5">
+                  {col.items.map((item) => (
+                    <li key={item.label}>
+                      <FooterNavLink link={item} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+
+            {contact && (
+              <div className="space-y-3">
+                <h3 className="font-heading text-xs font-medium text-white">
+                  Contact &amp; offices
+                </h3>
+                <div className="space-y-2.5 text-sm">
+                  <div>
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="text-muted-dark transition-colors duration-150 hover:text-white"
+                    >
+                      {contact.email}
+                    </a>
+                  </div>
+                  <div>
+                    <a
+                      href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                      className="tabular-nums text-muted-dark transition-colors duration-150 hover:text-white"
+                    >
+                      {contact.phone}
+                    </a>
+                  </div>
+                  <div className="space-y-2.5 pt-1">
+                    {contact.offices.map((office) => {
+                      const sep = office.indexOf(': ');
+                      const prefix = sep > 0 ? office.slice(0, sep) : null;
+                      const detail = sep > 0 ? office.slice(sep + 2) : office;
+                      return (
+                        <p key={office} className="text-xs leading-relaxed text-muted-dark/80">
+                          {prefix && (
+                            <span className="block font-medium text-white/80">{prefix}</span>
+                          )}
+                          <span>{detail}</span>
+                        </p>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Quiet Bottom Legal & Status Bar */}
+      <div className="mx-auto max-w-7xl border-t border-white/[0.08] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 text-xs text-muted-dark sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {legalText && <span>{legalText}</span>}
+            {stampShown && (
+              <span className="spf-stamp font-mono tabular-nums text-muted-dark/80" role="status">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-1.5 w-1.5 rounded-full bg-pod-accent"
+                />
+                {stampShown}
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {legalLinks.map((link) => (
+              <FooterNavLink key={link.label} link={link} size="xs" />
+            ))}
+            {extraMeta}
+          </div>
         </div>
       </div>
     </footer>

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { SiteContent } from '@/lib/content';
 import { TOKENS } from '@/styles/tokens';
 import { CookieSettingsTrigger } from './CookieSettingsTrigger';
@@ -8,54 +9,63 @@ interface SiteFooterProps {
 }
 
 /**
- * Corporate footer wrapper delegating to the interactive SignaturePenFooter.
+ * Corporate footer wrapper pairing the animated SignaturePenFooter canvas with an
+ * unslopped 3-column Platform, Company, and Contact & Offices ledger.
  */
 export function SiteFooter({ site }: SiteFooterProps) {
-  const seenHrefs = new Set<string>();
-  const footerLinks = [
-    ...site.footer.productLinks,
-    ...site.footer.labsLinks,
-    ...site.footer.legalLinks,
+  const companyLinks = [
+    ...site.footer.labsLinks.filter((link) => link.href !== '/concept'),
     ...site.footer.socialLinks,
-  ].filter((link) => {
-    if (seenHrefs.has(link.href)) return false;
-    seenHrefs.add(link.href);
-    return true;
-  });
+  ];
+
+  const offices = [
+    site.company.address,
+    ...(site.company.corporateAddress ? [site.company.corporateAddress] : []),
+  ];
 
   return (
     <SignaturePenFooter
       word="ThynxAI"
       title="Engineering What Comes Next"
       description={`${site.company.legalName} — ${site.company.tagline} Uniting QurA-I modular healthcare infrastructure with Thynx Labs embedded, IoT, and hardware engineering.`}
-      contactLine={
-        <>
-          <a href={`mailto:${site.company.email}`} className="hover:text-white">
-            {site.company.email}
-          </a>
-          <a href={`tel:${site.company.phone.replace(/\s+/g, '')}`} className="hover:text-white">
-            {site.company.phone}
-          </a>
-          <span>{site.company.address}</span>
-          {site.company.corporateAddress && <span>{site.company.corporateAddress}</span>}
-        </>
+      brandSlot={
+        <Image
+          src="/images/logos/thynxai-white.png"
+          alt={site.company.logoDarkAlt}
+          width={150}
+          height={31}
+          className="h-7 w-auto object-contain opacity-95"
+        />
       }
       actions={[
-        { label: 'Explore QurA-I', href: '/qura', variant: 'secondary' },
         { label: 'Open enquiry form', href: '/contact', variant: 'primary' },
+        { label: 'Explore QurA-I', href: '/qura', variant: 'secondary' },
       ]}
+      columns={[
+        {
+          heading: 'Platform',
+          items: site.footer.productLinks,
+        },
+        {
+          heading: 'Company',
+          items: companyLinks,
+        },
+      ]}
+      contact={{
+        email: site.company.email,
+        phone: site.company.phone,
+        offices,
+      }}
+      legalLinks={site.footer.legalLinks}
       brand={site.company.legalName}
-      links={footerLinks}
       legal={site.company.copyright}
       extraMeta={<CookieSettingsTrigger />}
       theme="dark"
       inkFrom={TOKENS.colors.podLedCyan}
       inkTo={TOKENS.colors.electric}
-      accent={TOKENS.colors.electric}
       background={TOKENS.colors.navyDeep}
       foreground={TOKENS.colors.offwhite}
       fontSans={TOKENS.fonts.body}
-      height="clamp(560px, 84svh, 760px)"
     />
   );
 }

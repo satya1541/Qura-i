@@ -57,10 +57,20 @@ export const QuraConnectEnquirySchema = BaseContactSchema.extend({
   notes: z.string().trim().min(5, 'Provide integration notes'),
 });
 
+export const QuraMoveEnquirySchema = BaseContactSchema.extend({
+  track: z.literal('qura-move'),
+  deploymentScope: z.string().trim().min(2, 'Select deployment scope'),
+  powerConfiguration: z.string().trim().min(2, 'Select vehicle power configuration'),
+  fleetSize: z.string().trim().min(1, 'Select estimated fleet count'),
+  targetRegion: z.string().trim().min(2, 'Target district or region is required'),
+  routeNotes: z.string().trim().min(5, 'Provide outreach route & clinical notes'),
+});
+
 export const AnyEnquirySchema = z.discriminatedUnion('track', [
   LabsEnquirySchema,
   QuraParentEnquirySchema,
   QuraPodEnquirySchema,
+  QuraMoveEnquirySchema,
   QuraConnectEnquirySchema,
 ]);
 

@@ -28,6 +28,7 @@ export function generateEnquiryId(track: AnyEnquiryPayload['track']): string {
     labs: 'LABS',
     qura: 'QURA',
     'qura-pod': 'POD',
+    'qura-move': 'MOVE',
     'qura-connect': 'CONN',
   };
   const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');

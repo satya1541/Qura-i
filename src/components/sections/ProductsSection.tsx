@@ -12,12 +12,14 @@ interface ProductsSectionProps {
 
 /**
  * Homepage Section 3: Editorial QurA-I portfolio with distinct full-bleed stages
- * for QurA-Pod (physical container infrastructure) and QurA-Connect (real UI software).
+ * for QurA-Pod (container sub-centre), QurA-Connect (real UI software), and
+ * QurA-I Move (mobile clinical outreach van).
  */
 export function ProductsSection({ section, products }: ProductsSectionProps) {
   const quraParent = products.find((p) => p.slug === 'qura');
   const quraPod = products.find((p) => p.slug === 'qura-pod');
   const quraConnect = products.find((p) => p.slug === 'qura-connect');
+  const quraMove = products.find((p) => p.slug === 'qura-move');
 
   return (
     <section id="products" className="bg-offwhite">
@@ -174,6 +176,79 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
                   height={28}
                   className="h-5 w-auto object-contain opacity-90"
                 />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Product 3: QurA-I Move Mobile Clinical Unit Showcase */}
+      {quraMove && section.moveVisuals && (
+        <div className="bg-offwhite py-16 text-charcoal sm:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-3">
+                <span className="font-heading text-xs font-medium tracking-wide text-electric">{quraMove.name}</span>
+                <span className="h-3 w-px bg-charcoal/15" />
+                <span className="text-xs text-muted-light">{quraMove.parentAssociation}</span>
+              </div>
+
+              <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
+                {quraMove.heroHeadline}
+              </h3>
+
+              <p className="mt-4 text-base leading-relaxed text-muted-light">
+                {quraMove.summary}
+              </p>
+
+              <ul className="mt-6 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+                {quraMove.features.map((feat) => (
+                  <li key={feat} className="py-3 text-sm text-charcoal">
+                    {feat}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                <Link
+                  href={quraMove.href}
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-navy px-5 font-heading text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-electric active:scale-[0.98]"
+                >
+                  <span>Explore QurA-I Move</span>
+                  <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+                </Link>
+                <Image
+                  src={section.quraLogoLightSrc}
+                  alt={section.quraLogoAlt}
+                  width={104}
+                  height={28}
+                  className="h-5 w-auto object-contain opacity-90"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="relative">
+                <div className="group overflow-hidden rounded-xl border border-charcoal/10 bg-surface-light shadow-[0_12px_36px_rgba(11,22,48,0.08)]">
+                  <Image
+                    src={section.moveVisuals.exteriorSrc}
+                    alt={section.moveVisuals.exteriorAlt}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 1023px) 100vw, 58vw"
+                    className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                  />
+                </div>
+                <div className="group mt-4 overflow-hidden rounded-xl border border-charcoal/10 bg-surface-light shadow-[0_8px_24px_rgba(11,22,48,0.06)] sm:ml-auto sm:w-4/5 lg:-mt-16 lg:mr-4 lg:w-3/4">
+                  <Image
+                    src={section.moveVisuals.interiorSrc}
+                    alt={section.moveVisuals.interiorAlt}
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 80vw, 44vw"
+                    className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                  />
+                </div>
               </div>
             </div>
           </div>

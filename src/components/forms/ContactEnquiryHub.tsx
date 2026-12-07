@@ -5,7 +5,7 @@ import type { FormsContent, ServiceContent } from '@/lib/content';
 import { LabsEnquiryForm } from './LabsEnquiryForm';
 import { ProductEnquiryForm } from './ProductEnquiryForm';
 
-type EnquiryTrack = 'labs' | 'qura-pod' | 'qura-connect' | 'qura';
+type EnquiryTrack = 'labs' | 'qura-pod' | 'qura-move' | 'qura-connect' | 'qura';
 
 interface ContactEnquiryHubProps {
   initialTrack?: EnquiryTrack;
@@ -25,6 +25,7 @@ export function ContactEnquiryHub({
   const tabs: Array<{ id: EnquiryTrack; label: string }> = [
     { id: 'labs', label: 'Thynx Labs (7-step)' },
     { id: 'qura-pod', label: 'QurA-Pod' },
+    { id: 'qura-move', label: 'QurA-I Move' },
     { id: 'qura-connect', label: 'QurA-Connect' },
     { id: 'qura', label: 'QurA-I Platform' },
   ];

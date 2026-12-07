@@ -123,8 +123,12 @@ export default function TechnologyPage() {
               firmware, and local inference run reliably in field conditions inside{' '}
               <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
                 QurA-Pod
-              </Link>{' '}
-              and custom client hardware built through{' '}
+              </Link>
+              ,{' '}
+              <Link href="/qura/move" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                QurA-I Move
+              </Link>
+              , and custom client hardware built through{' '}
               <Link href="/labs" className="text-electric underline underline-offset-4 hover:text-charcoal">
                 Thynx Labs
               </Link>
@@ -195,7 +199,11 @@ export default function TechnologyPage() {
                     </td>
                     <td className="py-3 text-muted-light">
                       <Link href="/qura/pod" className="text-electric hover:underline">
-                        QurA-Pod Edge Node
+                        QurA-Pod
+                      </Link>
+                      {' & '}
+                      <Link href="/qura/move" className="text-electric hover:underline">
+                        QurA-I Move
                       </Link>
                     </td>
                   </tr>

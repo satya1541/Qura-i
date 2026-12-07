@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "QurA-I | Healthcare Intelligence Platform — ThynxAI",
-    "description": "QurA-I is Thynx AI Private Limited's parent healthcare intelligence platform uniting QurA-Pod infrastructure and QurA-Connect SaaS."
+    "description": "QurA-I is Thynx AI Private Limited's parent healthcare intelligence platform uniting QurA-Pod infrastructure, QurA-I Move mobile clinical vans, and QurA-Connect SaaS."
   },
   "hero": {
     "eyebrow": "Healthcare Intelligence Platform · Thynx AI Private Limited",
     "heading": "QurA-I — Intelligent Healthcare Infrastructure",
-    "description": "An integrated healthcare platform uniting modular physical clinical facilities (QurA-Pod) and non-disruptive provider integration software (QurA-Connect) around hybrid AI workflows.",
+    "description": "An integrated healthcare platform uniting modular physical clinical facilities (QurA-Pod), mobile outreach vans (QurA-I Move), and non-disruptive provider integration software (QurA-Connect) around hybrid AI workflows.",
     "primaryCta": { "label": "Explore QurA-Pod", "href": "/qura/pod" },
     "secondaryCta": { "label": "Explore QurA-Connect", "href": "/qura/connect" }
   },
@@ -30,9 +30,9 @@
     ]
   },
   "podIntro": {
-    "eyebrow": "04 · Physical infrastructure offering",
+    "eyebrow": "04 · Physical & mobile infrastructure offerings",
     "heading": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
-    "summary": "Container-based smart sub-centres engineered with solar power provisions, backup UPS bays, connectivity mounts, and clinical consultation/diagnostic spaces.",
+    "summary": "Stationary container-based sub-centres (QurA-Pod) and self-contained clinical vans (QurA-I Move) engineered with autonomous power provisions, diagnostics bays, and integrated clinical spaces.",
     "visualSrc": "/images/generated/pod-hero-twilight.webp",
     "visualAlt": "Concept render of the modular QurA-Pod container healthcare facility",
     "cta": { "label": "Open QurA-Pod showcase", "href": "/qura/pod" }

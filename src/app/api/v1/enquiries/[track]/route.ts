@@ -6,11 +6,13 @@ import { validateAndStoreUploads } from '@/lib/upload-storage';
 import { saveLeadRecord } from '@/lib/lead-store';
 import { sendEnquiryEmails } from '@/lib/email';
 
-const TRACK_MAP: Record<string, 'labs' | 'qura' | 'qura-pod' | 'qura-connect'> = {
+const TRACK_MAP: Record<string, 'labs' | 'qura' | 'qura-pod' | 'qura-move' | 'qura-connect'> = {
   labs: 'labs',
   qura: 'qura',
   pod: 'qura-pod',
   'qura-pod': 'qura-pod',
+  move: 'qura-move',
+  'qura-move': 'qura-move',
   connect: 'qura-connect',
   'qura-connect': 'qura-connect',
 };

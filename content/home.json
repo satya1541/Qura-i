@@ -30,7 +30,7 @@
   "productsSection": {
     "eyebrow": "Product portfolio",
     "heading": "QurA-I — Healthcare Intelligence Platform",
-    "description": "One healthcare intelligence platform uniting modular physical sub-centre infrastructure and an integration-ready clinical software layer.",
+    "description": "One healthcare intelligence platform uniting modular sub-centre infrastructure (QurA-Pod), mobile clinical vans (QurA-I Move), and an integration-ready clinical software layer (QurA-Connect).",
     "quraLogoLightSrc": "/images/logos/qura-blue.webp",
     "quraLogoDarkSrc": "/images/logos/qura-white.webp",
     "quraLogoAlt": "QurA-I — Engineering Intelligent Solutions official logo",
@@ -48,6 +48,12 @@
       "primaryUiAlt": "QurA-I live patient monitor and ECG telemetry consultation interface",
       "secondaryUiSrc": "/images/product/qura-dashboard-ui.webp",
       "secondaryUiAlt": "QurA-I multi-patient ward monitoring and risk trend dashboard"
+    },
+    "moveVisuals": {
+      "exteriorSrc": "/posters/qura-move-1.webp",
+      "exteriorAlt": "Exterior three-quarter view of the QurA-I Move mobile clinical van on a rural road",
+      "interiorSrc": "/posters/qura-move-4.webp",
+      "interiorAlt": "Rear bulkhead display inside QurA-I Move running live QurA-Connect teleconsultation"
     }
   },
   "labsSection": {
@@ -144,7 +150,7 @@
   "closingSection": {
     "eyebrow": "Start a project",
     "heading": "Have an Idea? Let's Engineer It",
-    "description": "Connect with Thynx AI Private Limited for QurA-Pod infrastructure deployments, QurA-Connect integrations, or Thynx Labs hardware engineering.",
+    "description": "Connect with Thynx AI Private Limited for QurA-Pod container sub-centres, QurA-I Move mobile clinical vans, QurA-Connect integrations, or Thynx Labs hardware engineering.",
     "cta": {
       "label": "Contact ThynxAI",
       "href": "/contact"

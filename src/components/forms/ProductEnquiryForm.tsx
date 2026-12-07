@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import type { FormsContent } from '@/lib/content';
 import { trackConversionEvent } from '@/lib/analytics';
 
-type ProductTrack = 'qura' | 'qura-pod' | 'qura-connect';
+type ProductTrack = 'qura' | 'qura-pod' | 'qura-move' | 'qura-connect';
 
 interface ProductFormValues {
   fullName: string;
@@ -24,6 +24,11 @@ interface ProductFormValues {
   estimatedUnits?: string;
   targetRegion?: string;
   siteNotes?: string;
+  // QurA-I Move
+  deploymentScope?: string;
+  powerConfiguration?: string;
+  fleetSize?: string;
+  routeNotes?: string;
   // QurA-Connect
   organizationType?: string;
   integrationGoal?: string;
@@ -67,6 +72,10 @@ export function ProductEnquiryForm({ track, forms }: ProductEnquiryFormProps) {
       estimatedUnits: forms.pod.unitRanges[0],
       targetRegion: '',
       siteNotes: '',
+      deploymentScope: forms.move.deploymentScopes[0],
+      powerConfiguration: forms.move.powerConfigurations[0],
+      fleetSize: forms.move.fleetSizes[0],
+      routeNotes: '',
       organizationType: forms.connect.organizationTypes[0],
       integrationGoal: forms.connect.integrationGoals[0],
       currentSoftwareStack: '',
@@ -80,6 +89,7 @@ export function ProductEnquiryForm({ track, forms }: ProductEnquiryFormProps) {
   const endpointMap: Record<ProductTrack, string> = {
     qura: '/api/v1/enquiries/qura',
     'qura-pod': '/api/v1/enquiries/pod',
+    'qura-move': '/api/v1/enquiries/move',
     'qura-connect': '/api/v1/enquiries/connect',
   };
 
@@ -227,6 +237,39 @@ export function ProductEnquiryForm({ track, forms }: ProductEnquiryFormProps) {
             <label htmlFor="pod-notes" className={labelClass}>Site &amp; infrastructure notes *</label>
             <textarea id="pod-notes" rows={2} {...register('siteNotes', { required: 'Site notes are required' })} className={inputClass} />
             {errors.siteNotes && <p className={errClass}>{errors.siteNotes.message}</p>}
+          </div>
+        </div>
+      )}
+
+      {track === 'qura-move' && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="move-scope" className={labelClass}>Mobile outreach scope *</label>
+            <select id="move-scope" {...register('deploymentScope')} className={inputClass}>
+              {forms.move.deploymentScopes.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="move-power" className={labelClass}>Vehicle power setup *</label>
+            <select id="move-power" {...register('powerConfiguration')} className={inputClass}>
+              {forms.move.powerConfigurations.map((p) => <option key={p} value={p}>{p}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="move-fleet" className={labelClass}>Estimated fleet units *</label>
+            <select id="move-fleet" {...register('fleetSize')} className={inputClass}>
+              {forms.move.fleetSizes.map((f) => <option key={f} value={f}>{f}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="move-region" className={labelClass}>Target district / route *</label>
+            <input id="move-region" {...register('targetRegion', { required: 'Target region is required' })} className={inputClass} />
+            {errors.targetRegion && <p className={errClass}>{errors.targetRegion.message}</p>}
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="move-notes" className={labelClass}>Outreach route &amp; clinical bay notes *</label>
+            <textarea id="move-notes" rows={2} {...register('routeNotes', { required: 'Outreach route & clinical notes are required' })} className={inputClass} />
+            {errors.routeNotes && <p className={errClass}>{errors.routeNotes.message}</p>}
           </div>
         </div>
       )}

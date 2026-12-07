@@ -6,24 +6,25 @@
     "parentAssociation": "Flagship Healthcare Intelligence Platform by Thynx AI Private Limited",
     "tagline": "Intelligent Healthcare Infrastructure.",
     "heroHeadline": "Intelligent Healthcare Infrastructure.",
-    "summary": "The parent healthcare technology platform uniting modular off-grid clinical facilities (QurA-Pod) and plug-and-play clinical software workflows (QurA-Connect) around hybrid AI.",
+    "summary": "The parent healthcare technology platform uniting modular off-grid clinical facilities (QurA-Pod), mobile clinical outreach vans (QurA-I Move), and plug-and-play clinical software workflows (QurA-Connect) around hybrid AI.",
     "features": [
-      "Parent architecture uniting QurA-Pod and QurA-Connect",
+      "Parent architecture uniting QurA-Pod, QurA-I Move, and QurA-Connect",
       "Hybrid AI architecture pairing supported edge workflows with cloud capabilities",
       "Plug-and-play clinical teleconsultation without requiring third-party EHR/HIS/LIS"
     ],
     "specifications": [
-      { "label": "Platform Pillars", "value": "QurA-Pod & QurA-Connect" },
+      { "label": "Platform Pillars", "value": "QurA-Pod, QurA-I Move & QurA-Connect" },
       { "label": "Alpha Deployment Milestone", "value": "QurA-Connect Alpha across 50+ devices (Beta in development)" }
     ],
     "applications": [
       "Smart healthcare sub-centres",
+      "Mobile district outreach fleets",
       "Provider & clinic digital integration"
     ],
     "documents": [],
     "seo": {
       "title": "QurA-I | Healthcare Intelligence Platform — ThynxAI",
-      "description": "QurA-I is Thynx AI Private Limited's parent healthcare intelligence platform uniting QurA-Pod infrastructure and QurA-Connect SaaS."
+      "description": "QurA-I is Thynx AI Private Limited's parent healthcare intelligence platform uniting QurA-Pod infrastructure, QurA-I Move mobile clinics, and QurA-Connect SaaS."
     },
     "status": "published"
   },

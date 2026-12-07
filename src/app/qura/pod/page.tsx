@@ -379,6 +379,14 @@ export default function QuraPodPage() {
               </div>
             ))}
           </div>
+          <div className="mt-8 flex flex-wrap gap-6 text-sm">
+            <Link href="/qura/move" className="font-heading font-medium text-pod-accent-text hover:text-charcoal">
+              Mobile outreach unit: QurA-I Move clinical van →
+            </Link>
+            <Link href="/qura/connect" className="font-heading font-medium text-pod-accent-text hover:text-charcoal">
+              Clinical SaaS: QurA-Connect ecosystem →
+            </Link>
+          </div>
         </div>
       </section>
 

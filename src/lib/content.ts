@@ -90,6 +90,14 @@ export const HomeContentSchema = z.object({
       secondaryUiSrc: z.string(),
       secondaryUiAlt: z.string(),
     }),
+    moveVisuals: z
+      .object({
+        exteriorSrc: z.string(),
+        exteriorAlt: z.string(),
+        interiorSrc: z.string(),
+        interiorAlt: z.string(),
+      })
+      .optional(),
   }),
   labsSection: z.object({
     eyebrow: z.string(),
@@ -641,6 +649,11 @@ export const FormsContentSchema = z.object({
   connect: z.object({
     organizationTypes: z.array(z.string()),
     integrationGoals: z.array(z.string()),
+  }),
+  move: z.object({
+    deploymentScopes: z.array(z.string()),
+    powerConfigurations: z.array(z.string()),
+    fleetSizes: z.array(z.string()),
   }),
 });
 

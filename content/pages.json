@@ -24,7 +24,7 @@
     "pillars": [
       {
         "title": "QurA-I Healthcare Intelligence Platform",
-        "detail": "Delivering modular off-grid healthcare infrastructure via QurA-Pod (20 ft × 10 ft smart sub-centre) and interoperable clinical SaaS workflows via QurA-Connect."
+        "detail": "Delivering modular off-grid healthcare infrastructure via QurA-Pod (20 ft × 10 ft smart sub-centre), mobile outreach clinics via QurA-I Move, and interoperable clinical SaaS workflows via QurA-Connect."
       },
       {
         "title": "Thynx Labs Engineering Division",
@@ -36,7 +36,7 @@
   "team": {
     "seo": {
       "title": "Our Teams | QurA-I — Thynx AI Private Limited",
-      "description": "Meet the founders, leadership, and core engineering team building QurA-I healthcare infrastructure and Thynx Labs hardware and embedded systems."
+      "description": "Meet the founders, leadership, and core engineering team building QurA-I modular and mobile healthcare infrastructure, clinical interoperability software, and Thynx Labs hardware and embedded systems."
     },
     "title": "Founders & Core Engineering Team",
     "description": "The founders, leadership, and engineering builders uniting QurA-I modular healthcare infrastructure, clinical interoperability software, and Thynx Labs deep-tech engineering.",

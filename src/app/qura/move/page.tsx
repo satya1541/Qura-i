@@ -217,7 +217,7 @@ export default function QuraMovePage() {
             <p className="mt-3 text-base text-muted-light">{data.enquiry.description}</p>
           </div>
           <div className="rounded-2xl border border-charcoal/10 bg-surface-light p-6 shadow-sm sm:p-8 lg:col-span-7">
-            <ProductEnquiryForm track="qura" forms={forms} />
+            <ProductEnquiryForm track="qura-move" forms={forms} />
           </div>
         </div>
       </section>

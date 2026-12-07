@@ -28,9 +28,12 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-type EnquiryTrack = 'labs' | 'qura-pod' | 'qura-connect' | 'qura';
+type EnquiryTrack = 'labs' | 'qura-pod' | 'qura-move' | 'qura-connect' | 'qura';
 
 function resolveTrack(product?: string): EnquiryTrack {
+  if (product === 'move' || product === 'qura-move') {
+    return 'qura-move';
+  }
   if (product === 'qura-pod' || product === 'qura-connect' || product === 'qura') {
     return product;
   }
@@ -127,6 +130,12 @@ export default async function ContactPage({
             <div className="flex flex-wrap gap-4 border-t border-charcoal/[0.08] pt-4 text-xs">
               <Link href="/qura" className="font-heading font-medium text-electric hover:text-charcoal">
                 QurA-I Platform →
+              </Link>
+              <Link href="/qura/pod" className="font-heading font-medium text-electric hover:text-charcoal">
+                QurA-Pod →
+              </Link>
+              <Link href="/qura/move" className="font-heading font-medium text-electric hover:text-charcoal">
+                QurA-I Move →
               </Link>
               <Link href="/labs" className="font-heading font-medium text-electric hover:text-charcoal">
                 Thynx Labs →

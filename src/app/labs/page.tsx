@@ -214,10 +214,14 @@ export default function LabsPage() {
                 same internal rigor powers the hardware nodes inside{' '}
                 <Link href="/qura" className="text-electric underline underline-offset-4 hover:text-charcoal">
                   QurA-I
-                </Link>{' '}
-                and{' '}
+                </Link>
+                ,{' '}
                 <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
                   QurA-Pod
+                </Link>
+                , and{' '}
+                <Link href="/qura/move" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                  QurA-I Move
                 </Link>
                 .
               </p>

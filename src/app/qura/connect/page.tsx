@@ -257,6 +257,9 @@ export default function QuraConnectPage() {
           <Link href="/qura/pod" className="font-heading font-medium text-connect-accent hover:text-charcoal">
             Hardware pairing: QurA-Pod container unit →
           </Link>
+          <Link href="/qura/move" className="font-heading font-medium text-connect-accent hover:text-charcoal">
+            Mobile unit: QurA-I Move clinical van →
+          </Link>
           <Link href="/technology" className="font-heading font-medium text-connect-accent hover:text-charcoal">
             Review Hybrid AI &amp; cloud engineering capabilities →
           </Link>

@@ -161,7 +161,7 @@ export default function QuraParentPage() {
           </div>
           <div className="border-t border-charcoal/[0.08] pt-8 lg:col-span-12">
             <h3 className="font-heading text-xl font-medium text-charcoal">
-              What is QurA-I and how do QurA-Pod and QurA-Connect work together?
+              What is QurA-I and how do QurA-Pod, QurA-I Move, and QurA-Connect work together?
             </h3>
             <p className="mt-2.5 max-w-4xl text-sm leading-relaxed text-muted-light sm:text-base">
               QurA-I is the unified healthcare technology architecture engineered by Thynx AI Private
@@ -170,6 +170,10 @@ export default function QuraParentPage() {
               standardized container infrastructure (
               <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
                 QurA-Pod
+              </Link>
+              ) and self-contained mobile outreach vans (
+              <Link href="/qura/move" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                QurA-I Move
               </Link>
               ) with a non-disruptive clinical interoperability SaaS layer (
               <Link href="/qura/connect" className="text-electric underline underline-offset-4 hover:text-charcoal">

@@ -89,5 +89,25 @@
       "Multi-site specialist teleconsultation",
       "Platform evaluation"
     ]
+  },
+  "move": {
+    "deploymentScopes": [
+      "District rural outreach fleet",
+      "NGO / Preventive screening camps",
+      "Corporate / Industrial occupational health",
+      "Hospital mobile outreach extension",
+      "Pilot vehicle evaluation"
+    ],
+    "powerConfigurations": [
+      "Alternator + auxiliary lithium battery bank",
+      "Rooftop solar assist + onboard inverter backup",
+      "Hybrid shore power + silent generator provision"
+    ],
+    "fleetSizes": [
+      "1 mobile van unit",
+      "2–5 fleet units",
+      "6–15 regional fleet",
+      "15+ state programme rollout"
+    ]
   }
 }

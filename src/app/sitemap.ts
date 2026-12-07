@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/about', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
     { route: '/team', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
     { route: '/insights', contentFile: 'pages.json', include: true, priority: 0.7, changeFrequency: 'weekly' },
-    { route: '/blog', contentFile: 'pages.json', include: true, priority: 0.7, changeFrequency: 'daily' },
+    { route: '/blog', contentFile: 'pages.json', include: true, priority: 0.7, changeFrequency: 'weekly' },
     { route: '/contact', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
     {
       route: '/recognition',

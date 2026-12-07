@@ -95,8 +95,16 @@ export function getTopicMeta(id: BlogTopicId) {
   return BLOG_TOPICS.find((t) => t.id === id) ?? BLOG_TOPICS[0];
 }
 
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+export const NEWS_REVALIDATE_SECONDS = 604800; // 7 days
+
+function getWeeklyWindowStart(): string {
+  const currentBucketStart = Math.floor(Date.now() / WEEK_MS) * WEEK_MS;
+  return new Date(currentBucketStart - WEEK_MS).toISOString().slice(0, 10);
+}
+
 /**
- * Fetches curated IoT & HealthTech stories via NewsAPI on the server with 30-minute ISR caching.
+ * Fetches curated IoT & HealthTech stories via NewsAPI on the server with 7-day (604800s) ISR caching.
  * Never leaks NEWS_API_KEY to browser clients and handles missing keys or upstream quotas cleanly.
  */
 export async function fetchTechHealthNews({
@@ -133,25 +141,34 @@ export async function fetchTechHealthNews({
     ? `("${sanitizedSearch}") AND ("IoT" OR "health" OR "healthcare" OR "medical" OR "telehealth" OR "healthtech" OR "sensor" OR "wearable")`
     : baseTopicQuery;
 
-  const params = new URLSearchParams({
-    q: effectiveQuery,
-    searchIn: 'title,description',
-    excludeDomains: EXCLUDE_DOMAINS,
-    language: 'en',
-    sortBy: sanitizedSearch ? 'relevancy' : 'publishedAt',
-    pageSize: '28',
-    page: String(safePage),
-  });
+  const queryNewsApi = async (includeWeeklyFrom: boolean) => {
+    const params = new URLSearchParams({
+      q: effectiveQuery,
+      searchIn: 'title,description',
+      excludeDomains: EXCLUDE_DOMAINS,
+      language: 'en',
+      sortBy: sanitizedSearch ? 'relevancy' : 'publishedAt',
+      pageSize: '28',
+      page: String(safePage),
+    });
+    if (includeWeeklyFrom && !sanitizedSearch) {
+      params.set('from', getWeeklyWindowStart());
+    }
 
-  try {
     const res = await fetch(`https://newsapi.org/v2/everything?${params.toString()}`, {
       headers: {
         'X-Api-Key': apiKey,
       },
-      next: { revalidate: 1800 },
+      next: { revalidate: NEWS_REVALIDATE_SECONDS },
     });
-
     const data = (await res.json()) as RawNewsApiResponse;
+    return { res, data };
+  };
+
+  try {
+    const initial = await queryNewsApi(true);
+    const { res } = initial;
+    let { data } = initial;
     if (!res.ok || data.status !== 'ok') {
       return {
         status: 'error',
@@ -166,35 +183,51 @@ export async function fetchTechHealthNews({
       };
     }
 
-    const seenTitles = new Set<string>();
-    const articles: NewsArticle[] = [];
+    const extractCleanArticles = (rawArticles: RawNewsApiArticle[] = []) => {
+      const seenTitles = new Set<string>();
+      const out: NewsArticle[] = [];
+      for (const raw of rawArticles) {
+        const title = raw.title?.trim() ?? '';
+        const safeUrl = sanitizeArticleUrl(raw.url);
+        if (!title || title === '[Removed]' || !safeUrl) continue;
 
-    for (const raw of data.articles ?? []) {
-      const title = raw.title?.trim() ?? '';
-      const safeUrl = sanitizeArticleUrl(raw.url);
-      if (!title || title === '[Removed]' || !safeUrl) continue;
+        const description = raw.description?.trim() ?? '';
+        if (!description || description === '[Removed]') continue;
+        if (!isRelevantArticle(title, description, Boolean(sanitizedSearch))) continue;
 
-      const description = raw.description?.trim() ?? '';
-      if (!description || description === '[Removed]') continue;
-      if (!isRelevantArticle(title, description, Boolean(sanitizedSearch))) continue;
+        const titleKey = normalizeTitleKey(title);
+        if (!titleKey || seenTitles.has(titleKey)) continue;
+        seenTitles.add(titleKey);
 
-      const titleKey = normalizeTitleKey(title);
-      if (!titleKey || seenTitles.has(titleKey)) continue;
-      seenTitles.add(titleKey);
+        out.push({
+          id: safeUrl,
+          title,
+          description,
+          url: safeUrl,
+          imageUrl: sanitizeImageUrl(raw.urlToImage),
+          sourceName: raw.source?.name?.trim() || 'Industry Dispatch',
+          author: raw.author?.trim() || null,
+          publishedAt: raw.publishedAt || fetchedAt,
+          topicId: inferTopic(title, description, topic),
+        });
 
-      articles.push({
-        id: safeUrl,
-        title,
-        description,
-        url: safeUrl,
-        imageUrl: sanitizeImageUrl(raw.urlToImage),
-        sourceName: raw.source?.name?.trim() || 'Industry Dispatch',
-        author: raw.author?.trim() || null,
-        publishedAt: raw.publishedAt || fetchedAt,
-        topicId: inferTopic(title, description, topic),
-      });
+        if (out.length >= PAGE_DISPLAY_SIZE) break;
+      }
+      return out;
+    };
 
-      if (articles.length >= PAGE_DISPLAY_SIZE) break;
+    let articles = extractCleanArticles(data.articles);
+
+    // If a narrow topic week returns sparse results, widen gracefully to the broader 30-day window.
+    if (articles.length < 4 && !sanitizedSearch && safePage === 1) {
+      const fallback = await queryNewsApi(false);
+      if (fallback.res.ok && fallback.data.status === 'ok') {
+        const widened = extractCleanArticles(fallback.data.articles);
+        if (widened.length > articles.length) {
+          articles = widened;
+          data = fallback.data;
+        }
+      }
     }
 
     const total = Number(data.totalResults ?? articles.length);

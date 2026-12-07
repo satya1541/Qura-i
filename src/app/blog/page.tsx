@@ -12,7 +12,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { BlogFeedClient } from '@/components/blog/BlogFeedClient';
 
-export const revalidate = 1800;
+export const revalidate = 604800; // Refresh blog feed every 7 days
 
 export async function generateMetadata(): Promise<Metadata> {
   const { blog } = getPagesContent();

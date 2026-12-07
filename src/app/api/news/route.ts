@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   return NextResponse.json(feed, {
     status: 200,
     headers: {
-      'Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=3600',
+      'Cache-Control': 'public, s-maxage=604800, stale-while-revalidate=86400',
     },
   });
 }

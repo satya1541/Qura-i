@@ -143,11 +143,11 @@
   "blog": {
     "seo": {
       "title": "IoT & HealthTech News Blog | ThynxAI",
-      "description": "Live curated technology news covering IoT, AIoT medical hardware, telehealth, wearable health sensors, and clinical AI across global publishers."
+      "description": "Weekly curated technology news updated every 7 days covering IoT, AIoT medical hardware, telehealth, wearable health sensors, and clinical AI."
     },
-    "eyebrow": "Blog · Live Industry Feed",
+    "eyebrow": "Blog · Weekly Industry Digest",
     "heading": "Latest IoT & HealthTech news",
-    "description": "Continuously updated dispatches across connected medical devices, AIoT, wearable diagnostics, telehealth, and clinical AI infrastructure."
+    "description": "Curated dispatches refreshed every 7 days across connected medical devices, AIoT, wearable diagnostics, telehealth, and clinical AI infrastructure."
   },
   "contact": {
     "seo": {

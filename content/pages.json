@@ -54,25 +54,29 @@
         "name": "Dipti Sundar Mohanty",
         "designation": "Co-Founder & CSO",
         "group": "leadership",
-        "imageSrc": "/images/team/dipti-sundar-mohanty.webp"
+        "imageSrc": "/images/team/dipti-sundar-mohanty.webp",
+        "linkedinUrl": "https://www.linkedin.com/in/dipti-sundar-mohanty/"
       },
       {
         "name": "Biswajeet Mishra",
         "designation": "Co-Founder & CTO",
         "group": "leadership",
-        "imageSrc": "/images/team/biswajit-mishra.webp"
+        "imageSrc": "/images/team/biswajit-mishra.webp",
+        "linkedinUrl": "https://www.linkedin.com/in/biswajeet-mishra-0005141ba/"
       },
       {
         "name": "Shesha Bhusan Mallick",
         "designation": "Tech Manager",
         "group": "engineering",
-        "imageSrc": "/images/team/shesha-bhusan-mallik.webp"
+        "imageSrc": "/images/team/shesha-bhusan-mallik.webp",
+        "linkedinUrl": "https://www.linkedin.com/in/sheshabhusan-mallik-5b704b259/"
       },
       {
         "name": "Gyana Ranjan Sahoo",
         "designation": "Tech Lead",
         "group": "engineering",
-        "imageSrc": "/images/team/gyana-ranjan-sahoo.webp"
+        "imageSrc": "/images/team/gyana-ranjan-sahoo.webp",
+        "linkedinUrl": "https://www.linkedin.com/in/gyana-ranjan-sahoo-8a43bb2a5/"
       }
     ]
   },

@@ -423,15 +423,9 @@ const PEN_CSS =
   '.spf[data-signed] .spf-guide{opacity:0;}' +
   '.spf-scrib{transition:opacity 1.2s ease;}' +
   '.spf-scrib[data-dry]{opacity:0;}' +
-  '.spf-again{position:absolute;right:0;bottom:-8px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:6px;font-size:12px;font-weight:500;color:var(--spf-muted);background:var(--spf-card);border:1px solid color-mix(in srgb,var(--token-white) 12%,transparent);opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease,color .15s ease,border-color .15s ease;pointer-events:none;cursor:pointer;}' +
-  '.spf[data-signed] .spf-stage:hover .spf-again,.spf[data-signed] .spf-again:focus-visible{opacity:1;transform:none;pointer-events:auto;}' +
-  '.spf-again:hover{color:var(--spf-fg);border-color:color-mix(in srgb,var(--token-white) 24%,transparent);}' +
-  '.spf-again svg{width:13px;height:13px;max-width:none;transition:transform .45s cubic-bezier(.22,1,.36,1);}' +
-  '.spf-again:hover svg{transform:rotate(-200deg);}' +
-  '@media (hover:none){.spf[data-signed] .spf-again{opacity:.9;transform:none;pointer-events:auto;}}' +
   '.spf-stamp{display:inline-flex;align-items:center;gap:8px;opacity:0;transition:opacity .45s cubic-bezier(.22,1,.36,1);}' +
   '.spf[data-signed] .spf-stamp{opacity:1;}' +
-  '@media (prefers-reduced-motion:reduce){.spf-stamp,.spf-guide,.spf-again,.spf-scrib{transition:none;}}';
+  '@media (prefers-reduced-motion:reduce){.spf-stamp,.spf-guide,.spf-scrib{transition:none;}}';
 
 const reducedMotion = (): boolean =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -530,7 +524,6 @@ export default function SignaturePenFooter({
   const contactRef = React.useRef<SVGGElement>(null);
   const inkRefs = React.useRef<(SVGPathElement | null)[]>([]);
   const bleedRefs = React.useRef<(SVGPathElement | null)[]>([]);
-  const inkGroupRef = React.useRef<SVGGElement>(null);
   const scribRef = React.useRef<SVGGElement>(null);
   const onSignedRef = React.useRef(onSigned);
 
@@ -541,7 +534,6 @@ export default function SignaturePenFooter({
   const [signed, setSigned] = React.useState(false);
   const [live, setLive] = React.useState(false);
   const [stampText, setStampText] = React.useState('');
-  const [run, setRun] = React.useState(0);
 
   const sim = React.useRef({
     x: plan.start[0],
@@ -743,7 +735,7 @@ export default function SignaturePenFooter({
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [plan, strokes, trigger, interactive, run, word, pathname, paint, setInk]);
+  }, [plan, strokes, trigger, interactive, word, pathname, paint, setInk]);
 
   React.useEffect(() => {
     const stage = stageRef.current;
@@ -836,23 +828,6 @@ export default function SignaturePenFooter({
       while (layer.firstChild) layer.removeChild(layer.firstChild);
     };
   }, [live, plan]);
-
-  const replay = () => {
-    const s = sim.current;
-    if (s.mode === 'write' || s.mode === 'wait') return;
-    setSigned(false);
-    setLive(false);
-    s.mode = 'rest';
-    s.tx = plan.start[0];
-    s.ty = plan.start[1];
-    s.tl = 4;
-    const g = inkGroupRef.current;
-    if (g) g.style.opacity = '0';
-    window.setTimeout(() => {
-      if (g) g.style.opacity = '';
-      setRun((n) => n + 1);
-    }, 520);
-  };
 
   const legalText = legal ?? (brand ? '© 2026 ' + brand : '');
   const stampShown = stamp ?? stampText;
@@ -964,8 +939,6 @@ export default function SignaturePenFooter({
             </g>
 
             <g
-              ref={inkGroupRef}
-              style={{ transition: 'opacity .45s ease' }}
               fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -1111,21 +1084,6 @@ export default function SignaturePenFooter({
               </g>
             </g>
           </svg>
-          <button type="button" className="spf-again" onClick={replay} aria-label="Sign again">
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M2.5 8a5.5 5.5 0 1 0 1.7-4" />
-              <path d="M2.2 1.8v2.6h2.6" />
-            </svg>
-            Sign again
-          </button>
         </div>
       </div>
 

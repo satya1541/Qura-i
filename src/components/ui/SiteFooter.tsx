@@ -29,13 +29,23 @@ export function SiteFooter({ site }: SiteFooterProps) {
       title="Engineering What Comes Next"
       description={`${site.company.legalName} — ${site.company.tagline} Uniting QurA-I modular healthcare infrastructure with Thynx Labs embedded, IoT, and hardware engineering.`}
       brandSlot={
-        <Image
-          src="/images/logos/thynxai-white.png"
-          alt={site.company.logoDarkAlt}
-          width={150}
-          height={31}
-          className="h-7 w-auto object-contain opacity-95"
-        />
+        <div className="flex flex-wrap items-center gap-4">
+          <Image
+            src="/images/logos/thynxai-white.png"
+            alt={site.company.logoDarkAlt}
+            width={150}
+            height={31}
+            className="h-7 w-auto object-contain opacity-95"
+          />
+          <span aria-hidden="true" className="h-6 w-px bg-white/15" />
+          <Image
+            src="/images/logos/qura-white.png"
+            alt="QurA-I — Engineering Intelligent Solutions"
+            width={160}
+            height={47}
+            className="h-11 w-auto translate-y-0.5 object-contain opacity-95"
+          />
+        </div>
       }
       actions={[
         { label: 'Open enquiry form', href: '/contact', variant: 'primary' },

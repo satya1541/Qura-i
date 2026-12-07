@@ -12,7 +12,7 @@ import {
 } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
-import { ConnectArchitectureSvg } from '@/components/ui/ConnectArchitectureSvg';
+import { ConnectTopologyStage } from '@/components/3d/ConnectTopologyStage';
 import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * QurA-Connect Landing Page — all 12 sections per PRD §7.3.
- * Visually distinct light/indigo product-led layout with ZERO 3D canvas.
+ * Visually distinct light/indigo product-led layout featuring an interactive 3D API topology stage.
  */
 export default function QuraConnectPage() {
   const data = getQuraConnectContent();
@@ -187,7 +187,7 @@ export default function QuraConnectPage() {
         </div>
       </section>
 
-      {/* 4. API architecture (Interactive 2D SVG diagram) */}
+      {/* 4. API architecture (Interactive Three.js 3D integration topology with 2D SVG fallback) */}
       <section id="api-architecture" className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
@@ -197,7 +197,7 @@ export default function QuraConnectPage() {
             </h2>
             <p className="mt-2 text-base text-muted-light">{data.apiArchitecture.description}</p>
           </div>
-          <ConnectArchitectureSvg nodes={data.apiArchitecture.nodes} />
+          <ConnectTopologyStage nodes={data.apiArchitecture.nodes} />
         </div>
       </section>
 

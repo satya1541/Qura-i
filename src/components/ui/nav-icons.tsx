@@ -8,6 +8,7 @@ import {
   Layers,
   Mail,
   Microchip,
+  Newspaper,
   Users,
 } from 'lucide-react';
 
@@ -32,6 +33,8 @@ export function renderNavIcon(href: string, className = 'h-full w-full') {
       return <Award {...iconProps} />;
     case '/insights':
       return <BookOpen {...iconProps} />;
+    case '/blog':
+      return <Newspaper {...iconProps} />;
     case '/contact':
       return <Mail {...iconProps} />;
     default:

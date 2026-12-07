@@ -6,7 +6,7 @@ const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
+  "img-src 'self' data: blob: https:",
   "media-src 'self' blob: data: https://x102zam.s3.ap-south-2.amazonaws.com",
   "font-src 'self' data:",
   `connect-src 'self' blob: data:${isDev ? ' ws: wss:' : ''} https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://challenges.cloudflare.com`,

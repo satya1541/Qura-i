@@ -43,6 +43,7 @@
     { "label": "Our Teams", "href": "/team" },
     { "label": "Recognition", "href": "/recognition" },
     { "label": "Insights", "href": "/insights" },
+    { "label": "Blog", "href": "/blog" },
     { "label": "Contact", "href": "/contact" }
   ],
   "footer": {
@@ -59,7 +60,8 @@
       { "label": "About Us", "href": "/about" },
       { "label": "Our Teams", "href": "/team" },
       { "label": "Recognition", "href": "/recognition" },
-      { "label": "Insights", "href": "/insights" }
+      { "label": "Insights", "href": "/insights" },
+      { "label": "Blog", "href": "/blog" }
     ],
     "socialLinks": [
       { "label": "LinkedIn", "href": "https://www.linkedin.com/company/thynxai-private-limited/" }

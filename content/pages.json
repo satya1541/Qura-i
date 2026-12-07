@@ -140,6 +140,15 @@
     "heading": "Engineering notes and product announcements",
     "description": "Articles and updates sourced directly from MDX records."
   },
+  "blog": {
+    "seo": {
+      "title": "IoT & HealthTech News Blog | ThynxAI",
+      "description": "Live curated technology news covering IoT, AIoT medical hardware, telehealth, wearable health sensors, and clinical AI across global publishers."
+    },
+    "eyebrow": "Blog · Live Industry Feed",
+    "heading": "Latest IoT & HealthTech news",
+    "description": "Continuously updated dispatches across connected medical devices, AIoT, wearable diagnostics, telehealth, and clinical AI infrastructure."
+  },
   "contact": {
     "seo": {
       "title": "Contact ThynxAI | Enquire About QurA-I & Thynx Labs",

@@ -535,6 +535,12 @@ export const PagesContentSchema = z.object({
     heading: z.string(),
     description: z.string(),
   }),
+  blog: z.object({
+    seo: z.object({ title: z.string(), description: z.string() }),
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+  }),
   contact: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     eyebrow: z.string(),

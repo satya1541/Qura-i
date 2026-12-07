@@ -2,8 +2,11 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import type { QuraMoveContent } from '@/lib/content';
 import { useCapabilityTier } from '@/components/3d/capability-tier';
+
+const CINEMA_EASE = [0.22, 1, 0.36, 1] as const;
 
 interface MoveScrollExperienceProps {
   hero: QuraMoveContent['hero'];
@@ -33,6 +36,7 @@ export function MoveScrollExperience({
 
   const [videoReady, setVideoReady] = useState(false);
   const [activeChapter, setActiveChapter] = useState(0);
+  const [videoProgress, setVideoProgress] = useState(0);
   const [autoPlaying, setAutoPlaying] = useState(false);
   const [tourCompleted, setTourCompleted] = useState(false);
 
@@ -151,6 +155,7 @@ export function MoveScrollExperience({
     const vid = videoRef.current;
     if (!vid || !vid.duration || !Number.isFinite(vid.duration)) return;
     const progress = Math.min(1, Math.max(0, vid.currentTime / vid.duration));
+    setVideoProgress(progress);
     setActiveChapter(resolveChapterIndex(progress));
   };
 
@@ -158,6 +163,7 @@ export function MoveScrollExperience({
     isScrollLockedRef.current = false;
     delete document.documentElement.dataset.scrollLocked;
     setAutoPlaying(false);
+    setVideoProgress(1);
     setActiveChapter(chapters.length - 1);
     setTourCompleted(true);
 
@@ -297,14 +303,14 @@ export function MoveScrollExperience({
         />
       </div>
 
-      {/* Left & bottom dark editorial feathering keeping the central clinic view luminous */}
+      {/* Bottom & left cinema vignette gradients so borderless typography reads cleanly over bright frames */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-25 bg-gradient-to-t from-navy-deep/90 via-navy-deep/20 to-navy-deep/45"
+        className="pointer-events-none absolute inset-0 z-25 bg-gradient-to-t from-navy-deep/90 via-navy-deep/35 to-navy-deep/45"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-25 w-full bg-gradient-to-r from-navy-deep/75 via-navy-deep/25 to-transparent lg:w-[56%]"
+        className="pointer-events-none absolute inset-y-0 left-0 z-25 w-full bg-gradient-to-r from-navy-deep/80 via-navy-deep/35 to-transparent lg:w-[62%]"
       />
 
       {/* Top controls aligned below fixed navbar */}
@@ -330,38 +336,106 @@ export function MoveScrollExperience({
         </div>
       </div>
 
-      {/* Bottom HUD: Hero Title on Chapter 01 + Synced Tour Narrative & Chapter Progress */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 pb-6 pt-12 sm:pb-10">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-end lg:px-8">
-          <div className="pointer-events-auto max-w-xl">
-            {activeChapter === 0 && (
-              <div className="mb-4">
-                <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-pod-accent">
-                  {hero.eyebrow}
-                </p>
-                <h1 className="mt-2 font-heading text-3xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl">
-                  {hero.heading}
-                </h1>
-              </div>
-            )}
+      {/* Bottom Cinematic Lower-Third Typography Overlay */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 pb-10 pt-16 sm:pb-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <AnimatePresence>
+              {activeChapter === 0 && (
+                <motion.div
+                  key="move-cinema-hero-title"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14, filter: 'blur(3px)' }}
+                  transition={{ duration: 0.65, ease: CINEMA_EASE }}
+                  className="mb-7"
+                >
+                  <motion.p
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, ease: CINEMA_EASE }}
+                    className="font-heading text-xs font-medium uppercase tracking-[0.22em] text-pod-accent drop-shadow-[0_2px_10px_rgba(6,13,31,0.8)]"
+                  >
+                    {hero.eyebrow}
+                  </motion.p>
+                  <div className="mt-2.5 overflow-hidden">
+                    <motion.h1
+                      initial={{ opacity: 0, y: 28 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.75, delay: 0.08, ease: CINEMA_EASE }}
+                      className="font-heading text-3xl font-medium leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(6,13,31,0.85)] sm:text-5xl lg:text-[3.5rem]"
+                    >
+                      {hero.heading}
+                    </motion.h1>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-            <div className="rounded-xl border border-white/12 bg-navy/80 p-4 backdrop-blur-md sm:p-5">
-              <div className="flex items-center gap-2.5 font-mono text-xs text-pod-accent">
-                <span>{`CHAPTER ${currentChapter.step} / 0${chapters.length}`}</span>
-                <span aria-hidden="true" className="text-white/30">
-                  ·
-                </span>
-                <span>{currentChapter.eyebrow}</span>
-              </div>
-              <h2 className="mt-1.5 font-heading text-lg font-medium text-white sm:text-xl">
-                {currentChapter.title}
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-dark">
-                {currentChapter.summary}
-              </p>
-            </div>
+            {/* Staggered Scene Caption Reveal (borderless film lower-third) */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentChapter.id}
+                data-cinema-chapter={currentChapter.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, y: -10, filter: 'blur(3px)', transition: { duration: 0.28, ease: CINEMA_EASE } }}
+                transition={{ duration: 0.35, ease: CINEMA_EASE }}
+              >
+                <div className="flex items-center gap-3">
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.45, ease: CINEMA_EASE }}
+                    className="h-[2px] w-8 origin-left bg-pod-accent"
+                  />
+                  <motion.div
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.45, delay: 0.04, ease: CINEMA_EASE }}
+                    className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-pod-accent drop-shadow-[0_2px_10px_rgba(6,13,31,0.85)]"
+                  >
+                    <span>{`${currentChapter.step} / 0${chapters.length}`}</span>
+                    <span aria-hidden="true" className="text-white/40">
+                      ·
+                    </span>
+                    <span>{currentChapter.eyebrow}</span>
+                  </motion.div>
+                </div>
+
+                <motion.h2
+                  initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  transition={{ duration: 0.6, delay: 0.1, ease: CINEMA_EASE }}
+                  className="mt-3 font-heading text-xl font-medium leading-snug text-white drop-shadow-[0_3px_18px_rgba(6,13,31,0.85)] sm:text-2xl"
+                >
+                  {currentChapter.title}
+                </motion.h2>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.2, ease: CINEMA_EASE }}
+                  className="mt-2 max-w-xl text-sm leading-relaxed text-white/80 drop-shadow-[0_2px_12px_rgba(6,13,31,0.85)] sm:text-base"
+                >
+                  {currentChapter.summary}
+                </motion.p>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
+      </div>
+
+      {/* Subtle ambient 2px film progression filament along the bottom frame edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[2px] bg-white/10"
+      >
+        <div
+          className="h-full origin-left bg-pod-accent/85 transition-transform duration-150 ease-out"
+          style={{ transform: `scaleX(${Math.max(0.02, videoProgress)})` }}
+        />
       </div>
 
       {/* Screen-reader full transcript of all 4 chapters */}

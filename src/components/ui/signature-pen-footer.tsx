@@ -878,7 +878,7 @@ export default function SignaturePenFooter({
   return (
     <footer
       ref={rootRef}
-      className={('spf relative isolate overflow-x-clip border-t border-white/[0.08] bg-navy-deep text-offwhite ' + className).trim()}
+      className={('spf relative isolate overflow-hidden border-t border-white/[0.08] bg-navy-deep text-offwhite ' + className).trim()}
       data-theme={theme}
       data-signed={signed ? '' : undefined}
       style={vars}

@@ -147,13 +147,15 @@ export default function RecognitionPage() {
           ) : (
             <div className="divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
               {verified.map((item) => (
-                <div key={item.name} className="grid gap-4 py-5 sm:grid-cols-12">
-                  <div className="font-heading text-base font-medium text-charcoal sm:col-span-4">
+                <div
+                  key={item.name}
+                  className="grid gap-2 py-5 sm:grid-cols-12 sm:items-center sm:gap-4"
+                >
+                  <div className="font-heading text-base font-medium text-charcoal sm:col-span-5">
                     {item.name}
                   </div>
-                  <div className="text-sm text-muted-light sm:col-span-4">{item.issuer}</div>
-                  <div className="font-mono tabular-nums text-xs text-charcoal sm:col-span-4 sm:text-right">
-                    {item.certificateNumber}
+                  <div className="text-sm text-muted-light sm:col-span-7 sm:text-right">
+                    {item.issuer}
                   </div>
                 </div>
               ))}

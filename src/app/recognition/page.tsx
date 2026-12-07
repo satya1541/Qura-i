@@ -90,7 +90,7 @@ export default function RecognitionPage() {
 
           <div
             data-testid="supported-by-grid"
-            className="mt-10 grid gap-6 sm:grid-cols-3"
+            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
           >
             {recognition.supportedBy.items.map((partner) => (
               <div
@@ -103,7 +103,7 @@ export default function RecognitionPage() {
                     alt={partner.logoAlt}
                     width={partner.width}
                     height={partner.height}
-                    sizes="(max-width: 640px) 80vw, 480px"
+                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 280px"
                     className="max-h-20 w-full max-w-[220px] object-contain"
                   />
                 </div>

@@ -116,6 +116,14 @@
           "logoAlt": "STPI (Software Technology Parks of India) official logo",
           "width": 460,
           "height": 255
+        },
+        {
+          "name": "MSME / Udyam",
+          "subtitle": "Ministry of MSME · Government of India",
+          "logoSrc": "/supported by/msme-udyam-registration-Photoroom.png",
+          "logoAlt": "Ministry of MSME (Micro, Small & Medium Enterprises) Udyam Registration official emblem",
+          "width": 1080,
+          "height": 864
         }
       ]
     },

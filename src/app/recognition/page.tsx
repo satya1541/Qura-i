@@ -125,10 +125,10 @@ export default function RecognitionPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
             <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-electric">
-              Verification registry
+              Association registry
             </p>
             <h2 className="mt-2 font-heading text-xl font-medium tracking-tight text-charcoal sm:text-2xl">
-              Published certificate &amp; compliance records
+              Confirmed institutional &amp; ecosystem associations
             </h2>
           </div>
 

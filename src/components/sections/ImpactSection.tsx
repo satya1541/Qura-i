@@ -1,5 +1,4 @@
 import type { HomeContent } from '@/lib/content';
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 interface ImpactSectionProps {
@@ -7,8 +6,7 @@ interface ImpactSectionProps {
 }
 
 /**
- * Homepage Section 6: Impact & deployment records in a clean asymmetric table.
- * Surfaces explicit [OWNER TO SUPPLY] placeholders for unverified field figures.
+ * Homepage Section 6: Confirmed traction, roadmap, and pricing ledger.
  */
 export function ImpactSection({ section }: ImpactSectionProps) {
   return (
@@ -38,7 +36,9 @@ export function ImpactSection({ section }: ImpactSectionProps) {
                   </h3>
                 </div>
                 <div className="sm:col-span-3">
-                  <PlaceholderBadge label={card.metric} />
+                  <span className="inline-flex items-center rounded-md border border-pod-accent/30 bg-pod-accent-soft px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-pod-accent-text">
+                    {card.metric}
+                  </span>
                 </div>
                 <p className="text-xs leading-relaxed text-muted-light sm:col-span-5">
                   {card.detail}

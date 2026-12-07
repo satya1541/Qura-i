@@ -245,7 +245,11 @@ export default function QuraPodPage() {
                 </div>
                 <div className="text-sm text-muted-light sm:col-span-5">{item.equipment}</div>
                 <div className="sm:col-span-4 sm:text-right">
-                  <PlaceholderBadge label={item.status} />
+                  {item.status.toLowerCase().includes('pending') || item.status.includes('OWNER TO SUPPLY') ? (
+                    <PlaceholderBadge label={item.status} />
+                  ) : (
+                    <span className="font-mono text-xs text-charcoal">{item.status}</span>
+                  )}
                 </div>
               </div>
             ))}
@@ -371,9 +375,7 @@ export default function QuraPodPage() {
                 <h3 className="font-heading text-base font-medium text-charcoal sm:col-span-5">
                   {s.title}
                 </h3>
-                <div className="sm:col-span-7">
-                  <PlaceholderBadge label={s.detail} />
-                </div>
+                <p className="text-sm leading-relaxed text-muted-light sm:col-span-7">{s.detail}</p>
               </div>
             ))}
           </div>
@@ -429,7 +431,11 @@ export default function QuraPodPage() {
                   <tr key={row.parameter}>
                     <td className="py-3.5 pr-4 font-medium text-charcoal">{row.parameter}</td>
                     <td className="py-3.5 pl-4 text-right">
-                      <PlaceholderBadge label={row.value} />
+                      {row.value.toLowerCase().includes('pending') || row.value.includes('OWNER TO SUPPLY') ? (
+                        <PlaceholderBadge label={row.value} />
+                      ) : (
+                        <span className="font-mono text-xs text-charcoal">{row.value}</span>
+                      )}
                     </td>
                   </tr>
                 ))}

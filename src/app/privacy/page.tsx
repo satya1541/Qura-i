@@ -3,18 +3,14 @@ import Link from 'next/link';
 import { getPagesContent } from '@/lib/content';
 import { buildBreadcrumbListJsonLd, buildPageMetadata, getSiteBaseUrl, getWebsiteId } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
-  const isDraft =
-    pages.privacy.heading.includes('[Draft') || pages.privacy.heading.includes('OWNER TO SUPPLY');
   return buildPageMetadata({
     title: pages.privacy.seo.title,
     description: pages.privacy.seo.description,
     path: '/privacy',
     siteName: 'ThynxAI',
-    noIndex: isDraft,
   });
 }
 
@@ -45,8 +41,8 @@ export default function PrivacyPage() {
         }}
       />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <PlaceholderBadge label={privacy.eyebrow} />
-        <h1 className="mt-4 font-heading text-3xl font-medium text-charcoal sm:text-4xl">
+        <p className="font-heading text-xs font-medium tracking-wide text-electric">{privacy.eyebrow}</p>
+        <h1 className="mt-3 font-heading text-3xl font-medium text-charcoal sm:text-4xl">
           {privacy.heading}
         </h1>
         <div className="mt-10 space-y-8 border-t border-charcoal/[0.08] pt-8">

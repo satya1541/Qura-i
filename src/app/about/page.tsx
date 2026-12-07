@@ -10,7 +10,6 @@ import {
 } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { RevealBlock } from '@/components/ui/MotionPrimitives';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -80,6 +79,21 @@ export default function AboutPage() {
             ))}
           </div>
 
+          {about.foundingStory && about.foundingStory.length > 0 && (
+            <div className="border-b border-charcoal/[0.08] py-12">
+              <h2 className="font-heading text-2xl font-medium text-charcoal">
+                Founding story &amp; ecosystem vision
+              </h2>
+              <div className="mt-4 grid gap-6 md:grid-cols-3">
+                {about.foundingStory.map((para) => (
+                  <p key={para.slice(0, 24)} className="text-sm leading-relaxed text-muted-light sm:text-base">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="grid gap-8 border-b border-charcoal/[0.08] py-12 md:grid-cols-2">
             <div>
               <h2 className="font-heading text-2xl font-medium text-charcoal">
@@ -116,7 +130,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <PlaceholderBadge label={about.leadershipNote} />
+            <p className="font-mono text-xs text-muted-light">{about.leadershipNote}</p>
             <Link
               href="/contact"
               className="font-heading text-sm font-medium text-electric transition-colors duration-150 hover:text-charcoal"

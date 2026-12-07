@@ -20,8 +20,8 @@
   "recognitionSection": {
     "eyebrow": "Institutional recognition",
     "heading": "Registrations and ecosystem affiliations",
-    "description": "Credentials and institutional seals appear as verified entries only once certificate metadata and display authorization are supplied.",
-    "placeholderNotice": "[OWNER TO SUPPLY] — Certificate IDs, verification documents, and public logo display authorization.",
+    "description": "Confirmed startup and institutional associations applying to Thynx AI Private Limited; registration numbers are withheld from public display per company policy.",
+    "placeholderNotice": "Registration numbers withheld from public display per company policy.",
     "cta": {
       "label": "Recognition registry",
       "href": "/recognition"
@@ -102,33 +102,33 @@
     ]
   },
   "impactSection": {
-    "eyebrow": "Impact and deployments",
-    "heading": "Verified milestones, pilots, and case studies",
-    "description": "Published deployment metrics, pilot records, and institutional partnerships are sourced strictly from verified owner records.",
+    "eyebrow": "Traction and commercial snapshot",
+    "heading": "Alpha device deployments, roadmap, and transparent pricing",
+    "description": "Published deployment milestones and commercial references reflect confirmed company records without extrapolating unverified site counts.",
     "cards": [
       {
-        "category": "Product milestones",
-        "title": "Platform and hardware R&D",
-        "metric": "[OWNER TO SUPPLY]",
-        "detail": "Verified hardware and software milestone dates awaiting owner confirmation."
+        "category": "Software deployment",
+        "title": "QurA-Connect Alpha",
+        "metric": "50+ Devices",
+        "detail": "Owner-confirmed Alpha software deployment across 50+ devices (device deployments; not independent clinical facilities)."
       },
       {
-        "category": "Pilot deployments",
-        "title": "Last-mile facility rollouts",
-        "metric": "[OWNER TO SUPPLY]",
-        "detail": "Approved site counts, locations, and operational records pending owner supply."
+        "category": "Product roadmap",
+        "title": "Beta Release",
+        "metric": "In Development",
+        "detail": "Next-generation Beta release currently under active engineering development."
       },
       {
-        "category": "Partnerships",
-        "title": "Institutional collaborations",
-        "metric": "[OWNER TO SUPPLY]",
-        "detail": "Authorized partner names and clinical programme scopes awaiting clearance."
+        "category": "QurA-Pod infrastructure",
+        "title": "20 ft × 10 ft Smart Sub-Centre",
+        "metric": "₹10,00,000",
+        "detail": "One-time unit cost (approx. $10,000 USD ref.; excludes GST, transport, installation, customisation & support)."
       },
       {
-        "category": "Case studies",
-        "title": "Thynx Labs engineering programmes",
-        "metric": "[OWNER TO SUPPLY]",
-        "detail": "Client-cleared IoT, PCB, and embedded development outcomes to be linked."
+        "category": "QurA-Connect SaaS",
+        "title": "Plug-and-play Monitor Setup",
+        "metric": "₹5,000 / mo",
+        "detail": "Per Pod or per device (approx. $60/mo USD ref.; excludes GST, setup & support; third-party EHR/HIS/LIS not required)."
       }
     ]
   },

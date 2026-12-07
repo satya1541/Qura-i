@@ -6,15 +6,15 @@
     "parentAssociation": "Flagship Healthcare Intelligence Platform by Thynx AI Private Limited",
     "tagline": "Intelligent Healthcare Infrastructure.",
     "heroHeadline": "Intelligent Healthcare Infrastructure.",
-    "summary": "The parent healthcare technology platform unifying physical last-mile facility architecture and connected clinical software ecosystems.",
+    "summary": "The parent healthcare technology platform uniting modular off-grid clinical facilities (QurA-Pod) and plug-and-play clinical software workflows (QurA-Connect) around hybrid AI.",
     "features": [
       "Parent architecture uniting QurA-Pod and QurA-Connect",
-      "Hybrid AI and local edge telemetry workflows",
-      "Teleconsultation and digital workflow orchestration"
+      "Hybrid AI architecture pairing supported edge workflows with cloud capabilities",
+      "Plug-and-play clinical teleconsultation without requiring third-party EHR/HIS/LIS"
     ],
     "specifications": [
       { "label": "Platform Pillars", "value": "QurA-Pod & QurA-Connect" },
-      { "label": "Clinical Deployment Specs", "value": "[OWNER TO SUPPLY]" }
+      { "label": "Alpha Deployment Milestone", "value": "QurA-Connect Alpha across 50+ devices (Beta in development)" }
     ],
     "applications": [
       "Smart healthcare sub-centres",
@@ -34,17 +34,17 @@
     "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
     "tagline": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
     "heroHeadline": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
-    "summary": "An intelligent, modular healthcare infrastructure solution designed to establish connected healthcare facilities in underserved regions through integrated digital health technology and hybrid AI capabilities.",
+    "summary": "A modular, off-grid, plug-and-play physical smart healthcare sub-centre (20 ft × 10 ft, approx. 200 sq. ft.) engineered with integrated clinical facilities and the QurA-Connect dashboard.",
     "features": [
-      "Modular container-based smart sub-centre architecture",
-      "Solar roof, power/UPS bay, and connectivity hardware slots",
-      "Dedicated consultation, edge compute, and diagnostics bays"
+      "Modular 20 ft × 10 ft (approx. 200 sq. ft.) off-grid container sub-centre",
+      "Multi-parameter vital monitor, blood analyser, micro-pharmacy, teleconsultation & POCT bay",
+      "Runs QurA-Connect dashboard directly without third-party EHR/HIS/LIS dependency"
     ],
     "specifications": [
-      { "label": "Exterior Dimensions", "value": "[OWNER TO SUPPLY]" },
-      { "label": "Container Grade", "value": "[OWNER TO SUPPLY]" },
-      { "label": "Power & Solar Rating", "value": "[OWNER TO SUPPLY]" },
-      { "label": "Diagnostic Equipment List", "value": "[OWNER TO SUPPLY]" }
+      { "label": "Confirmed Conceptual Dimensions", "value": "20 ft × 10 ft (approx. 200 sq. ft.)" },
+      { "label": "Indicative Pricing", "value": "₹10,00,000 one-time (approx. $10,000 USD ref.; excl. GST & transport)" },
+      { "label": "Included Facilities", "value": "Vital monitor, blood analyser, micro-pharmacy, teleconsultation & POCT" },
+      { "label": "Engineering BOM & Power Specs", "value": "Engineering confirmation pending" }
     ],
     "applications": [
       "Smart healthcare sub-centres",
@@ -53,7 +53,7 @@
     "documents": [],
     "seo": {
       "title": "QurA-Pod | Modular Healthcare Infrastructure by QurA-I",
-      "description": "An intelligent, modular container-based healthcare facility engineered for smart sub-centres and last-mile clinical delivery."
+      "description": "Modular off-grid 20 ft × 10 ft smart healthcare sub-centre with teleconsultation, vital monitoring, POCT, and hybrid AI capabilities."
     },
     "status": "published"
   },
@@ -64,25 +64,25 @@
     "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
     "tagline": "Connect Healthcare. Amplify Intelligence.",
     "heroHeadline": "Connect Healthcare. Amplify Intelligence.",
-    "summary": "An intelligent healthcare SaaS ecosystem designed to integrate with existing healthcare providers and digital platforms, enabling connected workflows and intelligent capabilities without replacing existing infrastructure.",
+    "summary": "A plug-and-play monitor-based healthcare SaaS ecosystem that powers QurA-Pod directly and integrates with existing providers without requiring third-party EHR, HIS, or LIS systems.",
     "features": [
-      "Non-disruptive integration alongside existing provider workflows",
-      "Hybrid AI and cloud workflow orchestration",
-      "Provider consultation, triage, and monitoring interfaces"
+      "Plug-and-play monitor-based setup without third-party EHR/HIS/LIS requirement",
+      "Hybrid AI architecture supporting local edge workflows and cloud connectivity",
+      "QurA-Connect Alpha deployed across 50+ devices (Beta version in development)"
     ],
     "specifications": [
-      { "label": "Verified Platform Integrations", "value": "[OWNER TO SUPPLY]" },
-      { "label": "API & Interoperability Docs", "value": "[OWNER TO SUPPLY]" },
-      { "label": "Subscription Models", "value": "[OWNER TO SUPPLY]" }
+      { "label": "Subscription Cost", "value": "₹5,000 / month per Pod or per device (approx. $60/mo USD ref.; excl. GST)" },
+      { "label": "API & Developer Docs", "value": "Shared upon commercial engagement (no public link)" },
+      { "label": "Current Software Stage", "value": "Alpha (50+ devices); Beta in development" }
     ],
     "applications": [
-      "Hospital & clinic workflow integration",
-      "Digital health network connectivity"
+      "QurA-Pod clinical dashboard & sub-centres",
+      "Hospital & clinic digital health integration"
     ],
     "documents": [],
     "seo": {
       "title": "QurA-Connect | Clinical SaaS & Integration Ecosystem",
-      "description": "QurA-Connect is an intelligent healthcare SaaS ecosystem built to integrate alongside existing clinics, hospitals, and digital health platforms reliably."
+      "description": "Plug-and-play monitor-based clinical SaaS powering QurA-Pod and healthcare providers without mandatory EHR/HIS/LIS systems."
     },
     "status": "published"
   }

@@ -13,7 +13,6 @@ import {
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { RevealBlock } from '@/components/ui/MotionPrimitives';
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -262,9 +261,9 @@ export default function QuraParentPage() {
           </div>
           <div className="lg:col-span-6">
             <p className="text-base leading-relaxed text-muted-light">{data.hybridAi.description}</p>
-            <div className="mt-4">
-              <PlaceholderBadge label={data.hybridAi.note} />
-            </div>
+            <p className="mt-4 rounded-lg border border-charcoal/10 bg-surface-light px-4 py-2.5 font-mono text-xs text-muted-light">
+              {data.hybridAi.note}
+            </p>
           </div>
         </div>
       </section>
@@ -343,7 +342,7 @@ export default function QuraParentPage() {
         </RevealBlock>
       </section>
 
-      {/* 10. Partnerships and integrations */}
+      {/* 10. Institutional associations */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
@@ -352,11 +351,13 @@ export default function QuraParentPage() {
               {data.partnerships.heading}
             </h2>
           </div>
-          <PlaceholderBadge label={data.partnerships.status} />
+          <p className="rounded-lg border border-charcoal/10 bg-surface-light px-4 py-2.5 font-mono text-xs text-charcoal">
+            {data.partnerships.status}
+          </p>
         </div>
       </section>
 
-      {/* 11. Case studies */}
+      {/* 11. Traction & development status */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
@@ -365,7 +366,9 @@ export default function QuraParentPage() {
               {data.caseStudies.heading}
             </h2>
           </div>
-          <PlaceholderBadge label={data.caseStudies.status} />
+          <p className="rounded-lg border border-charcoal/10 bg-offwhite px-4 py-2.5 font-mono text-xs text-charcoal">
+            {data.caseStudies.status}
+          </p>
         </div>
       </section>
 

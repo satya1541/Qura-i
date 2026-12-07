@@ -42,9 +42,9 @@
   },
   "interoperability": {
     "eyebrow": "05 · Interoperability capabilities",
-    "heading": "Verified compatibility & integration status",
-    "warningNote": "Compatibility with any specific third-party EHR, LIS, or digital health platform is published only after integration verification is complete.",
-    "verifiedPlatforms": "[OWNER TO SUPPLY: List of built and verified third-party integrations]"
+    "heading": "Standalone plug-and-play or companion workflows",
+    "warningNote": "QurA-Pod runs the QurA-Connect dashboard directly in a monitor-based plug-and-play setup—third-party EHR, HIS, or LIS systems are not required.",
+    "verifiedPlatforms": "Standalone ready (optional third-party integrations verified on commercial engagement)"
   },
   "workflowIntegration": {
     "eyebrow": "06 · Healthcare workflow integration",
@@ -58,36 +58,36 @@
   },
   "hybridAi": {
     "eyebrow": "07 · Hybrid AI capabilities",
-    "heading": "Coordinated local speed with cloud-scale oversight",
-    "description": "Edge-assisted signal structuring handles real-time monitoring streams at the clinic edge while cloud intelligence aggregates longitudinal risk trends across connected sites."
+    "heading": "Hybrid AI architecture across edge and cloud",
+    "description": "QurA-I is designed around a hybrid AI architecture, combining edge-side capabilities for supported local workflows with cloud-based capabilities when connectivity is available. Offline behavior, clinical functions, and performance benchmarks remain subject to validation before publication."
   },
   "subscriptionModels": {
     "eyebrow": "08 · Subscription and deployment models",
-    "heading": "Commercial packaging & deployment tiers",
+    "heading": "Commercial packaging & deployment pricing",
     "tiers": [
-      { "name": "Clinic & Outpatient Tier", "detail": "[OWNER TO SUPPLY: Verified pricing & seat terms]" },
-      { "name": "Multi-Site Network Tier", "detail": "[OWNER TO SUPPLY: Verified enterprise SLA & volume terms]" },
-      { "name": "QurA-Pod Bundled Cloud", "detail": "[OWNER TO SUPPLY: Bundled pod SaaS license terms]" }
+      { "name": "QurA-Connect Monitor SaaS License", "detail": "₹5,000 / month per Pod or per device (approx. $60/mo USD ref.; excludes GST, installation, customisation & support)" },
+      { "name": "QurA-Pod Infrastructure (Bundled Hardware)", "detail": "₹10,00,000 one-time per Pod (approx. $10,000 USD ref.; excludes GST, transport, installation & support)" },
+      { "name": "Institutional & Fleet Deployment", "detail": "Plug-and-play monitor setup with no third-party EHR/HIS/LIS needed; enterprise quotes tailored per agreement" }
     ]
   },
   "partnerEcosystem": {
-    "eyebrow": "09 · Partner ecosystem",
-    "heading": "Clinical networks & technology partners",
-    "status": "[OWNER TO SUPPLY: Authorized partner organizations]"
+    "eyebrow": "09 · Traction & development status",
+    "heading": "Alpha rollout & Beta roadmap",
+    "status": "Alpha deployed across 50+ devices; Beta version under active development"
   },
   "useCases": {
     "eyebrow": "10 · Integration use cases",
     "heading": "Where QurA-Connect extends existing care networks",
     "items": [
-      { "title": "Hub-and-spoke specialist teleconsultation", "detail": "Connecting remote clinical rooms directly to metropolitan cardiology or primary care specialists." },
+      { "title": "Standalone smart sub-centre operations", "detail": "Drives the full QurA-Pod clinical interface directly out of the box with no mandatory external EHR, HIS, or LIS dependencies." },
       { "title": "Continuous bedside vital aggregation", "detail": "Streaming live ECG, SpO2, respiratory, and NIBP readings into unified remote monitoring consoles." },
-      { "title": "Standardized multi-clinic visibility", "detail": "[OWNER TO SUPPLY: Owner-verified network deployment scenarios]" }
+      { "title": "Hub-and-spoke specialist teleconsultation", "detail": "Connecting remote clinical rooms directly to metropolitan cardiology or primary care specialists." }
     ]
   },
   "documentation": {
     "eyebrow": "11 · Technical documentation",
     "heading": "API references & integration guides",
-    "status": "[OWNER TO SUPPLY: Public developer docs / OpenAPI specification links]"
+    "status": "Shared directly with prospective customers upon purchase or commercial engagement (no public link)"
   },
   "enquiry": {
     "eyebrow": "12 · Partnership enquiry",

@@ -13,7 +13,6 @@ import {
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { ConnectArchitectureSvg } from '@/components/ui/ConnectArchitectureSvg';
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -202,7 +201,7 @@ export default function QuraConnectPage() {
         </div>
       </section>
 
-      {/* 5. Interoperability capabilities (zero unverified compatibility claims) */}
+      {/* 5. Interoperability capabilities */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-xl">
@@ -214,7 +213,9 @@ export default function QuraConnectPage() {
             </h2>
             <p className="mt-3 text-sm text-muted-light">{data.interoperability.warningNote}</p>
           </div>
-          <PlaceholderBadge label={data.interoperability.verifiedPlatforms} />
+          <p className="max-w-sm rounded-lg border border-charcoal/10 bg-surface-light px-4 py-3 font-mono text-xs text-charcoal">
+            {data.interoperability.verifiedPlatforms}
+          </p>
         </div>
       </section>
 
@@ -273,16 +274,16 @@ export default function QuraConnectPage() {
           </h2>
           <div className="mt-8 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
             {data.subscriptionModels.tiers.map((t) => (
-              <div key={t.name} className="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-center">
-                <span className="font-heading text-base font-medium text-charcoal">{t.name}</span>
-                <PlaceholderBadge label={t.detail} />
+              <div key={t.name} className="grid gap-3 py-4 sm:grid-cols-12 sm:items-center">
+                <span className="font-heading text-base font-medium text-charcoal sm:col-span-5">{t.name}</span>
+                <span className="font-mono text-xs text-muted-light sm:col-span-7 sm:text-right">{t.detail}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 9. Partner ecosystem */}
+      {/* 9. Partner ecosystem / Traction */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
@@ -291,7 +292,9 @@ export default function QuraConnectPage() {
               {data.partnerEcosystem.heading}
             </h2>
           </div>
-          <PlaceholderBadge label={data.partnerEcosystem.status} />
+          <p className="rounded-lg border border-connect-accent/25 bg-connect-accent-soft px-4 py-2.5 font-mono text-xs font-medium text-connect-accent">
+            {data.partnerEcosystem.status}
+          </p>
         </div>
       </section>
 
@@ -324,7 +327,9 @@ export default function QuraConnectPage() {
               {data.documentation.heading}
             </h2>
           </div>
-          <PlaceholderBadge label={data.documentation.status} />
+          <p className="rounded-lg border border-charcoal/10 bg-surface-light px-4 py-2.5 font-mono text-xs text-muted-light">
+            {data.documentation.status}
+          </p>
         </div>
       </section>
 

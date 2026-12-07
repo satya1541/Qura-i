@@ -52,8 +52,21 @@ export default function HomePage() {
               name: site.company.legalName,
               alternateName: [site.company.name, 'QurA-I'],
               url: baseUrl,
+              foundingDate: site.company.foundingYear ?? '2024',
+              email: site.company.email,
+              telephone: site.company.phone,
               description: pages.about.description,
               slogan: site.company.tagline,
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: 'Plot No. 9429, Elegance Society, Sr Valley, Puri-Cuttack Bypass Road',
+                addressLocality: 'Bhubaneswar',
+                addressRegion: 'Odisha',
+                addressCountry: 'IN',
+              },
+              sameAs: site.footer.socialLinks
+                .filter((link) => link.href.startsWith('http'))
+                .map((link) => link.href),
               logo: {
                 '@type': 'ImageObject',
                 url: `${baseUrl}${site.company.logoDarkSrc}`,
@@ -69,7 +82,7 @@ export default function HomePage() {
                       name: founder.name,
                       jobTitle: founder.designation,
                       image: `${baseUrl}${founder.imageSrc}`,
-                      sameAs: [founder.linkedinUrl],
+                      ...(founder.linkedinUrl ? { sameAs: [founder.linkedinUrl] } : {}),
                     },
                   }
                 : {}),
@@ -84,6 +97,9 @@ export default function HomePage() {
               contactPoint: {
                 '@type': 'ContactPoint',
                 contactType: 'sales',
+                email: site.company.email,
+                telephone: site.company.phone,
+                areaServed: 'IN',
                 url: `${baseUrl}/contact`,
               },
             },

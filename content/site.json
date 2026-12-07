@@ -3,13 +3,15 @@
     "name": "ThynxAI",
     "legalName": "Thynx AI Private Limited",
     "tagline": "Building Intelligence. Engineering the Future.",
+    "foundingYear": "2024",
     "domain": "qura.thynxai.com",
     "logoDarkSrc": "/images/logos/thynxai-dark.png",
     "logoDarkAlt": "ThynxAI — Engineering & Healthcare Technology",
     "copyright": "© 2026 Thynx AI Private Limited. All rights reserved.",
-    "address": "[OWNER TO SUPPLY: Registered office address]",
-    "email": "[OWNER TO SUPPLY: Official corporate email]",
-    "phone": "[OWNER TO SUPPLY: Official contact number]"
+    "address": "Registered Office: Ground Floor, Plot No. 76/2050, Bianaykpur, Bilipada, Puri, Odisha, India",
+    "corporateAddress": "Corporate Office: Plot No. 9429, Elegance Society, Sr Valley, Puri-Cuttack Bypass Road, Bhubaneswar, Odisha, India",
+    "email": "info@thynxai.com",
+    "phone": "+91 8249756457"
   },
   "navigation": [
     { "label": "Home", "href": "/" },
@@ -60,9 +62,7 @@
       { "label": "Insights", "href": "/insights" }
     ],
     "socialLinks": [
-      { "label": "LinkedIn [OWNER TO SUPPLY]", "href": "/contact" },
-      { "label": "X / Twitter [OWNER TO SUPPLY]", "href": "/contact" },
-      { "label": "YouTube [OWNER TO SUPPLY]", "href": "/contact" }
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/company/thynxai-private-limited/" }
     ],
     "legalLinks": [
       { "label": "Privacy Policy", "href": "/privacy" },

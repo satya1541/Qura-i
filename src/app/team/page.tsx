@@ -31,14 +31,17 @@ export default function TeamPage() {
   const members = team.members.map((member) => ({
     name: member.name,
     designation: member.designation,
+    group: member.group,
     imageSrc: member.imageSrc,
-    socialLinks: [
-      {
-        icon: Linkedin,
-        href: member.linkedinUrl,
-        label: 'LinkedIn',
-      },
-    ],
+    socialLinks: member.linkedinUrl
+      ? [
+          {
+            icon: Linkedin,
+            href: member.linkedinUrl,
+            label: 'LinkedIn',
+          },
+        ]
+      : [],
   }));
 
   return (
@@ -59,13 +62,13 @@ export default function TeamPage() {
               name: team.seo.title,
               description: team.seo.description,
               isPartOf: { '@id': getWebsiteId() },
-              mainEntity: team.members.map((m) => ({
+              mainEntity: team.members.map((m, idx) => ({
                 '@type': 'Person',
-                '@id': `${baseUrl}/#person-subham`,
+                '@id': idx === 0 ? `${baseUrl}/#person-subham` : `${baseUrl}/team#member-${idx + 1}`,
                 name: m.name,
                 jobTitle: m.designation,
                 image: `${baseUrl}${m.imageSrc}`,
-                sameAs: [m.linkedinUrl],
+                ...(m.linkedinUrl ? { sameAs: [m.linkedinUrl] } : {}),
                 worksFor: { '@id': getOrganizationId() },
               })),
             },

@@ -53,11 +53,11 @@
   "overview": {
     "eyebrow": "02 · Product overview",
     "heading": "A self-contained smart sub-centre engineered for rapid field commissioning",
-    "body": "QurA-Pod packages clinical ergonomics, local edge AI compute, and off-grid power provisions into a transportable modular enclosure. Rather than constructing conventional brick-and-mortar clinics from scratch, institutions can deploy standardized infrastructure ready for teleconsultation and point-of-care diagnostics.",
+    "body": "QurA-Pod is a modular, off-grid, plug-and-play smart healthcare sub-centre powered directly by the QurA-Connect clinical dashboard without requiring third-party EHR, HIS, or LIS systems. Each unit is envisioned with clinical ergonomics, local edge telemetry, and point-of-care diagnostics.",
     "highlights": [
-      { "label": "Form factor", "value": "Modular container sub-centre ([OWNER TO SUPPLY: exact ISO grade])" },
-      { "label": "Footprint", "value": "[OWNER TO SUPPLY: verified sq ft / m²]" },
-      { "label": "Power architecture", "value": "Solar roof + side UPS battery rack ([OWNER TO SUPPLY: kW / kWh])" }
+      { "label": "Form factor", "value": "Modular off-grid plug-and-play smart healthcare sub-centre" },
+      { "label": "Confirmed conceptual footprint", "value": "20 ft × 10 ft (approx. 200 sq. ft.)" },
+      { "label": "Indicative unit pricing", "value": "₹10,00,000 one-time (approx. $10,000 USD ref.; excl. GST, transport & installation)" }
     ]
   },
   "containerInfra": {
@@ -122,9 +122,9 @@
       }
     ],
     "items": [
-      { "zone": "Consultation desk", "equipment": "Dual-display teleconsultation terminal, camera & audio array", "status": "[OWNER TO SUPPLY: approved hardware BOM]" },
-      { "zone": "Vital signs bay", "equipment": "Clinical examination bed and multiparameter vital signs monitor", "status": "[OWNER TO SUPPLY: approved clinical device list]" },
-      { "zone": "Diagnostics bench", "equipment": "Frosted-glass partitioned lab counter for point-of-care analyzers", "status": "[OWNER TO SUPPLY: supported analyzer models]" }
+      { "zone": "Teleconsultation system", "equipment": "Monitor-based QurA-Connect clinical terminal, camera & audio array", "status": "Confirmed facility slot (OEM BOM pending)" },
+      { "zone": "Vital signs & diagnostics", "equipment": "Multi-parameter vital monitor & blood analyser bench", "status": "Confirmed facility slot (model list pending)" },
+      { "zone": "Point-of-care & dispensary", "equipment": "POCT devices & micro-pharmacy storage cabinet", "status": "Confirmed facility slot (OEM specs pending)" }
     ]
   },
   "workflowSection": {
@@ -154,39 +154,39 @@
     "heading": "Designed for resilient last-mile backhaul",
     "description": "Primary satellite or cellular links pair with local store-and-forward edge buffering so clinical workflows stay dependable beyond metro fiber footprints.",
     "layers": [
-      { "layer": "Backhaul tier", "detail": "Roof-mounted directional dish / cellular MIMO mount ([OWNER TO SUPPLY: modem & bandwidth specs])" },
-      { "layer": "Local LAN", "detail": "Wired Ethernet backbone linking consultation desk, monitor cart, and lab bench" },
-      { "layer": "Power continuity", "detail": "Dedicated side UPS & battery cabinet bridging grid outages and solar generation" }
+      { "layer": "Backhaul tier", "detail": "Roof-mounted directional dish / cellular MIMO mount (modem & bandwidth specs subject to engineering confirmation)" },
+      { "layer": "Local LAN", "detail": "Wired Ethernet backbone linking consultation terminal, vital monitor, and diagnostics bench" },
+      { "layer": "Power continuity", "detail": "Dedicated off-grid solar & battery/UPS compartment (electrical capacity subject to final BOM sign-off)" }
     ]
   },
   "deploymentScenarios": {
     "eyebrow": "10 · Deployment scenarios",
     "heading": "Configurable footprint for public, institutional, and remote healthcare",
     "scenarios": [
-      { "title": "Rural & remote smart sub-centres", "detail": "[OWNER TO SUPPLY: verified primary care deployment scenario details]" },
-      { "title": "Industrial & campus medical stations", "detail": "[OWNER TO SUPPLY: enterprise occupational clinic specifications]" },
-      { "title": "Temporary & disaster-response clinics", "detail": "[OWNER TO SUPPLY: rapid-relocation readiness specifications]" }
+      { "title": "Rural & remote smart sub-centres", "detail": "20 ft × 10 ft off-grid sub-centre housing multi-parameter vital monitoring, blood analyser, POCT, micro-pharmacy, and live specialist teleconsultation." },
+      { "title": "Industrial & campus medical stations", "detail": "Plug-and-play occupational clinic station running the QurA-Connect dashboard directly without legacy IT integration hurdles." },
+      { "title": "Temporary & rapid-response clinics", "detail": "Self-contained container envelope with off-grid power provisions designed for relocatable primary care continuity." }
     ]
   },
   "specificationsSection": {
-    "eyebrow": "11 · Technical specifications",
-    "heading": "Engineering parameters & documentation",
-    "description": "Parameters marked [OWNER TO SUPPLY] will be replaced directly as finalized engineering drawings and certifications are cleared.",
+    "eyebrow": "11 · Technical specifications & commercial reference",
+    "heading": "Confirmed conceptual parameters & engineering status",
+    "description": "Conceptual footprint and indicative pricing are confirmed below; detailed engineering BOM, power ratings, weight, and regulatory parameters remain subject to final engineering sign-off.",
     "rows": [
-      { "parameter": "Exterior dimensions (L × W × H)", "value": "[OWNER TO SUPPLY]" },
-      { "parameter": "Usable interior floor area", "value": "[OWNER TO SUPPLY]" },
-      { "parameter": "Structural container specification", "value": "[OWNER TO SUPPLY]" },
-      { "parameter": "Solar array peak output", "value": "[OWNER TO SUPPLY]" },
-      { "parameter": "Battery backup autonomy", "value": "[OWNER TO SUPPLY]" },
-      { "parameter": "HVAC thermal envelope", "value": "[OWNER TO SUPPLY]" },
-      { "parameter": "Connectivity interfaces", "value": "[OWNER TO SUPPLY]" },
-      { "parameter": "Weight & crane/transport rating", "value": "[OWNER TO SUPPLY]" }
+      { "parameter": "Confirmed conceptual dimensions", "value": "20 ft × 10 ft" },
+      { "parameter": "Conceptual floor area", "value": "Approximately 200 sq. ft." },
+      { "parameter": "Indicative unit pricing", "value": "₹10,00,000 one-time (approx. $10,000 USD ref.; excludes GST, installation, transport, customisation & support)" },
+      { "parameter": "Clinical facilities integrated", "value": "Multi-parameter vital monitor, blood analyser, micro-pharmacy, teleconsultation system, POCT devices" },
+      { "parameter": "Clinical software platform", "value": "Runs QurA-Connect SaaS directly (₹5,000/mo ref.; no third-party EHR/HIS/LIS required)" },
+      { "parameter": "Solar, battery/UPS & HVAC specs", "value": "Engineering confirmation pending" },
+      { "parameter": "Weight, structural BOM & OEM list", "value": "Engineering confirmation pending" },
+      { "parameter": "Regulatory & compliance status", "value": "Engineering & regulatory confirmation pending" }
     ],
     "brochure": {
       "label": "Download QurA-Pod Technical Brochure (PDF)",
       "available": false,
       "href": "",
-      "unavailableNote": "[OWNER TO SUPPLY] — Brochure PDF pending final engineering sign-off"
+      "unavailableNote": "Technical brochure PDF not yet available — download will be enabled once final approved PDF is released."
     }
   },
   "institutionalSection": {

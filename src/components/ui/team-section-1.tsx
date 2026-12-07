@@ -12,6 +12,7 @@ export interface TeamSocialLink {
 export interface TeamMember {
   name: string;
   designation: string;
+  group?: 'leadership' | 'engineering';
   imageSrc: string;
   socialLinks?: TeamSocialLink[];
 }
@@ -33,9 +34,99 @@ const CARD_TINTS = [
   'bg-gradient-to-b from-connect-accent-soft/75 via-surface-light to-surface-light',
 ] as const;
 
+function gridColumnsForCount(count: number): string {
+  if (count <= 1) return 'max-w-sm grid-cols-1';
+  if (count === 2) return 'max-w-3xl grid-cols-1 md:grid-cols-2';
+  return 'max-w-5xl grid-cols-1 md:grid-cols-3';
+}
+
+function TeamMemberGrid({
+  heading,
+  items,
+  offset = 0,
+}: {
+  heading?: string;
+  items: TeamMember[];
+  offset?: number;
+}) {
+  return (
+    <div className="mt-12 first:mt-14">
+      {heading && (
+        <h2 className="mb-8 text-center font-heading text-xs font-medium uppercase tracking-[0.16em] text-electric">
+          {heading}
+        </h2>
+      )}
+      <div className={cn('mx-auto grid w-full gap-8 lg:gap-10', gridColumnsForCount(items.length))}>
+        {items.map((member, idx) => {
+          const index = offset + idx;
+          const tintClass = CARD_TINTS[index % CARD_TINTS.length];
+          return (
+            <div
+              key={member.name}
+              className={cn(
+                'group relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-charcoal/[0.08] p-8 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl',
+                tintClass,
+              )}
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 origin-bottom scale-y-0 rounded-t-full bg-gradient-to-t from-electric/15 to-transparent transition-transform duration-500 ease-out group-hover:scale-y-100"
+                style={{ transitionDelay: `${index * 50}ms` }}
+              />
+
+              <div className="relative z-10 flex flex-col items-center">
+                <div
+                  className="relative h-40 w-40 overflow-hidden rounded-full border-4 border-white bg-surface-light shadow-md transition-all duration-500 ease-out group-hover:scale-105 group-hover:border-electric"
+                  style={{ transitionDelay: `${index * 80}ms` }}
+                >
+                  <Image
+                    src={member.imageSrc}
+                    alt={member.name}
+                    fill
+                    sizes="160px"
+                    className="scale-[1.08] object-cover object-[50%_20%] transition-transform duration-500 ease-out group-hover:scale-[1.15]"
+                  />
+                </div>
+
+                <h3 className="mt-6 font-heading text-xl font-medium tracking-tight text-charcoal">
+                  {member.name}
+                </h3>
+                <p className="mt-1 font-heading text-xs font-medium uppercase tracking-[0.12em] text-pod-accent-text">
+                  {member.designation}
+                </p>
+              </div>
+
+              {member.socialLinks && member.socialLinks.length > 0 && (
+                <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-2.5">
+                  {member.socialLinks.map((link, linkIndex) => {
+                    const IconComp = link.icon;
+                    return (
+                      <a
+                        key={linkIndex}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={link.label ?? `${member.name} social profile`}
+                        className="inline-flex h-9 items-center gap-2 rounded-full border border-charcoal/10 bg-white px-4 text-xs font-medium text-charcoal shadow-xs transition-colors duration-150 hover:border-electric hover:text-electric"
+                      >
+                        <IconComp strokeWidth={1.6} className="h-3.5 w-3.5" aria-hidden="true" />
+                        {link.label && <span>{link.label}</span>}
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /**
- * ThynxAI / QurA-I adapted TeamSection showcasing company leadership and engineering builders
- * with CSS-only wave and portrait hover transitions and responsive 1/2/3-column balance.
+ * ThynxAI / QurA-I adapted TeamSection showcasing Founders & Leadership followed by
+ * Technology & Engineering / Core Team with responsive column balance.
  */
 export const TeamSection = React.forwardRef<HTMLElement, TeamSectionProps>(
   (
@@ -53,12 +144,9 @@ export const TeamSection = React.forwardRef<HTMLElement, TeamSectionProps>(
     },
     ref,
   ) => {
-    const gridColumnsClass =
-      members.length <= 1
-        ? 'max-w-sm grid-cols-1'
-        : members.length === 2
-          ? 'max-w-3xl grid-cols-1 md:grid-cols-2'
-          : 'max-w-5xl grid-cols-1 md:grid-cols-3';
+    const leadership = members.filter((m) => m.group !== 'engineering');
+    const engineering = members.filter((m) => m.group === 'engineering');
+    const hasGroups = leadership.length > 0 && engineering.length > 0;
 
     return (
       <section
@@ -139,73 +227,19 @@ export const TeamSection = React.forwardRef<HTMLElement, TeamSectionProps>(
             </div>
           )}
 
-          {/* Team Members Grid */}
-          <div className={cn('mx-auto mt-14 grid w-full gap-8 lg:gap-10', gridColumnsClass)}>
-            {members.map((member, index) => {
-              const tintClass = CARD_TINTS[index % CARD_TINTS.length];
-              return (
-                <div
-                  key={member.name}
-                  className={cn(
-                    'group relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-charcoal/[0.08] p-8 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl',
-                    tintClass,
-                  )}
-                >
-                  {/* Animated radial wave highlight */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 origin-bottom scale-y-0 rounded-t-full bg-gradient-to-t from-electric/15 to-transparent transition-transform duration-500 ease-out group-hover:scale-y-100"
-                    style={{ transitionDelay: `${index * 50}ms` }}
-                  />
-
-                  <div className="relative z-10 flex flex-col items-center">
-                    {/* Member Circular Portrait with ring glow and subtle zoom */}
-                    <div
-                      className="relative h-40 w-40 overflow-hidden rounded-full border-4 border-white bg-surface-light shadow-md transition-all duration-500 ease-out group-hover:scale-105 group-hover:border-electric"
-                      style={{ transitionDelay: `${index * 80}ms` }}
-                    >
-                      <Image
-                        src={member.imageSrc}
-                        alt={member.name}
-                        fill
-                        sizes="160px"
-                        className="object-cover object-[50%_20%] transition-transform duration-500 ease-out group-hover:scale-110"
-                      />
-                    </div>
-
-                    <h2 className="mt-6 font-heading text-xl font-medium tracking-tight text-charcoal">
-                      {member.name}
-                    </h2>
-                    <p className="mt-1 font-heading text-xs font-medium uppercase tracking-[0.12em] text-pod-accent-text">
-                      {member.designation}
-                    </p>
-                  </div>
-
-                  {/* Always reachable, accessible social links */}
-                  {member.socialLinks && member.socialLinks.length > 0 && (
-                    <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-2.5">
-                      {member.socialLinks.map((link, linkIndex) => {
-                        const IconComp = link.icon;
-                        return (
-                          <a
-                            key={linkIndex}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={link.label ?? `${member.name} social profile`}
-                            className="inline-flex h-9 items-center gap-2 rounded-full border border-charcoal/10 bg-white px-4 text-xs font-medium text-charcoal shadow-xs transition-colors duration-150 hover:border-electric hover:text-electric"
-                          >
-                            <IconComp strokeWidth={1.6} className="h-3.5 w-3.5" aria-hidden="true" />
-                            {link.label && <span>{link.label}</span>}
-                          </a>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          {/* Grouped or single Team Members Grid */}
+          {hasGroups ? (
+            <>
+              <TeamMemberGrid heading="Founders & Leadership" items={leadership} offset={0} />
+              <TeamMemberGrid
+                heading="Technology & Engineering / Core Team"
+                items={engineering}
+                offset={leadership.length}
+              />
+            </>
+          ) : (
+            <TeamMemberGrid items={members} />
+          )}
         </div>
       </section>
     );

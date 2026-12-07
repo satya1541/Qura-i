@@ -1,12 +1,12 @@
 # Thynx AI Private Limited (ThynxAI)
 
-> Thynx AI Private Limited is a deep-tech product and engineering company uniting QurA-I (modular healthcare infrastructure via QurA-Pod and non-disruptive clinical SaaS via QurA-Connect) with Thynx Labs (IoT, AIoT, PCB design, embedded systems, and hardware product engineering).
+> Founded in 2024, Thynx AI Private Limited is a deep-tech product and engineering company uniting QurA-I (modular off-grid healthcare infrastructure via QurA-Pod and plug-and-play clinical SaaS via QurA-Connect) with Thynx Labs (IoT, AIoT, PCB design, embedded systems, and hardware product engineering).
 
 ## Core Platform & Products (QurA-I)
-- [QurA-I Healthcare Intelligence Platform](https://qura.thynxai.com/qura): Parent platform uniting physical clinical container infrastructure (QurA-Pod) and non-disruptive SaaS interoperability (QurA-Connect) around hybrid AI and edge telemetry workflows.
-- [QurA-Pod Modular Healthcare Infrastructure](https://qura.thynxai.com/qura/pod): Modular container-based smart sub-centre engineered for connected last-mile clinical delivery, integrating consultation spaces, solar power provisions, UPS backup, backhaul connectivity, local edge compute, and diagnostics bays.
-- [QurA-Connect Healthcare SaaS & Integration Ecosystem](https://qura.thynxai.com/qura/connect): Non-disruptive clinical SaaS and API integration layer built to sit alongside existing hospitals, clinics, and digital platforms for real-time monitoring, triage, and specialist teleconsultation.
-- [Interactive 3D Product Use-Case Concepts](https://qura.thynxai.com/concept): Scroll-choreographed 3D visualization of QurA-Pod rural sub-centres, campus medical stations, QurA-Connect hospital interoperability, and district hub-and-spoke fleets.
+- [QurA-I Healthcare Intelligence Platform](https://qura.thynxai.com/qura): Parent platform uniting physical clinical container infrastructure (QurA-Pod) and plug-and-play clinical software (QurA-Connect) around a hybrid AI architecture combining edge-side capabilities for supported local workflows with cloud capabilities when connectivity is available.
+- [QurA-Pod Modular Healthcare Infrastructure](https://qura.thynxai.com/qura/pod): Modular off-grid plug-and-play smart healthcare sub-centre (20 ft × 10 ft, approx. 200 sq. ft. conceptual footprint) equipped with multi-parameter vital monitor, blood analyser, micro-pharmacy, teleconsultation system, and POCT devices. Indicative pricing: ₹10,00,000 one-time (approx. $10,000 USD reference; excludes GST, installation, transport, customisation & support).
+- [QurA-Connect Healthcare SaaS & Integration Ecosystem](https://qura.thynxai.com/qura/connect): Plug-and-play monitor-based clinical SaaS powering QurA-Pod directly without mandatory third-party EHR, HIS, or LIS systems. Indicative pricing: ₹5,000/month per Pod or per device (approx. $60/mo USD reference; excludes GST & setup). Alpha version deployed across 50+ devices; Beta version under development. API docs shared upon commercial engagement.
+- [Interactive 3D Product Use-Case Concepts](https://qura.thynxai.com/concept): Full deployment walkthrough showcase film alongside scroll-choreographed 3D visualization of QurA-Pod rural sub-centres, campus medical stations, QurA-Connect hospital interoperability, and district fleets.
 
 ## Thynx Labs Engineering Division
 - [Thynx Labs Overview](https://qura.thynxai.com/labs): Hardware, IoT, AIoT, PCB, firmware, and embedded systems engineering division of Thynx AI Private Limited (not a separate legal entity), supporting projects from feasibility concept through DFM and production handover.
@@ -24,16 +24,17 @@
 - [Technical Architecture Consultation](https://qura.thynxai.com/labs/technical-architecture-consultation): End-to-end hardware, embedded, connectivity, and cloud system blueprints.
 
 ## Company, Technology & Governance
-- [Homepage](https://qura.thynxai.com/): Corporate overview, QurA-I product showcase, Thynx Labs disciplines, technology stack, and enquiry entry points.
-- [Technology Capabilities](https://qura.thynxai.com/technology): Eight core disciplines spanning Artificial Intelligence, Hybrid AI, Edge Computing, IoT and AIoT, Embedded Systems, Electronics Engineering, Cloud Technologies, and Product Engineering.
-- [About Thynx AI Private Limited](https://qura.thynxai.com/about): Corporate structure covering the QurA-I healthcare platform and Thynx Labs engineering division.
-- [Leadership & Teams](https://qura.thynxai.com/team): Leadership profile for Er. Subham Subhadarshi Panda (Founder & CEO).
-- [Recognition & Compliance Governance](https://qura.thynxai.com/recognition): Public institutional registration verification policy (only verified, display-authorized credentials are published).
-- [Contact & Enquiries](https://qura.thynxai.com/contact): Structured enquiry intake routes for QurA-I, QurA-Pod, QurA-Connect, and Thynx Labs.
+- [Homepage](https://qura.thynxai.com/): Corporate overview, QurA-I product showcase, Thynx Labs disciplines, technology stack, traction/pricing snapshot, and enquiry entry points.
+- [Technology Capabilities](https://qura.thynxai.com/technology): Core disciplines spanning Artificial Intelligence, Hybrid AI, Edge Computing, IoT and AIoT, Embedded Systems, Electronics Engineering, Cloud Technologies, and Product Engineering.
+- [About Thynx AI Private Limited](https://qura.thynxai.com/about): Founded in 2024; corporate structure covering the QurA-I healthcare platform and Thynx Labs engineering division.
+- [Leadership & Core Engineering Team](https://qura.thynxai.com/team): Subham Subhadarshi Panda (Founder & Director), Dipti Sundar Mohanty (Co-Founder & CSO), Biswajeet Mishra (Co-Founder & CTO), Shesha Bhusan Mallick (Tech Manager), Gyana Ranjan Sahoo (Tech Lead).
+- [Institutional Recognition & Governance](https://qura.thynxai.com/recognition): Startup India, Startup Odisha, STPI Gangtok, and MSME / Udyam ecosystem associations (registration IDs kept private per company policy; not government endorsement or certification).
+- [Contact & Enquiries](https://qura.thynxai.com/contact): Structured enquiry intake routes for QurA-I, QurA-Pod, QurA-Connect, and Thynx Labs. Email: `info@thynxai.com`, Phone: `+91 8249756457`.
+- [Privacy Policy](https://qura.thynxai.com/privacy) & [Terms & Conditions](https://qura.thynxai.com/terms): Live corporate legal policies governed by Indian law (jurisdiction: courts at Bhubaneswar, Odisha).
 
 ## Key Facts & Verification Boundaries
 - Primary Domain: `https://qura.thynxai.com` (`https://www.qura.thynxai.com` permanently redirects to `https://qura.thynxai.com`).
-- Legal Entity: Thynx AI Private Limited (`ThynxAI`); Tagline: "Building Intelligence. Engineering the Future."
-- Flagship Platform: `QurA-I` (uniting `QurA-Pod` physical infrastructure and `QurA-Connect` clinical SaaS).
-- Hardware Division: `Thynx Labs` (operating division of Thynx AI Private Limited).
-- Verification Policy: Specifications, deployment metrics, third-party integrations, and institutional certificates marked `[OWNER TO SUPPLY]` remain pending owner verification and are excluded from unverified claims.
+- Legal Entity: Thynx AI Private Limited (`ThynxAI`), Founded 2024; LinkedIn: `https://www.linkedin.com/company/thynxai-private-limited/`.
+- Registered Office: Ground Floor, Plot No. 76/2050, Bianaykpur, Bilipada, Puri, Odisha, India.
+- Corporate Office: Plot No. 9429, Elegance Society, Sr Valley, Puri-Cuttack Bypass Road, Bhubaneswar, Odisha, India.
+- Engineering Confirmation Policy: Detailed electrical/solar ratings, weight, specific OEM device models, and clinical validation benchmarks remain pending engineering confirmation and are never fabricated.

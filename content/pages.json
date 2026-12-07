@@ -11,49 +11,79 @@
   "about": {
     "seo": {
       "title": "About Us | Thynx AI Private Limited",
-      "description": "Learn about Thynx AI Private Limited, uniting the QurA-I healthcare intelligence platform and Thynx Labs IoT and embedded engineering."
+      "description": "Founded in 2024, Thynx AI Private Limited unites the QurA-I healthcare intelligence platform and Thynx Labs deep-tech engineering across AI, AIoT, IoT, embedded systems, and hardware."
     },
-    "eyebrow": "About Us · Thynx AI Private Limited",
+    "eyebrow": "About Us · Founded 2024 · Thynx AI Private Limited",
     "heading": "Building Intelligence. Engineering the Future.",
-    "description": "Thynx AI Private Limited is a deep-tech product and engineering company uniting healthcare infrastructure (QurA-I) with IoT, embedded systems, and hardware engineering services (Thynx Labs).",
+    "description": "Founded in 2024, Thynx AI Private Limited was born from a passion for technology, curiosity for innovation, and a vision to build solutions that create meaningful impact at scale.",
+    "foundingStory": [
+      "Our founding philosophy is that technology should be developed for people, with the purpose of making a difference in their lives. ThynxAI is envisioned as a multi-product deep-tech company rather than a single-product organisation, working across Artificial Intelligence, AIoT, IoT, embedded systems, hardware engineering and applied research.",
+      "Beyond building its own products, ThynxAI aims to contribute to the wider technology ecosystem by enabling research and development, supporting innovation, generating employment opportunities, and helping other organisations transform ideas into practical technological solutions.",
+      "We believe innovation should move beyond ideas to become solutions that benefit people, empower businesses and strengthen the technology ecosystem."
+    ],
     "pillars": [
       {
         "title": "QurA-I Healthcare Intelligence Platform",
-        "detail": "Delivering modular last-mile healthcare infrastructure via QurA-Pod and interoperable clinical SaaS workflows via QurA-Connect."
+        "detail": "Delivering modular off-grid healthcare infrastructure via QurA-Pod (20 ft × 10 ft smart sub-centre) and interoperable clinical SaaS workflows via QurA-Connect."
       },
       {
         "title": "Thynx Labs Engineering Division",
         "detail": "Operating as an engineering division of Thynx AI Private Limited—never a separate legal entity—helping clients take IoT, AIoT, PCB, and embedded products from concept to production."
       }
     ],
-    "leadershipNote": "[OWNER TO SUPPLY: Company leadership bios, founding story, and team milestones]"
+    "leadershipNote": "Founded in 2024 · Headquartered in Puri & Bhubaneswar, Odisha, India"
   },
   "team": {
     "seo": {
       "title": "Our Teams | QurA-I — Thynx AI Private Limited",
-      "description": "Meet the leadership and engineering team driving QurA-I healthcare infrastructure, clinical software, and Thynx Labs product engineering."
+      "description": "Meet the founders, leadership, and core engineering team building QurA-I healthcare infrastructure and Thynx Labs hardware and embedded systems."
     },
-    "title": "ThynxAI & QurA-I Leadership Team",
-    "description": "The leadership and engineering minds uniting QurA-I modular healthcare infrastructure, clinical interoperability software, and Thynx Labs embedded innovation.",
+    "title": "Founders & Core Engineering Team",
+    "description": "The founders, leadership, and engineering builders uniting QurA-I modular healthcare infrastructure, clinical interoperability software, and Thynx Labs deep-tech engineering.",
     "ctaLabel": "Work with us",
     "ctaHref": "/contact",
     "members": [
       {
-        "name": "Er. Subham Subhadarshi Panda",
-        "designation": "Founder & CEO",
+        "name": "Subham Subhadarshi Panda",
+        "designation": "Founder & Director",
+        "group": "leadership",
         "imageSrc": "/images/team/subham-subhadarshi-panda.jpg",
         "linkedinUrl": "https://www.linkedin.com/in/subham-subhadarshi-panda-119965171/"
+      },
+      {
+        "name": "Dipti Sundar Mohanty",
+        "designation": "Co-Founder & CSO",
+        "group": "leadership",
+        "imageSrc": "/images/team/dipti-sundar-mohanty.webp"
+      },
+      {
+        "name": "Biswajeet Mishra",
+        "designation": "Co-Founder & CTO",
+        "group": "leadership",
+        "imageSrc": "/images/team/biswajit-mishra.webp"
+      },
+      {
+        "name": "Shesha Bhusan Mallick",
+        "designation": "Tech Manager",
+        "group": "engineering",
+        "imageSrc": "/images/team/shesha-bhusan-mallik.webp"
+      },
+      {
+        "name": "Gyana Ranjan Sahoo",
+        "designation": "Tech Lead",
+        "group": "engineering",
+        "imageSrc": "/images/team/gyana-ranjan-sahoo.webp"
       }
     ]
   },
   "recognition": {
     "seo": {
-      "title": "Institutional Recognition & Compliance | ThynxAI",
-      "description": "Official verification registry and compliance governance policies for Thynx AI Private Limited, publishing display-authorized items only."
+      "title": "Institutional Recognition & Ecosystem Associations | ThynxAI",
+      "description": "Institutional ecosystem associations, recognitions, and regulatory governance disclosures for Thynx AI Private Limited."
     },
-    "eyebrow": "Recognition · Verification Registry",
-    "heading": "Institutional registrations, standards & compliance governance",
-    "description": "This verification registry publishes institutional registrations and programme memberships strictly once verification documents and public display authorization are confirmed.",
+    "eyebrow": "Recognition · Institutional Associations",
+    "heading": "Institutional associations & ecosystem governance",
+    "description": "Thynx AI Private Limited records its confirmed startup and institutional ecosystem associations transparently. Registration and certificate numbers are withheld from public display per company policy.",
     "supportedBy": {
       "eyebrow": "Supported by",
       "heading": "National & state ecosystem support",
@@ -85,9 +115,9 @@
         }
       ]
     },
-    "emptyStateTitle": "No verified public recognitions are active yet",
-    "emptyStateBody": "[OWNER TO SUPPLY] — Certificate IDs, verification documents, and signed public-display authorizations for Startup India, Startup Odisha, MSME/Udyam, and STPI Gangtok are pending release.",
-    "complianceNote": "Regulatory governance notice: HIPAA is a legal and regulatory compliance framework rather than a certification, and CE marking applies strictly to eligible conforming products."
+    "emptyStateTitle": "All confirmed ecosystem associations listed",
+    "emptyStateBody": "Startup India, Startup Odisha, STPI Gangtok, and MSME / Udyam apply to Thynx AI Private Limited. Registration numbers are withheld from public display.",
+    "complianceNote": "Regulatory governance notice: Institutional associations listed reflect underlying company registration records and do not represent product certifications or government endorsement. HIPAA is a legal and regulatory compliance framework rather than a certification, and CE marking applies strictly to eligible conforming products."
   },
   "insights": {
     "seo": {
@@ -101,45 +131,137 @@
   "contact": {
     "seo": {
       "title": "Contact ThynxAI | Enquire About QurA-I & Thynx Labs",
-      "description": "Connect with Thynx AI Private Limited regarding QurA-I, QurA-Pod, QurA-Connect, or Thynx Labs engineering consultations."
+      "description": "Connect with Thynx AI Private Limited (+91 8249756457, info@thynxai.com) regarding QurA-I, QurA-Pod, QurA-Connect, or Thynx Labs engineering consultations."
     },
     "eyebrow": "Contact · Thynx AI Private Limited",
     "heading": "Have an Idea? Let's Engineer It",
-    "description": "Select the product or engineering track that matches your project requirements below."
+    "description": "Select the product or engineering track that matches your project requirements below, or reach our Odisha offices directly."
   },
   "privacy": {
     "seo": {
-      "title": "Privacy Policy (Draft) | ThynxAI",
-      "description": "Draft privacy and data-handling notice for Thynx AI Private Limited enquiry intake, document uploads, and cookie consent preferences."
+      "title": "Privacy Policy | Thynx AI Private Limited",
+      "description": "Privacy Policy governing personal information collected through Thynx AI Private Limited website enquiry channels, analytics consent, and security safeguards."
     },
-    "eyebrow": "Draft Legal Document",
-    "heading": "Privacy Policy [Draft — OWNER TO SUPPLY]",
+    "eyebrow": "Legal · Privacy & Data Protection",
+    "heading": "Privacy Policy",
     "sections": [
       {
-        "title": "1. Draft Notice & Data Minimization",
-        "body": "[OWNER TO SUPPLY: Approved legal Privacy Policy copy aligned with applicable Indian data protection law.] Marketing and consultation enquiry forms on this website collect business contact and project scope details only and must never be used to submit patient health records."
+        "title": "1. Who we are",
+        "body": "This Privacy Policy describes how Thynx AI Private Limited (\"ThynxAI\", \"we\", \"us\" or \"our\") handles personal information collected through its website and enquiry channels. Contact: info@thynxai.com; +91 8249756457. Registered office: Ground Floor, Plot No. 76/2050, Bianaykpur, Bilipada, Puri, Odisha, India. Corporate office: Plot No. 9429, Elegance Society, Sr Valley, Puri-Cuttack Bypass Road, Bhubaneswar, Odisha, India."
       },
       {
-        "title": "2. Uploads, Analytics & Consent",
-        "body": "Optional project file attachments submitted via enquiry forms are validated for type and size, stored privately, and accompanied by explicit privacy consent. Analytics scripts run only after cookie consent is granted."
+        "title": "2. Information we collect",
+        "body": "Depending on the form or interaction, we may collect full name, company/organisation, work or official email, phone number, product/service of interest, project description/enquiry message and files voluntarily attached. We may also collect technical information such as IP address, browser/device information, approximate location derived from IP, pages viewed, referral source, timestamps and diagnostic logs, subject to website configuration and applicable consent requirements."
+      },
+      {
+        "title": "3. Purposes",
+        "body": "We use information to respond to enquiries, assess project requirements, provide requested information or proposals, communicate about products/services, administer prospective-customer relationships, maintain website security, prevent spam and misuse, improve website performance and comply with legal obligations. Marketing communications are sent only where required consent or another lawful basis exists."
+      },
+      {
+        "title": "4. Cookies and analytics",
+        "body": "The website uses essential cookies or similar technologies for core functionality and security. Google Analytics 4 may collect usage and device information only after non-essential analytics consent is granted via the consent controls presented on the site."
+      },
+      {
+        "title": "5. File attachments",
+        "body": "If you upload a file through an enquiry form, ensure you are authorised to share it and that it does not contain unnecessary sensitive personal information, credentials, passwords or confidential third-party data. Website enquiry forms must never be used to submit patient health records. Authorised personnel may review uploaded files solely to respond to your enquiry."
+      },
+      {
+        "title": "6. Sharing and service providers",
+        "body": "Information may be shared with personnel and service providers supporting hosting, database storage, email delivery, security, spam prevention, analytics and business operations, as reasonably necessary and subject to safeguards. We do not sell personal information. We may disclose information where required by law or to protect rights, safety and security."
+      },
+      {
+        "title": "7. Storage, security and retention",
+        "body": "We use reasonable technical and organisational safeguards to protect stored information, though no internet transmission or storage system can be guaranteed completely secure. We retain enquiry information as reasonably necessary to handle enquiries, maintain business records, resolve disputes, enforce agreements or meet legal requirements. Contact info@thynxai.com for specific retention or hosting enquiries."
+      },
+      {
+        "title": "8. Your choices and requests",
+        "body": "You may contact us to request access to, correction of or deletion of personal information, or withdraw consent where processing is based on consent, subject to applicable law and legitimate retention requirements. We may verify identity before acting. Contact: info@thynxai.com."
+      },
+      {
+        "title": "9. Third-party websites",
+        "body": "Our website may link to third-party websites or services. Their privacy practices are governed by their own policies; ThynxAI is not responsible for their content or practices."
+      },
+      {
+        "title": "10. Children",
+        "body": "Our website and business enquiry forms are intended for business, institutional and general informational use, not for collecting children's personal information. Do not submit a child's information unless legally authorised and necessary."
+      },
+      {
+        "title": "11. Changes",
+        "body": "We may update this policy when our website, services or legal obligations change. The updated version will be posted on this page with revised content."
+      },
+      {
+        "title": "12. Contact and grievance requests",
+        "body": "For privacy questions, requests or complaints, contact info@thynxai.com or +91 8249756457, or write to our Registered Office (Ground Floor, Plot No. 76/2050, Bianaykpur, Bilipada, Puri, Odisha, India) or Corporate Office (Plot No. 9429, Elegance Society, Sr Valley, Puri-Cuttack Bypass Road, Bhubaneswar, Odisha, India)."
       }
     ]
   },
   "terms": {
     "seo": {
-      "title": "Terms & Conditions (Draft) | ThynxAI",
-      "description": "Draft terms governing the Thynx AI Private Limited website, concept visualisations, and QurA-I or Thynx Labs engineering enquiry tracks."
+      "title": "Terms & Conditions | Thynx AI Private Limited",
+      "description": "Terms and Conditions governing access to the Thynx AI Private Limited website, product information, and commercial enquiry tracks."
     },
-    "eyebrow": "Draft Legal Document",
-    "heading": "Terms & Conditions [Draft — OWNER TO SUPPLY]",
+    "eyebrow": "Legal · Website Terms",
+    "heading": "Terms & Conditions",
     "sections": [
       {
-        "title": "1. Draft Terms Notice",
-        "body": "[OWNER TO SUPPLY: Approved corporate Terms & Conditions text for Thynx AI Private Limited.]"
+        "title": "1. About these terms",
+        "body": "These Terms & Conditions govern access to and use of the ThynxAI website. By using the website, you agree to these terms. These website terms do not replace a separately signed quotation, purchase order, subscription agreement, statement of work, service-level agreement or other contract."
       },
       {
-        "title": "2. Concept Visualisations & Specifications",
-        "body": "3D renders and architectural scenes labeled 'Concept visualisation' illustrate proposed capabilities and form factors subject to finalized engineering contracts and owner specification releases."
+        "title": "2. Company information",
+        "body": "The website is operated by Thynx AI Private Limited. Contact: info@thynxai.com; +91 8249756457. Registered office: Ground Floor, Plot No. 76/2050, Bianaykpur, Bilipada, Puri, Odisha, India. Corporate office: Plot No. 9429, Elegance Society, Sr Valley, Puri-Cuttack Bypass Road, Bhubaneswar, Odisha, India."
+      },
+      {
+        "title": "3. Permitted use",
+        "body": "Use the website for lawful informational, business and enquiry purposes. Do not attempt unauthorised access, interfere with operation, introduce malicious code, submit unlawful/infringing material or transmit spam or deceptive content."
+      },
+      {
+        "title": "4. Intellectual property",
+        "body": "Unless stated otherwise, website text, graphics, branding, logos, designs, software and other content are owned by or licensed to ThynxAI and protected by applicable intellectual-property laws. You may view or print material for personal/internal business reference. Reproduction, modification, distribution or commercial exploitation requires prior written permission, except as permitted by law."
+      },
+      {
+        "title": "5. Product and service information",
+        "body": "Descriptions of ThynxAI, Thynx Labs, QurA-I, QurA-Pod and QurA-Connect are general information. Concept visualisations and 3D models illustrate architectural design concepts. Features, configurations, specifications, availability, compatibility, pricing (excluding GST, transport, installation, customisation, and support unless specified) and timelines may change and depend on technical assessment and written proposal."
+      },
+      {
+        "title": "6. Enquiries and proposals",
+        "body": "An enquiry does not create a customer relationship, order, partnership, agency, exclusivity or obligation to provide services. A proposal, quotation, scope, delivery schedule, payment term, warranty or support commitment becomes binding only when accepted in a separate written agreement by authorised representatives."
+      },
+      {
+        "title": "7. No medical advice",
+        "body": "Healthcare technology information is not medical advice and does not replace qualified healthcare professionals. The website must not be used for diagnosis, treatment decisions or emergency response. Any clinical use is subject to intended purpose, applicable approvals, validated configuration, professional oversight and product documentation."
+      },
+      {
+        "title": "8. Third-party links",
+        "body": "Links to third-party websites/services are provided for convenience and do not imply endorsement. ThynxAI does not control and is not responsible for third-party content, availability, policies or services."
+      },
+      {
+        "title": "9. Disclaimer",
+        "body": "The website and its content are provided on an \"as is\" and \"as available\" basis to the extent permitted by law. ThynxAI does not warrant uninterrupted, error-free or secure operation, or that general website information is complete, current or suitable for a particular purpose. Product/service commitments are governed by the applicable written contract."
+      },
+      {
+        "title": "10. Limitation of liability",
+        "body": "To the maximum extent permitted by law, ThynxAI will not be liable for indirect, incidental, special, punitive or consequential loss, loss of profits, revenue, data, goodwill or business opportunity arising from website use or inability to use it. Nothing excludes liability that cannot lawfully be excluded. Purchased-product or contracted-service liability is governed by the relevant agreement and applicable law."
+      },
+      {
+        "title": "11. Indemnity",
+        "body": "To the extent permitted by law, you are responsible for losses and claims arising from your unlawful website use, breach of these terms or infringement of another person's rights."
+      },
+      {
+        "title": "12. Privacy",
+        "body": "Personal information submitted through the website is handled in accordance with the ThynxAI Privacy Policy."
+      },
+      {
+        "title": "13. Suspension and changes",
+        "body": "We may modify, suspend or discontinue website features/content. We may update these terms by posting a revised version. Continued use after an update constitutes acceptance to the extent permitted by law."
+      },
+      {
+        "title": "14. Governing law and jurisdiction",
+        "body": "These terms are governed by the laws of India. Subject to applicable law and jurisdictional rules, courts at Bhubaneswar, Odisha, India shall have jurisdiction over disputes arising from these website terms."
+      },
+      {
+        "title": "15. Contact",
+        "body": "Questions about these terms may be sent to info@thynxai.com or +91 8249756457, or by writing to either company address stated above."
       }
     ]
   }

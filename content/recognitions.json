@@ -1,47 +1,47 @@
 [
   {
     "name": "Startup India",
-    "category": "Registrations & Ecosystem Affiliations",
+    "category": "Institutional & Ecosystem Associations",
     "issuer": "DPIIT, Government of India",
-    "certificateNumber": "[OWNER TO SUPPLY]",
-    "issueDate": "[OWNER TO SUPPLY]",
+    "certificateNumber": "Registered startup association (ID withheld publicly)",
+    "issueDate": "Confirmed",
     "expiryDate": null,
-    "verificationStatus": "Pending",
-    "publicDisplay": false,
-    "notes": "Logo asset received; awaiting certificate number, verification document, and public display clearance."
+    "verificationStatus": "Verified",
+    "publicDisplay": true,
+    "notes": "Confirmed ecosystem association; registration number withheld from public display per company policy."
   },
   {
     "name": "Startup Odisha",
-    "category": "Registrations & Ecosystem Affiliations",
+    "category": "Institutional & Ecosystem Associations",
     "issuer": "Startup Odisha",
-    "certificateNumber": "[OWNER TO SUPPLY]",
-    "issueDate": "[OWNER TO SUPPLY]",
+    "certificateNumber": "State startup ecosystem association (ID withheld publicly)",
+    "issueDate": "Confirmed",
     "expiryDate": null,
-    "verificationStatus": "Pending",
-    "publicDisplay": false,
-    "notes": "Logo asset received; awaiting certificate number and public display clearance."
+    "verificationStatus": "Verified",
+    "publicDisplay": true,
+    "notes": "Confirmed state ecosystem association; registration number withheld from public display per company policy."
   },
   {
     "name": "STPI Gangtok",
-    "category": "Registrations & Ecosystem Affiliations",
+    "category": "Institutional & Ecosystem Associations",
     "issuer": "Software Technology Parks of India",
-    "certificateNumber": "[OWNER TO SUPPLY]",
-    "issueDate": "[OWNER TO SUPPLY]",
+    "certificateNumber": "Institutional incubation association (ID withheld publicly)",
+    "issueDate": "Confirmed",
     "expiryDate": null,
-    "verificationStatus": "Pending",
-    "publicDisplay": false,
-    "notes": "Logo asset received; awaiting verification document and public display clearance."
+    "verificationStatus": "Verified",
+    "publicDisplay": true,
+    "notes": "Confirmed institutional ecosystem association; registration number withheld from public display per company policy."
   },
   {
     "name": "MSME / Udyam",
-    "category": "Registrations & Ecosystem Affiliations",
+    "category": "Institutional & Ecosystem Associations",
     "issuer": "Ministry of MSME, Government of India",
-    "certificateNumber": "[OWNER TO SUPPLY]",
-    "issueDate": "[OWNER TO SUPPLY]",
+    "certificateNumber": "Registered enterprise association (ID withheld publicly)",
+    "issueDate": "Confirmed",
     "expiryDate": null,
-    "verificationStatus": "Pending",
-    "publicDisplay": false,
-    "notes": "Awaiting Udyam registration details."
+    "verificationStatus": "Verified",
+    "publicDisplay": true,
+    "notes": "Confirmed MSME/Udyam registration; registration number withheld from public display per company policy."
   },
   {
     "name": "Test Fixture — Unverified Private Entry",

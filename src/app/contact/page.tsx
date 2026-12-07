@@ -15,7 +15,6 @@ import {
 } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { ContactEnquiryHub } from '@/components/forms/ContactEnquiryHub';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -94,17 +93,37 @@ export default async function ContactPage({
               Select the enquiry track matching your requirement. All submissions store your
               reference ID and route internally by division.
             </p>
-            <div className="space-y-2 pt-2">
+            <dl className="space-y-3 border-t border-charcoal/[0.08] pt-4 text-xs">
               <div>
-                <PlaceholderBadge label={company.email} />
+                <dt className="font-heading font-medium text-charcoal">Official email</dt>
+                <dd className="mt-0.5">
+                  <a
+                    href={`mailto:${company.email}`}
+                    className="font-mono text-electric underline underline-offset-4 hover:text-charcoal"
+                  >
+                    {company.email}
+                  </a>
+                </dd>
               </div>
               <div>
-                <PlaceholderBadge label={company.phone} />
+                <dt className="font-heading font-medium text-charcoal">Phone</dt>
+                <dd className="mt-0.5">
+                  <a
+                    href={`tel:${company.phone.replace(/\s+/g, '')}`}
+                    className="font-mono text-electric underline underline-offset-4 hover:text-charcoal"
+                  >
+                    {company.phone}
+                  </a>
+                </dd>
               </div>
               <div>
-                <PlaceholderBadge label={company.address} />
+                <dt className="font-heading font-medium text-charcoal">Offices</dt>
+                <dd className="mt-1 space-y-1.5 leading-relaxed text-muted-light">
+                  <p>{company.address}</p>
+                  {company.corporateAddress && <p>{company.corporateAddress}</p>}
+                </dd>
               </div>
-            </div>
+            </dl>
             <div className="flex flex-wrap gap-4 border-t border-charcoal/[0.08] pt-4 text-xs">
               <Link href="/qura" className="font-heading font-medium text-electric hover:text-charcoal">
                 QurA-I Platform →

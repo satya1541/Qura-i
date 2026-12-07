@@ -47,9 +47,9 @@
   },
   "hybridAi": {
     "eyebrow": "06 · Hybrid AI capabilities",
-    "heading": "Resilient inference across edge and cloud",
-    "description": "Time-sensitive pre-processing and triage assistance execute locally at the point of care while cloud synchronization supports multi-site supervision and longitudinal trends.",
-    "note": "[OWNER TO SUPPLY: Approved clinical model validation benchmarks]"
+    "heading": "Hybrid AI built across edge and cloud",
+    "description": "QurA-I is designed around a hybrid AI architecture, combining edge-side capabilities for supported local workflows with cloud-based capabilities when connectivity is available.",
+    "note": "Clinical efficacy, offline boundary guarantees, and diagnostic performance claims remain subject to product and clinical validation."
   },
   "edgeIntelligence": {
     "eyebrow": "07 · Edge intelligence",
@@ -69,23 +69,23 @@
     ]
   },
   "deploymentModels": {
-    "eyebrow": "09 · Deployment models",
+    "eyebrow": "09 · Deployment models & pricing",
     "heading": "Flexible deployment paths for institutions and providers",
     "models": [
-      { "title": "Turnkey physical + software", "detail": "QurA-Pod container unit bundled with local edge node and QurA-Connect cloud console." },
-      { "title": "Software-only integration", "detail": "QurA-Connect deployed directly atop existing clinic and hospital workflows." },
-      { "title": "Institutional fleet rollout", "detail": "[OWNER TO SUPPLY: District/institutional deployment terms]" }
+      { "title": "QurA-Pod turnkey infrastructure", "detail": "₹10,00,000 one-time cost (approx. $10,000 USD ref.; 20 ft × 10 ft / ~200 sq. ft. off-grid unit excluding GST, transport, installation, customisation & support)." },
+      { "title": "QurA-Connect monitor SaaS", "detail": "₹5,000 / month per Pod or per device (approx. $60/mo USD ref.; excludes GST, setup & support). Plug-and-play setup with no third-party EHR/HIS/LIS required." },
+      { "title": "Institutional fleet & API onboarding", "detail": "Commercial volume terms and private API/developer documentation are shared directly upon purchase or partnership engagement." }
     ]
   },
   "partnerships": {
-    "eyebrow": "10 · Partnerships and integrations",
-    "heading": "Verified institutional & platform ecosystem",
-    "status": "[OWNER TO SUPPLY: Authorized partners and verified third-party integrations]"
+    "eyebrow": "10 · Institutional associations",
+    "heading": "Ecosystem registrations & programme support",
+    "status": "Startup India, Startup Odisha, STPI Gangtok, and MSME / Udyam confirmed (registration IDs kept private)."
   },
   "caseStudies": {
-    "eyebrow": "11 · Case studies",
-    "heading": "Field pilots & documented outcomes",
-    "status": "[OWNER TO SUPPLY: Owner-approved deployment case studies]"
+    "eyebrow": "11 · Traction & development status",
+    "heading": "Alpha deployment milestone & roadmap",
+    "status": "QurA-Connect Alpha deployed across 50+ devices; Beta version under active development (site case studies published upon client sign-off)."
   },
   "enquiry": {
     "eyebrow": "12 · Platform enquiry",

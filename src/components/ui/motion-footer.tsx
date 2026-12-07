@@ -455,11 +455,26 @@ export function CinematicFooter({ site }: CinematicFooterProps) {
                 ))}
               </nav>
 
-              {/* Verified contact placeholder & social placeholders */}
-              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center font-mono text-xs text-muted-dark">
-                <span>{site.company.email}</span>
-                <span>{site.company.phone}</span>
-                <span>{site.company.address}</span>
+              {/* Official corporate contact details */}
+              <div className="mt-1 flex flex-col items-center justify-center gap-1.5 text-center font-mono text-xs text-muted-dark">
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+                  <a
+                    href={`mailto:${site.company.email}`}
+                    className="transition-colors duration-150 hover:text-white"
+                  >
+                    {site.company.email}
+                  </a>
+                  <a
+                    href={`tel:${site.company.phone.replace(/\s+/g, '')}`}
+                    className="transition-colors duration-150 hover:text-white"
+                  >
+                    {site.company.phone}
+                  </a>
+                </div>
+                <div className="flex flex-col items-center gap-0.5 text-[11px] text-muted-dark/85">
+                  <span>{site.company.address}</span>
+                  {site.company.corporateAddress && <span>{site.company.corporateAddress}</span>}
+                </div>
               </div>
             </div>
           </div>

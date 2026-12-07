@@ -221,7 +221,7 @@ export function BlogFeedClient({ initialFeed }: BlogFeedClientProps) {
           <p>{activeTopicMeta.description}</p>
           <div className="flex items-center gap-4 font-mono">
             {feed.status === 'ok' && (
-              <span>{`Refreshes every 7 days · ${feed.articles.length} headlines`}</span>
+              <span>{`${feed.articles.length} headlines`}</span>
             )}
             <Link href="/insights" className="font-heading font-medium text-electric hover:text-charcoal">
               ThynxAI Insights →
@@ -421,7 +421,7 @@ export function BlogFeedClient({ initialFeed }: BlogFeedClientProps) {
             {/* Pagination + Publisher Notice */}
             <div className="flex flex-col items-center justify-between gap-4 border-t border-charcoal/[0.08] pt-8 sm:flex-row">
               <p className="text-xs text-muted-light">
-                Weekly digest refreshed every 7 days via NewsAPI across global IoT, wearable sensor, telehealth, and clinical AI publishers.
+                Coverage sourced from global IoT, wearable sensor, telehealth, and clinical AI publishers.
               </p>
               {feed.hasMore && (
                 <button

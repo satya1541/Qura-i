@@ -26,6 +26,21 @@ export function SmoothScrollProvider() {
         smoothWheel: true,
       });
 
+      const syncScrollLock = () => {
+        if (document.documentElement.dataset.scrollLocked === 'true') {
+          lenis.stop();
+        } else {
+          lenis.start();
+        }
+      };
+
+      syncScrollLock();
+      const observer = new MutationObserver(syncScrollLock);
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-scroll-locked'],
+      });
+
       const raf = (time: number) => {
         if (destroyed) return;
         lenis.raf(time);
@@ -33,7 +48,10 @@ export function SmoothScrollProvider() {
       };
 
       rafId = window.requestAnimationFrame(raf);
-      cleanupLenis = () => lenis.destroy();
+      cleanupLenis = () => {
+        observer.disconnect();
+        lenis.destroy();
+      };
     }, 120);
 
     return () => {

@@ -76,7 +76,9 @@ export default function QuraMovePage() {
               name: data.hero.heading,
               description: data.scrollExperience.caption,
               thumbnailUrl: `${baseUrl}${data.scrollExperience.posterSrc}`,
-              contentUrl: `${baseUrl}${data.scrollExperience.videoSrc}`,
+              contentUrl: data.scrollExperience.videoSrc.startsWith('http')
+                ? data.scrollExperience.videoSrc
+                : `${baseUrl}${data.scrollExperience.videoSrc}`,
               duration: 'PT21S',
             },
           ],
@@ -93,7 +95,7 @@ export default function QuraMovePage() {
       {/* 2. Onboard Clinical Zones (4-Card Architectural Breakdown with Posters) */}
       <section
         id="clinical-zones"
-        className="border-t border-white/10 bg-offwhite py-16 text-charcoal sm:py-24"
+        className="scroll-mt-16 border-t border-white/10 bg-offwhite py-16 text-charcoal sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">

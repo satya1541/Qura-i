@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Thynx Labs is the engineering division of Thynx AI Private Limited for IoT, AIoT, PCB design, embedded systems, and hardware prototyping.',
   path: '/labs',
-  ogImage: '/images/generated/labs-edge-pcb.jpg',
+  ogImage: '/images/generated/labs-edge-pcb.webp',
   siteName: 'Thynx Labs',
 });
 
@@ -142,7 +142,7 @@ export default function LabsPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-charcoal/10 bg-navy">
                 <Image
-                  src="/images/generated/tech-edge-rack.jpg"
+                  src="/images/generated/tech-edge-rack.webp"
                   alt="Precision anodized ThynxAI edge-AI hardware gateway over multilayer PCB"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"

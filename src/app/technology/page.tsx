@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pages.technology.seo.title,
     description: pages.technology.seo.description,
     path: '/technology',
-    ogImage: '/images/generated/tech-edge-rack.jpg',
+    ogImage: '/images/generated/tech-edge-rack.webp',
     siteName: 'ThynxAI',
   });
 }
@@ -77,7 +77,7 @@ export default function TechnologyPage() {
       />
       <EditorialHero
         variant="dark"
-        visualSrc="/images/generated/tech-edge-rack.jpg"
+        visualSrc="/images/generated/tech-edge-rack.webp"
         visualAlt="Brushed aluminum and white-anodized edge-AI gateway module mounted on a cobalt multilayer PCB"
         eyebrow={technology.eyebrow}
         heading={technology.heading}

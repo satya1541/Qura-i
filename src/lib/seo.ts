@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 const DEFAULT_SITE_URL = 'https://qura.thynxai.com';
-const DEFAULT_OG_IMAGE = '/images/generated/pod-hero-twilight.jpg';
+const DEFAULT_OG_IMAGE = '/images/generated/pod-hero-twilight.webp';
 const DEFAULT_OG_WIDTH = 1376;
 const DEFAULT_OG_HEIGHT = 768;
 

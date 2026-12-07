@@ -31,7 +31,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
       brandSlot={
         <div className="flex flex-wrap items-center gap-4">
           <Image
-            src="/images/logos/thynxai-white.png"
+            src="/images/logos/thynxai-white.webp"
             alt={site.company.logoDarkAlt}
             width={150}
             height={31}
@@ -39,7 +39,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
           />
           <span aria-hidden="true" className="h-6 w-px bg-white/15" />
           <Image
-            src="/images/logos/qura-white.png"
+            src="/images/logos/qura-white.webp"
             alt="QurA-I — Engineering Intelligent Solutions"
             width={160}
             height={47}

@@ -157,7 +157,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
           aria-label="QurA-I — Home"
         >
           <Image
-            src={useLightChrome ? '/images/logos/qura-blue.png' : '/images/logos/qura-white.png'}
+            src={useLightChrome ? '/images/logos/qura-blue.webp' : '/images/logos/qura-white.webp'}
             alt="QurA-I — Engineering Intelligent Solutions"
             width={160}
             height={47}

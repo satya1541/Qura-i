@@ -33,7 +33,7 @@
     "eyebrow": "04 · Physical infrastructure offering",
     "heading": "Healthcare Infrastructure. Reimagined for Every Last Mile.",
     "summary": "Container-based smart sub-centres engineered with solar power provisions, backup UPS bays, connectivity mounts, and clinical consultation/diagnostic spaces.",
-    "visualSrc": "/images/generated/pod-hero-twilight.jpg",
+    "visualSrc": "/images/generated/pod-hero-twilight.webp",
     "visualAlt": "Concept render of the modular QurA-Pod container healthcare facility",
     "cta": { "label": "Open QurA-Pod showcase", "href": "/qura/pod" }
   },
@@ -41,7 +41,7 @@
     "eyebrow": "05 · Healthcare SaaS & integrations offering",
     "heading": "Connect Healthcare. Amplify Intelligence.",
     "summary": "Cloud and hybrid-AI software ecosystem engineered to sit alongside existing hospitals, clinics, and digital platforms.",
-    "visualSrc": "/images/product/qura-monitor-ui.png",
+    "visualSrc": "/images/product/qura-monitor-ui.webp",
     "visualAlt": "QurA-I live patient monitor and ECG waveform interface",
     "cta": { "label": "Open QurA-Connect", "href": "/qura/connect" }
   },
@@ -55,7 +55,7 @@
     "eyebrow": "07 · Edge intelligence",
     "heading": "Dedicated compute inside every clinical node",
     "description": "Hardware-level telemetry bridges capture multiparameter monitor streams and diagnostic outputs reliably onto local compute enclosures.",
-    "visualSrc": "/images/generated/tech-edge-rack.jpg",
+    "visualSrc": "/images/generated/tech-edge-rack.webp",
     "visualAlt": "Studio macro of brushed aluminum and white-cyan ThynxAI edge compute hardware gateway"
   },
   "workflows": {

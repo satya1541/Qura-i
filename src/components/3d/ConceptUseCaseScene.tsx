@@ -96,7 +96,7 @@ export function ConceptUseCaseScene({
   useEffect(() => {
     let active = true;
     const loader = new THREE.TextureLoader();
-    loader.load('/images/logos/qura-white.png', (tex) => {
+    loader.load('/images/logos/qura-white.webp', (tex) => {
       if (!active) {
         tex.dispose();
         return;

@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: data.seo.title,
     description: data.seo.description,
     path: '/qura/connect',
-    ogImage: '/images/product/qura-dashboard-ui.png',
+    ogImage: '/images/product/qura-dashboard-ui.webp',
     ogImageWidth: 1400,
     ogImageHeight: 788,
     siteName: 'QurA-I',
@@ -58,7 +58,7 @@ export default function QuraConnectPage() {
               applicationCategory: 'HealthApplication',
               operatingSystem: 'Web browser',
               browserRequirements: 'Requires modern web browser',
-              image: `${baseUrl}/images/product/qura-dashboard-ui.png`,
+              image: `${baseUrl}/images/product/qura-dashboard-ui.webp`,
               screenshot: data.overview.screens.map((s) => `${baseUrl}${s.src}`),
               featureList: [
                 'Non-disruptive integration alongside existing provider workflows',
@@ -74,7 +74,7 @@ export default function QuraConnectPage() {
               name: 'QurA-Connect',
               description: data.seo.description,
               url: `${baseUrl}/qura/connect`,
-              image: `${baseUrl}/images/product/qura-dashboard-ui.png`,
+              image: `${baseUrl}/images/product/qura-dashboard-ui.webp`,
               brand: { '@type': 'Brand', name: 'QurA-I' },
               manufacturer: { '@id': getOrganizationId() },
               category: 'Clinical Healthcare SaaS & Operations Software',
@@ -89,7 +89,7 @@ export default function QuraConnectPage() {
       {/* 1. Hero (light clinical SaaS aesthetic — deliberately distinct from QurA-Pod's dark hardware look) */}
       <EditorialHero
         variant="light"
-        visualSrc="/images/generated/connect-hero-studio.jpg"
+        visualSrc="/images/generated/connect-hero-studio.webp"
         visualAlt="Clinical workstation monitor beside a compact white and cyan ThynxAI edge bridge on an off-white desk"
         topSlot={
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -98,7 +98,7 @@ export default function QuraConnectPage() {
               className="inline-flex items-center gap-3 text-xs text-muted-light transition-colors duration-150 hover:text-charcoal"
             >
               <Image
-                src="/images/logos/qura-blue.png"
+                src="/images/logos/qura-blue.webp"
                 alt="QurA-I official logo"
                 width={116}
                 height={32}

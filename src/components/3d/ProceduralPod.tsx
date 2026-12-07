@@ -98,7 +98,7 @@ export function ProceduralPod({
     let active = true;
     const loader = new THREE.TextureLoader();
     loader.load(
-      '/images/logos/qura-white.png',
+      '/images/logos/qura-white.webp',
       (tex) => {
         if (!active) {
           tex.dispose();

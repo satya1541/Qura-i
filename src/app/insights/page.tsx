@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pages.insights.seo.title,
     description: pages.insights.seo.description,
     path: '/insights',
-    ogImage: '/images/generated/insights-hero-studio.jpg',
+    ogImage: '/images/generated/insights-hero-studio.webp',
     siteName: 'ThynxAI',
   });
 }
@@ -64,7 +64,7 @@ export default function InsightsPage() {
       />
       <EditorialHero
         variant="dark"
-        visualSrc="/images/generated/insights-hero-studio.jpg"
+        visualSrc="/images/generated/insights-hero-studio.webp"
         visualAlt="Dark navy engineering studio table with white enclosure prototype, brushed caliper, and multilayer PCB sample"
         eyebrow={insights.eyebrow}
         heading={insights.heading}

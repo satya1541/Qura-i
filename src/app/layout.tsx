@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'QurA-I',
     type: 'website',
-    images: [{ url: '/images/generated/pod-hero-twilight.jpg', width: 1376, height: 768 }],
+    images: [{ url: '/images/generated/pod-hero-twilight.webp', width: 1376, height: 768 }],
   },
 };
 

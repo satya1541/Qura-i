@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pages.recognition.seo.title,
     description: pages.recognition.seo.description,
     path: '/recognition',
-    ogImage: '/images/generated/insights-hero-studio.jpg',
+    ogImage: '/images/generated/insights-hero-studio.webp',
     siteName: 'ThynxAI',
     noIndex: verified.length === 0,
   });
@@ -60,7 +60,7 @@ export default function RecognitionPage() {
       />
       <EditorialHero
         variant="dark"
-        visualSrc="/images/generated/insights-hero-studio.jpg"
+        visualSrc="/images/generated/insights-hero-studio.webp"
         visualAlt="ThynxAI engineering bench with precision vernier caliper, technical sheet, enclosure, and PCB"
         eyebrow={recognition.eyebrow}
         heading={recognition.heading}

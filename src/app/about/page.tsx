@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pages.about.seo.title,
     description: pages.about.seo.description,
     path: '/about',
-    ogImage: '/images/generated/about-engineering-lab.jpg',
+    ogImage: '/images/generated/about-engineering-lab.webp',
     siteName: 'ThynxAI',
   });
 }
@@ -46,14 +46,14 @@ export default function AboutPage() {
               description: about.seo.description,
               isPartOf: { '@id': getWebsiteId() },
               mainEntity: { '@id': getOrganizationId() },
-              primaryImageOfPage: `${baseUrl}/images/generated/about-engineering-lab.jpg`,
+              primaryImageOfPage: `${baseUrl}/images/generated/about-engineering-lab.webp`,
             },
           ],
         }}
       />
       <EditorialHero
         variant="dark"
-        visualSrc="/images/generated/about-engineering-lab.jpg"
+        visualSrc="/images/generated/about-engineering-lab.webp"
         visualAlt="ThynxAI hardware and embedded systems prototyping laboratory bench at blue-hour lighting"
         eyebrow={about.eyebrow}
         heading={about.heading}

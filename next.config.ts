@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   images: {
     unoptimized: false,
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/webp'],
   },
   transpilePackages: ['three'],
   async redirects() {

@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pod.seo.title,
     description: pod.seo.description,
     path: '/qura/pod',
-    ogImage: '/images/generated/pod-hero-twilight.jpg',
+    ogImage: '/images/generated/pod-hero-twilight.webp',
     siteName: 'QurA-I',
   });
 }
@@ -65,9 +65,9 @@ export default function QuraPodPage() {
               description: pod.seo.description,
               url: `${baseUrl}/qura/pod`,
               image: [
-                `${baseUrl}/images/generated/pod-hero-twilight.jpg`,
-                `${baseUrl}/images/generated/pod-exploded-studio.jpg`,
-                `${baseUrl}/images/generated/pod-interior-studio.jpg`,
+                `${baseUrl}/images/generated/pod-hero-twilight.webp`,
+                `${baseUrl}/images/generated/pod-exploded-studio.webp`,
+                `${baseUrl}/images/generated/pod-interior-studio.webp`,
               ],
               brand: { '@type': 'Brand', name: 'QurA-I' },
               manufacturer: { '@id': getOrganizationId() },

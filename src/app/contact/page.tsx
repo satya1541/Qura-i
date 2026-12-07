@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: pages.contact.seo.title,
     description: pages.contact.seo.description,
     path: '/contact',
-    ogImage: '/images/generated/about-engineering-lab.jpg',
+    ogImage: '/images/generated/about-engineering-lab.webp',
     siteName: 'ThynxAI',
   });
 }
@@ -76,7 +76,7 @@ export default async function ContactPage({
       />
       <EditorialHero
         variant="dark"
-        visualSrc="/images/generated/about-engineering-lab.jpg"
+        visualSrc="/images/generated/about-engineering-lab.webp"
         visualAlt="ThynxAI hardware and embedded systems prototyping laboratory bench at blue-hour lighting"
         eyebrow={contact.eyebrow}
         heading={contact.heading}

@@ -13,7 +13,7 @@
     },
     "conceptCaption": "Concept assembly film — QurA-Pod modular sub-centre deployment",
     "videoSrc": "https://x102zam.s3.ap-south-2.amazonaws.com/hero.mp4",
-    "posterSrc": "/posters/home-hero.jpg",
+    "posterSrc": "/posters/home-hero.webp",
     "posterAlt": "Assembled modular QurA-I clinical container pod with rooftop solar panels, satellite dish, and illuminated exam bay",
     "backdropWordmark": "THYNX AI"
   },
@@ -31,22 +31,22 @@
     "eyebrow": "Product portfolio",
     "heading": "QurA-I — Healthcare Intelligence Platform",
     "description": "One healthcare intelligence platform uniting modular physical sub-centre infrastructure and an integration-ready clinical software layer.",
-    "quraLogoLightSrc": "/images/logos/qura-blue.png",
-    "quraLogoDarkSrc": "/images/logos/qura-white.png",
+    "quraLogoLightSrc": "/images/logos/qura-blue.webp",
+    "quraLogoDarkSrc": "/images/logos/qura-white.webp",
     "quraLogoAlt": "QurA-I — Engineering Intelligent Solutions official logo",
     "exploreParentLabel": "Explore QurA-I",
     "podVisuals": {
-      "exteriorSrc": "/images/generated/pod-hero-twilight.jpg",
+      "exteriorSrc": "/images/generated/pod-hero-twilight.webp",
       "exteriorAlt": "Architectural concept render of the modular blue and white QurA-Pod container healthcare unit at dusk",
-      "interiorSrc": "/images/generated/pod-interior-studio.jpg",
+      "interiorSrc": "/images/generated/pod-interior-studio.webp",
       "interiorAlt": "Architectural interior view of modular consultation desk, clinical exam bed, monitor cart, and diagnostics bench",
-      "explodedSrc": "/images/generated/pod-exploded-studio.jpg",
+      "explodedSrc": "/images/generated/pod-exploded-studio.webp",
       "explodedAlt": "Exploded architectural studio view separating solar array, roof deck, glass doors, power bay, and clinical interior"
     },
     "connectVisuals": {
-      "primaryUiSrc": "/images/product/qura-monitor-ui.png",
+      "primaryUiSrc": "/images/product/qura-monitor-ui.webp",
       "primaryUiAlt": "QurA-I live patient monitor and ECG telemetry consultation interface",
-      "secondaryUiSrc": "/images/product/qura-dashboard-ui.png",
+      "secondaryUiSrc": "/images/product/qura-dashboard-ui.webp",
       "secondaryUiAlt": "QurA-I multi-patient ward monitoring and risk trend dashboard"
     }
   },
@@ -55,7 +55,7 @@
     "heading": "From Concept to Prototype to Product",
     "description": "Your engineering partner for IoT, AIoT, embedded systems and next-generation hardware product development.",
     "divisionBadge": "Engineering division of Thynx AI Private Limited",
-    "visualSrc": "/images/generated/labs-edge-pcb.jpg",
+    "visualSrc": "/images/generated/labs-edge-pcb.webp",
     "visualAlt": "Unbranded matte white and cyan edge compute unit mounted on a dark multilayer PCB board",
     "cta": {
       "label": "Discuss your project",

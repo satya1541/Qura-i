@@ -16,8 +16,8 @@
     "heading": "Intelligence layered onto the software providers already run",
     "description": "QurA-Connect operates strictly as a modular integration and clinical intelligence layer. Rather than forcing hospitals or clinics to rip-and-replace existing systems, it connects alongside current workflows via structured APIs and browser consoles.",
     "screens": [
-      { "src": "/images/product/qura-monitor-ui.png", "alt": "QurA-Connect real-time patient waveform and doctor call console", "caption": "Live clinical monitoring & specialist call view" },
-      { "src": "/images/product/qura-dashboard-ui.png", "alt": "QurA-Connect ward triage and patient risk score trend interface", "caption": "Multi-patient ward monitoring & risk trend view" }
+      { "src": "/images/product/qura-monitor-ui.webp", "alt": "QurA-Connect real-time patient waveform and doctor call console", "caption": "Live clinical monitoring & specialist call view" },
+      { "src": "/images/product/qura-dashboard-ui.webp", "alt": "QurA-Connect ward triage and patient risk score trend interface", "caption": "Multi-patient ward monitoring & risk trend view" }
     ]
   },
   "providerIntegration": {

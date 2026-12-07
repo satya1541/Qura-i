@@ -84,7 +84,7 @@ export default function TeamPage() {
         ctaLabel={team.ctaLabel}
         logo={
           <Image
-            src="/images/logos/qura-blue.png"
+            src="/images/logos/qura-blue.webp"
             alt="QurA-I — Engineering Intelligent Solutions"
             width={140}
             height={41}

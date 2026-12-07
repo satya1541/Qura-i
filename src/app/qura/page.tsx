@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: data.seo.title,
     description: data.seo.description,
     path: '/qura',
-    ogImage: '/images/generated/qura-platform-hero.jpg',
+    ogImage: '/images/generated/qura-platform-hero.webp',
     siteName: 'QurA-I',
   });
 }
@@ -61,9 +61,9 @@ export default function QuraParentPage() {
               description: data.seo.description,
               url: `${baseUrl}/qura`,
               image: [
-                `${baseUrl}/images/generated/qura-platform-hero.jpg`,
-                `${baseUrl}/images/generated/pod-hero-twilight.jpg`,
-                `${baseUrl}/images/product/qura-monitor-ui.png`,
+                `${baseUrl}/images/generated/qura-platform-hero.webp`,
+                `${baseUrl}/images/generated/pod-hero-twilight.webp`,
+                `${baseUrl}/images/product/qura-monitor-ui.webp`,
               ],
               brand: { '@type': 'Brand', name: 'QurA-I' },
               manufacturer: { '@id': getOrganizationId() },
@@ -79,12 +79,12 @@ export default function QuraParentPage() {
       {/* 1. Hero and product introduction */}
       <EditorialHero
         variant="dark"
-        visualSrc="/images/generated/qura-platform-hero.jpg"
+        visualSrc="/images/generated/qura-platform-hero.webp"
         visualAlt="QurA-I modular healthcare pod, edge telemetry box, and bedside clinical vital display"
         topSlot={
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Image
-              src="/images/logos/qura-white.png"
+              src="/images/logos/qura-white.webp"
               alt="QurA-I — Engineering Intelligent Solutions official logo"
               width={210}
               height={58}

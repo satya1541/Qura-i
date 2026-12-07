@@ -96,7 +96,7 @@
         {
           "name": "Startup India",
           "subtitle": "DPIIT · Government of India",
-          "logoSrc": "/supported by/startup india.png",
+          "logoSrc": "/supported by/startup india.webp",
           "logoAlt": "Startup India (DPIIT, Government of India) official logo",
           "width": 414,
           "height": 93
@@ -104,7 +104,7 @@
         {
           "name": "Startup Odisha",
           "subtitle": "Government of Odisha",
-          "logoSrc": "/supported by/startup odisha.png",
+          "logoSrc": "/supported by/startup odisha.webp",
           "logoAlt": "Startup Odisha official logo",
           "width": 903,
           "height": 302
@@ -112,7 +112,7 @@
         {
           "name": "STPI",
           "subtitle": "Software Technology Parks of India",
-          "logoSrc": "/supported by/stpi.png",
+          "logoSrc": "/supported by/stpi.webp",
           "logoAlt": "STPI (Software Technology Parks of India) official logo",
           "width": 460,
           "height": 255
@@ -120,7 +120,7 @@
         {
           "name": "MSME / Udyam",
           "subtitle": "Ministry of MSME · Government of India",
-          "logoSrc": "/supported by/msme-udyam-registration-Photoroom.png",
+          "logoSrc": "/supported by/msme-udyam-registration-Photoroom.webp",
           "logoAlt": "Ministry of MSME (Micro, Small & Medium Enterprises) Udyam Registration official emblem",
           "width": 1080,
           "height": 864

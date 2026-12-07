@@ -114,7 +114,7 @@ export default function HomePage() {
               about: { '@id': getOrganizationId() },
               primaryImageOfPage: {
                 '@type': 'ImageObject',
-                url: `${baseUrl}/images/generated/pod-hero-twilight.jpg`,
+                url: `${baseUrl}/images/generated/pod-hero-twilight.webp`,
                 width: 1376,
                 height: 768,
               },

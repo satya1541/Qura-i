@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     title: service.seo.title,
     description: service.seo.description,
     path: `/labs/${service.slug}`,
-    ogImage: '/images/generated/labs-edge-pcb.jpg',
+    ogImage: '/images/generated/labs-edge-pcb.webp',
     siteName: 'Thynx Labs',
   });
 }
@@ -78,7 +78,7 @@ export default async function LabsServiceDetailPage({ params }: ServicePageProps
               serviceType: service.title,
               description: service.overview ?? service.description,
               url: `${baseUrl}/labs/${service.slug}`,
-              image: `${baseUrl}/images/generated/labs-edge-pcb.jpg`,
+              image: `${baseUrl}/images/generated/labs-edge-pcb.webp`,
               provider: { '@id': getOrganizationId() },
               brand: { '@type': 'Brand', name: 'Thynx Labs' },
               hasOfferCatalog: {
@@ -99,7 +99,7 @@ export default async function LabsServiceDetailPage({ params }: ServicePageProps
 
       <EditorialHero
         variant="dark"
-        visualSrc="/images/generated/labs-edge-pcb.jpg"
+        visualSrc="/images/generated/labs-edge-pcb.webp"
         visualAlt="Matte white and cyan ThynxAI edge compute enclosure over multilayer PCB traces"
         topSlot={
           <Link

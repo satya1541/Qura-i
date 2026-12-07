@@ -85,5 +85,33 @@
       "description": "Plug-and-play monitor-based clinical SaaS powering QurA-Pod and healthcare providers without mandatory EHR/HIS/LIS systems."
     },
     "status": "published"
+  },
+  {
+    "name": "QurA-I Move",
+    "slug": "qura-move",
+    "href": "/qura/move",
+    "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
+    "tagline": "Primary Healthcare. Engineered to Move.",
+    "heroHeadline": "Primary Healthcare. Engineered to Move.",
+    "summary": "A self-contained mobile healthcare van uniting an onboard clinical examination cabin, diagnostic lab bench, multiparameter vital telemetry, and QurA-Connect teleconsultation.",
+    "features": [
+      "Mobile clinical examination cabin with solid-surface sanitization sink and padded exam couch",
+      "Integrated multiparameter ECG/SpO2 monitor, POCT diagnostics bench, and medical refrigeration",
+      "Runs QurA-Connect monitor SaaS natively for live remote specialist teleconsultation"
+    ],
+    "specifications": [
+      { "label": "Clinical Workflow", "value": "Runs QurA-Connect SaaS directly (₹5,000/mo ref. per unit; excl. GST)" },
+      { "label": "Vehicle Chassis & Power", "value": "Custom-configured per fleet brief and deployment specification" }
+    ],
+    "applications": [
+      "Rural medical outreach camps",
+      "District primary care screening routes"
+    ],
+    "documents": [],
+    "seo": {
+      "title": "QurA-I Move | Mobile Clinical Van & Last-Mile Outreach — ThynxAI",
+      "description": "Mobile clinical outreach van combining onboard examination bay, bedside vital telemetry, POCT diagnostics, and QurA-Connect teleconsultation."
+    },
+    "status": "published"
   }
 ]

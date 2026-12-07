@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '', contentFile: 'home.json', include: true, priority: 1.0, changeFrequency: 'weekly' },
     { route: '/qura', contentFile: 'qura-parent.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
     { route: '/qura/pod', contentFile: 'qura-pod.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
+    { route: '/qura/move', contentFile: 'qura-move.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
     { route: '/qura/connect', contentFile: 'qura-connect.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
     { route: '/concept', contentFile: 'concept.json', include: true, priority: 0.9, changeFrequency: 'weekly' },
     { route: '/labs', contentFile: 'services.json', include: true, priority: 0.9, changeFrequency: 'weekly' },

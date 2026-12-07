@@ -140,7 +140,7 @@ export const HomeContentSchema = z.object({
 
 export const ProductSchema = z.object({
   name: z.string(),
-  slug: z.enum(['qura', 'qura-pod', 'qura-connect']),
+  slug: z.enum(['qura', 'qura-pod', 'qura-move', 'qura-connect']),
   href: z.string(),
   parentAssociation: z.string(),
   tagline: z.string(),
@@ -330,6 +330,58 @@ export const QuraPodPageSchema = z.object({
     heading: z.string(),
     description: z.string(),
     privacyNote: z.string(),
+  }),
+});
+
+export const QuraMovePageSchema = z.object({
+  seo: z.object({ title: z.string(), description: z.string() }),
+  parentAssociation: z.string(),
+  hero: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    primaryCta: LinkSchema,
+    secondaryCta: LinkSchema,
+  }),
+  scrollExperience: z.object({
+    videoSrc: z.string(),
+    posterSrc: z.string(),
+    posterAlt: z.string(),
+    caption: z.string(),
+    chapters: z.array(
+      z.object({
+        id: z.string(),
+        step: z.string(),
+        eyebrow: z.string(),
+        title: z.string(),
+        summary: z.string(),
+        startProgress: z.number(),
+        endProgress: z.number(),
+        posterSrc: z.string(),
+        posterAlt: z.string(),
+      }),
+    ),
+  }),
+  clinicalZones: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
+    zones: z.array(z.object({ zone: z.string(), title: z.string(), detail: z.string() })),
+  }),
+  deploymentScenarios: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    items: z.array(z.object({ title: z.string(), detail: z.string() })),
+  }),
+  specifications: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    rows: z.array(z.object({ parameter: z.string(), value: z.string() })),
+  }),
+  enquiry: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    description: z.string(),
   }),
 });
 
@@ -633,6 +685,7 @@ export type ProductContent = z.infer<typeof ProductSchema>;
 export type ServiceContent = z.infer<typeof ServiceSchema>;
 export type RecognitionContent = z.infer<typeof RecognitionSchema>;
 export type QuraPodContent = z.infer<typeof QuraPodPageSchema>;
+export type QuraMoveContent = z.infer<typeof QuraMovePageSchema>;
 export type InsightPost = z.infer<typeof PostFrontmatterSchema> & {
   slug: string;
   body: string;
@@ -658,6 +711,10 @@ export function getProductsContent(): ProductContent[] {
 
 export function getQuraPodContent(): QuraPodContent {
   return readJsonFile('qura-pod.json', QuraPodPageSchema);
+}
+
+export function getQuraMoveContent(): QuraMoveContent {
+  return readJsonFile('qura-move.json', QuraMovePageSchema);
 }
 
 export function getQuraParentContent(): QuraParentContent {

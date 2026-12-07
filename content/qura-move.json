@@ -1,0 +1,126 @@
+{
+  "seo": {
+    "title": "QurA-I Move | Mobile Clinical Van & Last-Mile Outreach — ThynxAI",
+    "description": "QurA-I Move brings modular primary diagnostics, multiparameter vital monitoring, and live QurA-Connect specialist teleconsultation inside a mobile healthcare van."
+  },
+  "parentAssociation": "Part of the QurA-I Healthcare Intelligence Platform",
+  "hero": {
+    "eyebrow": "QurA-I Move · Mobile Clinical Outreach Unit",
+    "heading": "Primary Healthcare. Engineered to Move.",
+    "description": "A self-contained mobile clinical van uniting an examination cabin, diagnostic lab bench, multiparameter vital telemetry, and QurA-Connect specialist teleconsultation.",
+    "primaryCta": { "label": "Request mobile deployment brief", "href": "#move-enquiry" },
+    "secondaryCta": { "label": "Inspect clinical zones", "href": "#clinical-zones" }
+  },
+  "scrollExperience": {
+    "videoSrc": "https://x102zam.s3.ap-south-2.amazonaws.com/MERGE+-+Videobolt.net.mp4",
+    "posterSrc": "/posters/qura-move-1.webp",
+    "posterAlt": "QurA-I Move mobile healthcare van parked on a rural tree-lined road with illuminated awning LEDs",
+    "caption": "Continuous mobile unit walkthrough: rural arrival -> cabin entry -> diagnostics bench -> teleconsultation console.",
+    "chapters": [
+      {
+        "id": "arrival",
+        "step": "01",
+        "eyebrow": "Rural Outreach Arrival",
+        "title": "Self-contained clinical bay ready at any village or camp stop",
+        "summary": "Compact commercial utility van livery with perimeter awning lighting, insulated fiberglass clinical body, and fold-out non-slip cabin steps built for rapid setup along district roads.",
+        "startProgress": 0,
+        "endProgress": 0.31,
+        "posterSrc": "/posters/qura-move-1.webp",
+        "posterAlt": "Exterior three-quarter view of the QurA-I Move mobile healthcare van on a tree-lined rural road"
+      },
+      {
+        "id": "threshold",
+        "step": "02",
+        "eyebrow": "Walk-In Clinical Cabin",
+        "title": "Step directly into a sanitized primary examination corridor",
+        "summary": "Separate climate-controlled examination bay with padded exam couch, medical-grade solid-surface sink counter, overhead pharmaceutical storage, and clean non-slip flooring.",
+        "startProgress": 0.31,
+        "endProgress": 0.62,
+        "posterSrc": "/posters/qura-move-2.webp",
+        "posterAlt": "Open cabin entry stepping inside the QurA-I Move examination bay with sink and clinical partition"
+      },
+      {
+        "id": "diagnostics",
+        "step": "03",
+        "eyebrow": "Bedside Vitals & Lab Bench",
+        "title": "Integrated multiparameter vital monitoring and point-of-care diagnostics",
+        "summary": "Wall-mounted ECG and SpO2 vital signs monitor beside dedicated benchtop blood analyzers, POCT instruments, illuminated pharmacy lockers, and cold-chain storage.",
+        "startProgress": 0.62,
+        "endProgress": 0.85,
+        "posterSrc": "/posters/qura-move-3.webp",
+        "posterAlt": "Interior corridor of QurA-I Move showing live multiparameter ECG monitor and benchtop diagnostic equipment"
+      },
+      {
+        "id": "teleconsult",
+        "step": "04",
+        "eyebrow": "Connected Care Delivery",
+        "title": "Live QurA-Connect teleconsultation right from the vehicle bulkhead",
+        "summary": "Widescreen clinical workstation powered by QurA-Connect streams live patient vitals and HD specialist video calls without depending on third-party EHR, HIS, or LIS systems.",
+        "startProgress": 0.85,
+        "endProgress": 1.0,
+        "posterSrc": "/posters/qura-move-4.webp",
+        "posterAlt": "Rear bulkhead display inside QurA-I Move running the QurA-I clinical teleconsultation interface"
+      }
+    ]
+  },
+  "clinicalZones": {
+    "eyebrow": "02 · Onboard facility zones",
+    "heading": "Configured like a stationary sub-centre, engineered for mobility",
+    "description": "Every cabin subsystem is arranged around an uncluttered single-aisle workflow from physical triage to diagnostic testing and specialist sign-off.",
+    "zones": [
+      {
+        "zone": "01 · Exterior Ingress & Utilities",
+        "title": "Insulated box body & awning step",
+        "detail": "Fold-out non-slip entry steps, under-awning LED task illumination, rooftop climate AC pod, and locked exterior utility compartments."
+      },
+      {
+        "zone": "02 · Examination & Sanitization",
+        "title": "Padded clinical couch & wash station",
+        "detail": "Adjustable examination couch with privacy separation opposite a solid-surface stainless sink, dispensers, and sealed medical cabinetry."
+      },
+      {
+        "zone": "03 · Telemetry & Diagnostics Bench",
+        "title": "Multiparameter monitor & POCT array",
+        "detail": "Articulated ECG/SpO2 vital monitor paired with benchtop blood analyzers, reagent cabinetry, and under-counter cold storage."
+      },
+      {
+        "zone": "04 · Bulkhead Teleconsultation Hub",
+        "title": "Monitor-based QurA-Connect station",
+        "detail": "Dedicated rear display running QurA-Connect SaaS directly for live remote physician consultations and digital prescription handover."
+      }
+    ]
+  },
+  "deploymentScenarios": {
+    "eyebrow": "03 · Outreach & fleet integration",
+    "heading": "Built to extend QurA-Pod hubs into mobile screening routes",
+    "items": [
+      {
+        "title": "Rural screening & vaccination camps",
+        "detail": "Rotate clinical outreach across weekly village haats, panchayats, and scattered hamlets without permanent civil works."
+      },
+      {
+        "title": "Mobile companion to stationary QurA-Pod hubs",
+        "detail": "Synchronizes structured visit summaries and telemetry records onto the shared QurA-Connect fleet console alongside 20 ft × 10 ft QurA-Pod sub-centres."
+      },
+      {
+        "title": "Occupational & campus outreach fleets",
+        "detail": "Customisable onboard equipment slots and power configurations tailored to industrial sites, mines, and multi-campus health drives."
+      }
+    ]
+  },
+  "specifications": {
+    "eyebrow": "04 · Engineering & commercial alignment",
+    "heading": "Vehicle & platform specification overview",
+    "rows": [
+      { "parameter": "Platform integration", "value": "Runs QurA-Connect monitor SaaS natively (₹5,000/mo ref. per unit; excl. GST)" },
+      { "parameter": "Clinical suite coverage", "value": "Exam bay, vital signs monitor, POCT diagnostics bench, micro-pharmacy lockers, teleconsultation screen" },
+      { "parameter": "Chassis, HVAC & power autonomy", "value": "Custom-configured per fleet brief and local road-transport specification" },
+      { "parameter": "Regulatory & road homologation", "value": "Subject to target vehicle chassis & clinical programme approval" }
+    ]
+  },
+  "enquiry": {
+    "eyebrow": "05 · Request a fleet consultation",
+    "heading": "Deploy QurA-I Move for mobile healthcare outreach",
+    "description": "Share your district coverage goals, diagnostic requirements, and target fleet count with our engineering team."
+  }
+}

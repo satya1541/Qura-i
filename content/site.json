@@ -30,6 +30,11 @@
           "summary": "Modular container-based healthcare infrastructure"
         },
         {
+          "label": "QurA-I Move",
+          "href": "/qura/move",
+          "summary": "Mobile clinical van bringing care to the last mile"
+        },
+        {
           "label": "QurA-Connect",
           "href": "/qura/connect",
           "summary": "Healthcare SaaS and integration ecosystem"
@@ -50,6 +55,7 @@
     "productLinks": [
       { "label": "QurA-I Platform", "href": "/qura" },
       { "label": "QurA-Pod Infrastructure", "href": "/qura/pod" },
+      { "label": "QurA-I Move Mobile Clinic", "href": "/qura/move" },
       { "label": "QurA-Connect SaaS", "href": "/qura/connect" },
       { "label": "3D Use Cases Concept", "href": "/concept" }
     ],

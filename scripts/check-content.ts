@@ -9,6 +9,7 @@ import {
   getProductsContent,
   getPromoContent,
   getQuraConnectContent,
+  getQuraMoveContent,
   getQuraParentContent,
   getQuraPodContent,
   getRecognitionsContent,
@@ -36,6 +37,7 @@ function main() {
   const products = getProductsContent();
   const concept = getConceptContent();
   const quraPod = getQuraPodContent();
+  const quraMove = getQuraMoveContent();
   const quraParent = getQuraParentContent();
   const quraConnect = getQuraConnectContent();
   const services = getServicesContent();
@@ -52,8 +54,11 @@ function main() {
   if (services.length !== 12) {
     throw new Error(`Expected 12 Thynx Labs service categories, found ${services.length}`);
   }
-  if (products.some((p) => !['qura', 'qura-pod', 'qura-connect'].includes(p.slug))) {
-    throw new Error('Unexpected product found outside QurA-I, QurA-Pod, QurA-Connect.');
+  if (products.some((p) => !['qura', 'qura-pod', 'qura-move', 'qura-connect'].includes(p.slug))) {
+    throw new Error('Unexpected product found outside QurA-I, QurA-Pod, QurA-I Move, QurA-Connect.');
+  }
+  if (quraMove.scrollExperience.chapters.length < 3) {
+    throw new Error('Expected at least 3 scroll chapters for QurA-I Move.');
   }
 
   const filesToScan = [

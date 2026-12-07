@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Activity, Cpu, Layers } from 'lucide-react';
+import { Activity, Cpu, Layers, Truck } from 'lucide-react';
 
 interface ProductSubItem {
   label: string;
@@ -18,6 +18,7 @@ interface ProductsSubDockProps {
 function renderProductIcon(href: string, active: boolean) {
   const iconClass = `h-4 w-4 ${active ? 'text-pod-accent-text' : 'text-pod-accent'}`;
   if (href === '/qura/pod') return <Cpu strokeWidth={1.6} className={iconClass} aria-hidden="true" />;
+  if (href === '/qura/move') return <Truck strokeWidth={1.6} className={iconClass} aria-hidden="true" />;
   if (href === '/qura/connect') {
     return <Activity strokeWidth={1.6} className={iconClass} aria-hidden="true" />;
   }
@@ -33,9 +34,9 @@ export function ProductsSubDock({ items, pathname, onClose }: ProductsSubDockPro
     <div
       role="menu"
       aria-label="QurA-I product suite"
-      className="thynx-drop-enter absolute left-1/2 top-full z-50 w-[min(560px,calc(100vw-2rem))] -translate-x-1/2 pt-2"
+      className="thynx-drop-enter absolute left-1/2 top-full z-50 w-[min(700px,calc(100vw-2rem))] -translate-x-1/2 pt-2"
     >
-      <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-white/15 bg-navy/75 p-1.5 shadow-[0_14px_34px_rgba(7,16,36,0.45)] backdrop-blur-md">
+      <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/15 bg-navy/75 p-1.5 shadow-[0_14px_34px_rgba(7,16,36,0.45)] backdrop-blur-md sm:grid-cols-4">
         {items.map((child) => {
           const active = pathname === child.href;
           return (

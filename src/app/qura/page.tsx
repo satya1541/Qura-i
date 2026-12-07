@@ -70,6 +70,7 @@ export default function QuraParentPage() {
               category: 'Healthcare Infrastructure & Clinical Technology Platform',
               isRelatedTo: [
                 { '@id': `${baseUrl}/qura/pod#product` },
+                { '@id': `${baseUrl}/qura/move#product` },
                 { '@id': `${baseUrl}/qura/connect#software` },
               ],
             },
@@ -191,13 +192,19 @@ export default function QuraParentPage() {
               {data.podIntro.heading}
             </h2>
             <p className="mt-3 text-base text-muted-dark">{data.podIntro.summary}</p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href={data.podIntro.cta.href}
                 className="inline-flex h-11 items-center gap-2 rounded-lg bg-offwhite px-5 font-heading text-sm font-medium text-navy hover:bg-white"
               >
                 <span>{data.podIntro.cta.label}</span>
                 <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/qura/move"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/15 bg-navy-elevated/50 px-5 font-heading text-sm font-medium text-white transition-colors duration-150 hover:border-pod-accent"
+              >
+                <span>Explore QurA-I Move</span>
               </Link>
             </div>
           </div>

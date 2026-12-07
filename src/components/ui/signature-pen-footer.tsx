@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { TOKENS } from '@/styles/tokens';
 
 /**
@@ -514,6 +515,7 @@ export default function SignaturePenFooter({
   onSigned,
   className = '',
 }: SignaturePenFooterProps) {
+  const pathname = usePathname();
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const layout = React.useMemo(() => layoutWord(word), [word]);
   const plan = React.useMemo(() => planTimeline(layout.strokes, layout.box, duration), [layout, duration]);
@@ -631,6 +633,38 @@ export default function SignaturePenFooter({
     let revealFired = false;
     let vx = 0;
 
+    const resetToWaiting = (fromCallback: boolean) => {
+      doneFired = false;
+      revealFired = false;
+      s.mode = 'wait';
+      s.x = plan.start[0];
+      s.y = plan.start[1];
+      s.lift = 4;
+      s.angle = ANGLE;
+      vx = 0;
+      setInk(strokes.map(() => 0));
+      paint();
+      if (scribRef.current) {
+        while (scribRef.current.firstChild) {
+          scribRef.current.removeChild(scribRef.current.firstChild);
+        }
+      }
+      const clearUi = () => {
+        setRevealed(false);
+        setSigned(false);
+        setLive(false);
+      };
+      if (fromCallback) {
+        clearUi();
+      } else {
+        requestAnimationFrame(() => {
+          if (s.mode === 'wait') clearUi();
+        });
+      }
+    };
+
+    resetToWaiting(false);
+
     const finish = () => {
       if (doneFired) return;
       doneFired = true;
@@ -701,12 +735,17 @@ export default function SignaturePenFooter({
     } else {
       io = new IntersectionObserver(
         (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
+          const entry = entries[entries.length - 1];
+          if (!entry) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
             begin();
-            io?.disconnect();
+          } else if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+            if (s.mode !== 'wait') {
+              resetToWaiting(true);
+            }
           }
         },
-        { threshold: 0.25 },
+        { threshold: [0, 0.25] },
       );
       io.observe(stageRef.current ?? root);
     }
@@ -717,7 +756,7 @@ export default function SignaturePenFooter({
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [plan, strokes, trigger, interactive, run, word, paint, setInk]);
+  }, [plan, strokes, trigger, interactive, run, word, pathname, paint, setInk]);
 
   React.useEffect(() => {
     const stage = stageRef.current;

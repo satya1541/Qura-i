@@ -18,12 +18,12 @@
     "backdropWordmark": "THYNX AI"
   },
   "recognitionSection": {
-    "eyebrow": "Institutional recognition",
-    "heading": "Registrations and ecosystem affiliations",
-    "description": "Confirmed startup and institutional associations applying to Thynx AI Private Limited; registration numbers are withheld from public display per company policy.",
+    "eyebrow": "Accreditations & recognition",
+    "heading": "Certifications and ecosystem affiliations",
+    "description": "Accredited ISO/IEC 42001, ISO/IEC 27001, ISO 9001, ISO 56001, CMMI Level 3, and independent HIPAA compliance assessment records alongside Startup India, Startup Odisha, STPI, and MSME associations.",
     "placeholderNotice": "Registration numbers withheld from public display per company policy.",
     "cta": {
-      "label": "Recognition registry",
+      "label": "View certificates & registry",
       "href": "/recognition"
     }
   },

@@ -210,6 +210,9 @@ export const RecognitionSchema = z.object({
   verificationStatus: z.enum(['Pending', 'Verified', 'Expired', 'Under Renewal', 'Not Approved']),
   publicDisplay: z.boolean(),
   notes: z.string().optional(),
+  scope: z.string().optional(),
+  imageSrc: z.string().optional(),
+  imageAlt: z.string().optional(),
 });
 
 export const PostFrontmatterSchema = z.object({

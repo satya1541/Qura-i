@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { SiteContent } from '@/lib/content';
 import { TOKENS } from '@/styles/tokens';
 import { CookieSettingsTrigger } from './CookieSettingsTrigger';
+import { CertificationMarquee } from './CertificationMarquee';
 import SignaturePenFooter from './signature-pen-footer';
 
 interface SiteFooterProps {
@@ -70,6 +71,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
       brand={site.company.legalName}
       legal={site.company.copyright}
       extraMeta={<CookieSettingsTrigger />}
+      extraBand={<CertificationMarquee variant="footer" />}
       theme="dark"
       inkFrom={TOKENS.colors.podLedCyan}
       inkTo={TOKENS.colors.electric}

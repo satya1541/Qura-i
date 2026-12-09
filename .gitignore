@@ -26,6 +26,7 @@ Thumbs.db
 
 # Local source media, raw assets, and owner documents (do not commit to Git)
 QurA-I/
+qura Certificates/
 *.mp4
 *.mov
 *.docx

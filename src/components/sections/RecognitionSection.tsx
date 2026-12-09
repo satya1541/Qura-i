@@ -66,13 +66,17 @@ export function RecognitionSection({
                 <div
                   className={`text-xs text-muted-light ${
                     item.verificationStatus === 'Verified'
-                      ? 'sm:col-span-7 sm:text-right'
+                      ? 'sm:col-span-4'
                       : 'sm:col-span-3'
                   }`}
                 >
                   {item.issuer}
                 </div>
-                {item.verificationStatus !== 'Verified' && (
+                {item.verificationStatus === 'Verified' ? (
+                  <div className="font-mono text-[11px] text-pod-accent-text sm:col-span-3 sm:text-right">
+                    {item.expiryDate ? item.certificateNumber : 'Verified'}
+                  </div>
+                ) : (
                   <div className="sm:col-span-4 sm:text-right">
                     <PlaceholderBadge label={item.certificateNumber} />
                   </div>

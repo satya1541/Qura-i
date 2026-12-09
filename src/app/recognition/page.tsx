@@ -12,6 +12,7 @@ import {
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+import { CertificatesGallery } from '@/components/sections/CertificatesGallery';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
@@ -33,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RecognitionPage() {
   const { recognition } = getPagesContent();
   const verified = getVerifiedRecognitions();
+  const verifiedCertificates = verified.filter((item) => Boolean(item.imageSrc));
   const baseUrl = getSiteBaseUrl();
 
   return (
@@ -68,9 +70,35 @@ export default function RecognitionPage() {
       />
 
       <section
+        id="certificates"
+        aria-labelledby="certificates-heading"
+        className="border-b border-charcoal/[0.08] py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-electric">
+              Accreditations &amp; Certifications
+            </p>
+            <h2
+              id="certificates-heading"
+              className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
+            >
+              Accredited quality, AI governance, security &amp; compliance records
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+              Independently assessed management system certifications and compliance attestations held
+              by Thynx AI Private Limited. Click any certificate to inspect the full document.
+            </p>
+          </div>
+
+          <CertificatesGallery certificates={verifiedCertificates} />
+        </div>
+      </section>
+
+      <section
         id="supported-by"
         aria-labelledby="supported-by-heading"
-        className="border-b border-charcoal/[0.08] py-16 sm:py-20"
+        className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
@@ -154,7 +182,10 @@ export default function RecognitionPage() {
                   <div className="font-heading text-base font-medium text-charcoal sm:col-span-5">
                     {item.name}
                   </div>
-                  <div className="text-sm text-muted-light sm:col-span-7 sm:text-right">
+                  <div className="font-mono text-xs text-muted-light sm:col-span-3">
+                    {item.expiryDate ? `${item.certificateNumber} · ${item.issueDate}` : 'ID withheld'}
+                  </div>
+                  <div className="text-sm text-muted-light sm:col-span-4 sm:text-right">
                     {item.issuer}
                   </div>
                 </div>

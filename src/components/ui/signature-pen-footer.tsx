@@ -399,6 +399,7 @@ export type SignaturePenFooterProps = {
   foreground?: string;
   fontSans?: string;
   extraMeta?: React.ReactNode;
+  extraBand?: React.ReactNode;
   onSigned?: () => void;
   className?: string;
 };
@@ -497,6 +498,7 @@ export default function SignaturePenFooter({
   foreground,
   fontSans = TOKENS.fonts.body,
   extraMeta,
+  extraBand,
   onSigned,
   className = '',
 }: SignaturePenFooterProps) {
@@ -1195,6 +1197,9 @@ export default function SignaturePenFooter({
           </div>
         </div>
       </div>
+
+      {/* Optional Accreditations & Certifications Horizontal Band */}
+      {extraBand}
 
       {/* Quiet Bottom Legal & Status Bar */}
       <div className="mx-auto max-w-7xl border-t border-white/[0.08] px-4 py-6 sm:px-6 lg:px-8">

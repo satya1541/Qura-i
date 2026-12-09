@@ -41,6 +41,12 @@ export const TOKENS = {
     podBlueprintGrid: '#1D4682',
     podLedCyan: '#38BDF8',
     podLedAmber: '#F59E0B',
+
+    // Accreditation medallion seal palette
+    certGold: '#D4AF37',
+    certGoldLight: '#F3D678',
+    certEmerald: '#10B981',
+    certOrange: '#EA580C',
   },
   fonts: {
     heading: 'var(--font-sora), system-ui, sans-serif',
@@ -80,6 +86,10 @@ const CSS_VAR_MAP: Array<[string, string]> = [
   ['--token-connect-accent-soft', TOKENS.colors.connectAccentSoft],
   ['--token-danger', TOKENS.colors.danger],
   ['--token-danger-soft', TOKENS.colors.dangerSoft],
+  ['--token-cert-gold', TOKENS.colors.certGold],
+  ['--token-cert-gold-light', TOKENS.colors.certGoldLight],
+  ['--token-cert-emerald', TOKENS.colors.certEmerald],
+  ['--token-cert-orange', TOKENS.colors.certOrange],
   ['--token-ease', TOKENS.motion.easeCss],
   ['--token-ui-ms', `${TOKENS.motion.uiMs}ms`],
   ['--token-reveal-ms', `${TOKENS.motion.revealMs}ms`],

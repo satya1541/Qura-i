@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import {
   getHomeContent,
-  getInsightPosts,
   getPagesContent,
   getProductsContent,
   getRecognitionsContent,
@@ -17,7 +16,6 @@ import { ProductsSection } from '@/components/sections/ProductsSection';
 import { LabsSection } from '@/components/sections/LabsSection';
 import { TechnologySection } from '@/components/sections/TechnologySection';
 import { ImpactSection } from '@/components/sections/ImpactSection';
-import { InsightsSection } from '@/components/sections/InsightsSection';
 import { ClosingCtaSection } from '@/components/sections/ClosingCtaSection';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -35,7 +33,6 @@ export default function HomePage() {
   const services = getServicesContent();
   const allRecognitions = getRecognitionsContent();
   const verifiedRecognitions = getVerifiedRecognitions();
-  const posts = getInsightPosts();
   const baseUrl = getSiteBaseUrl();
   const founder = pages.team.members[0];
 
@@ -132,7 +129,6 @@ export default function HomePage() {
       <LabsSection section={home.labsSection} services={services} />
       <TechnologySection section={home.technologySection} />
       <ImpactSection section={home.impactSection} />
-      <InsightsSection section={home.insightsSection} posts={posts} />
       <ClosingCtaSection section={home.closingSection} />
     </>
   );

@@ -1,6 +1,5 @@
 import {
   Award,
-  BookOpen,
   Box,
   Building2,
   Cpu,
@@ -31,8 +30,6 @@ export function renderNavIcon(href: string, className = 'h-full w-full') {
       return <Users {...iconProps} />;
     case '/recognition':
       return <Award {...iconProps} />;
-    case '/insights':
-      return <BookOpen {...iconProps} />;
     case '/blog':
       return <Newspaper {...iconProps} />;
     case '/contact':

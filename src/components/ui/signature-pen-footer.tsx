@@ -431,22 +431,6 @@ const PEN_CSS =
 const reducedMotion = (): boolean =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-const formatStamp = (word: string): string => {
-  let when = '';
-  try {
-    when = new Intl.DateTimeFormat(undefined, {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(new Date());
-  } catch {
-    when = new Date().toDateString();
-  }
-  return 'Signed ' + when + ' · ID ' + docId(word);
-};
-
 const isHashLink = (href?: string): boolean => !href || href === '#';
 const isInternalRoute = (href?: string): href is string =>
   typeof href === 'string' && href.startsWith('/');
@@ -535,7 +519,6 @@ export default function SignaturePenFooter({
 
   const [signed, setSigned] = React.useState(false);
   const [live, setLive] = React.useState(false);
-  const [stampText, setStampText] = React.useState('');
 
   const sim = React.useRef({
     x: plan.start[0],
@@ -603,7 +586,6 @@ export default function SignaturePenFooter({
       paint();
       const rafInstant = requestAnimationFrame(() => {
         setSigned(true);
-        setStampText(formatStamp(word));
       });
       return () => cancelAnimationFrame(rafInstant);
     }
@@ -649,7 +631,6 @@ export default function SignaturePenFooter({
       if (doneFired) return;
       doneFired = true;
       setSigned(true);
-      setStampText(formatStamp(word));
       onSignedRef.current?.();
     };
 
@@ -832,7 +813,6 @@ export default function SignaturePenFooter({
   }, [live, plan]);
 
   const legalText = legal ?? (brand ? '© 2026 ' + brand : '');
-  const stampShown = stamp ?? stampText;
   const vars = {
     '--spf-ar': String(vb.w / vb.h),
     '--spf-ink-from': inkFrom,
@@ -1206,13 +1186,13 @@ export default function SignaturePenFooter({
         <div className="flex flex-col justify-between gap-4 text-xs text-muted-dark sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {legalText && <span>{legalText}</span>}
-            {stampShown && (
+            {stamp && (
               <span className="spf-stamp font-mono tabular-nums text-muted-dark/80" role="status">
                 <span
                   aria-hidden="true"
                   className="inline-block h-1.5 w-1.5 rounded-full bg-pod-accent"
                 />
-                {stampShown}
+                {stamp}
               </span>
             )}
           </div>

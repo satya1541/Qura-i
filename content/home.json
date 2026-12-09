@@ -138,15 +138,6 @@
       }
     ]
   },
-  "insightsSection": {
-    "eyebrow": "Insights",
-    "heading": "Engineering notes and announcements",
-    "description": "Technical perspectives and company announcements from QurA-I and Thynx Labs.",
-    "cta": {
-      "label": "All insights",
-      "href": "/insights"
-    }
-  },
   "closingSection": {
     "eyebrow": "Start a project",
     "heading": "Have an Idea? Let's Engineer It",

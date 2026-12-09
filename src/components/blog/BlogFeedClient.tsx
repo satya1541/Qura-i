@@ -223,9 +223,6 @@ export function BlogFeedClient({ initialFeed }: BlogFeedClientProps) {
             {feed.status === 'ok' && (
               <span>{`${feed.articles.length} headlines`}</span>
             )}
-            <Link href="/insights" className="font-heading font-medium text-electric hover:text-charcoal">
-              ThynxAI Insights →
-            </Link>
           </div>
         </div>
 
@@ -254,7 +251,7 @@ export function BlogFeedClient({ initialFeed }: BlogFeedClientProps) {
                 : 'Live news feed temporarily unavailable'}
             </h2>
             <p className="mx-auto mt-2 max-w-lg text-sm text-muted-light">
-              {feed.message ?? 'Please retry in a moment or inspect ThynxAI internal engineering notes.'}
+              {feed.message ?? 'Please retry in a moment or inspect Thynx Labs and QurA-I platform pages.'}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <button
@@ -266,10 +263,10 @@ export function BlogFeedClient({ initialFeed }: BlogFeedClientProps) {
                 <span>Retry feed</span>
               </button>
               <Link
-                href="/insights"
+                href="/labs"
                 className="inline-flex h-10 items-center rounded-lg border border-charcoal/15 bg-offwhite px-4 font-heading text-xs font-medium text-charcoal hover:border-electric"
               >
-                View ThynxAI Insights
+                Explore Thynx Labs
               </Link>
             </div>
           </div>

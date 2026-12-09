@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import matter from 'gray-matter';
 import { z } from 'zod';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
@@ -132,12 +131,6 @@ export const HomeContentSchema = z.object({
       }),
     ),
   }),
-  insightsSection: z.object({
-    eyebrow: z.string(),
-    heading: z.string(),
-    description: z.string(),
-    cta: LinkSchema,
-  }),
   closingSection: z.object({
     eyebrow: z.string(),
     heading: z.string(),
@@ -213,18 +206,6 @@ export const RecognitionSchema = z.object({
   scope: z.string().optional(),
   imageSrc: z.string().optional(),
   imageAlt: z.string().optional(),
-});
-
-export const PostFrontmatterSchema = z.object({
-  title: z.string(),
-  author: z.string(),
-  category: z.string(),
-  tags: z.array(z.string()),
-  date: z.string(),
-  summary: z.string(),
-  draft: z.boolean().default(false),
-  seoTitle: z.string(),
-  seoDescription: z.string(),
 });
 
 export const QuraPodPageSchema = z.object({
@@ -592,12 +573,6 @@ export const PagesContentSchema = z.object({
     emptyStateBody: z.string(),
     complianceNote: z.string(),
   }),
-  insights: z.object({
-    seo: z.object({ title: z.string(), description: z.string() }),
-    eyebrow: z.string(),
-    heading: z.string(),
-    description: z.string(),
-  }),
   blog: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
     eyebrow: z.string(),
@@ -702,10 +677,6 @@ export type ServiceContent = z.infer<typeof ServiceSchema>;
 export type RecognitionContent = z.infer<typeof RecognitionSchema>;
 export type QuraPodContent = z.infer<typeof QuraPodPageSchema>;
 export type QuraMoveContent = z.infer<typeof QuraMovePageSchema>;
-export type InsightPost = z.infer<typeof PostFrontmatterSchema> & {
-  slug: string;
-  body: string;
-};
 
 function readJsonFile<T>(relativePath: string, schema: z.ZodType<T>): T {
   const fullPath = path.join(CONTENT_DIR, relativePath);
@@ -773,24 +744,4 @@ export function getVerifiedRecognitions(): RecognitionContent[] {
   return getRecognitionsContent().filter(
     (item) => item.verificationStatus === 'Verified' && item.publicDisplay,
   );
-}
-
-export function getInsightPosts(): InsightPost[] {
-  const insightsDir = path.join(CONTENT_DIR, 'insights');
-  if (!fs.existsSync(insightsDir)) return [];
-
-  const files = fs.readdirSync(insightsDir).filter((file) => file.endsWith('.mdx'));
-  return files
-    .map((file) => {
-      const slug = file.replace(/\.mdx$/, '');
-      const raw = fs.readFileSync(path.join(insightsDir, file), 'utf8');
-      const { data, content } = matter(raw);
-      const parsed = PostFrontmatterSchema.parse(data);
-      return {
-        ...parsed,
-        slug,
-        body: content.trim(),
-      };
-    })
-    .sort((a, b) => b.date.localeCompare(a.date));
 }

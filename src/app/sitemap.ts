@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { MetadataRoute } from 'next';
 import {
-  getInsightPosts,
   getPagesContent,
   getServicesContent,
   getVerifiedRecognitions,
@@ -41,7 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/technology', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
     { route: '/about', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
     { route: '/team', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
-    { route: '/insights', contentFile: 'pages.json', include: true, priority: 0.7, changeFrequency: 'weekly' },
     { route: '/blog', contentFile: 'pages.json', include: true, priority: 0.7, changeFrequency: 'weekly' },
     { route: '/contact', contentFile: 'pages.json', include: true, priority: 0.8, changeFrequency: 'monthly' },
     {
@@ -88,14 +86,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const insightEntries: MetadataRoute.Sitemap = getInsightPosts()
-    .filter((p) => !p.draft)
-    .map((p) => ({
-      url: `${baseUrl}/insights/${p.slug}`,
-      lastModified: new Date(p.date),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    }));
-
-  return [...staticEntries, ...serviceEntries, ...insightEntries];
+  return [...staticEntries, ...serviceEntries];
 }

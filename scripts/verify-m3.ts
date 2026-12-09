@@ -14,7 +14,6 @@ const M3_ROUTES = [
   '/technology',
   '/about',
   '/recognition',
-  '/insights',
   '/contact',
   '/privacy',
   '/terms',

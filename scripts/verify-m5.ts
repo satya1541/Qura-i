@@ -18,8 +18,6 @@ const ALL_ROUTES = [
   '/about',
   '/team',
   '/recognition',
-  '/insights',
-  '/insights/concept-to-production-pcb',
   '/contact',
   '/privacy',
   '/terms',

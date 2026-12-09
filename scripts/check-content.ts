@@ -4,7 +4,6 @@ import {
   getConceptContent,
   getFormsContent,
   getHomeContent,
-  getInsightPosts,
   getPagesContent,
   getProductsContent,
   getPromoContent,
@@ -44,11 +43,10 @@ function main() {
   const promo = getPromoContent();
   const pages = getPagesContent();
   const recognitions = getRecognitionsContent();
-  const posts = getInsightPosts();
   const forms = getFormsContent();
 
   console.log(
-    `Content valid: site (${site.navigation.length} nav), home (${home.technologySection.capabilities.length} tech caps), products (${products.length}), concept (${concept.scrollStages.length} use cases), qura-parent (${quraParent.deploymentModels.models.length} models), qura-pod (${quraPod.scrollStages.length} stages), qura-connect (${quraConnect.apiArchitecture.nodes.length} nodes), services (${services.length}), promo (${promo ? 'active' : 'inactive'}), pages (${Object.keys(pages).length}), recognitions (${recognitions.length}), posts (${posts.length}), forms (${forms.labs.budgetOptions.length} budget options)`,
+    `Content valid: site (${site.navigation.length} nav), home (${home.technologySection.capabilities.length} tech caps), products (${products.length}), concept (${concept.scrollStages.length} use cases), qura-parent (${quraParent.deploymentModels.models.length} models), qura-pod (${quraPod.scrollStages.length} stages), qura-connect (${quraConnect.apiArchitecture.nodes.length} nodes), services (${services.length}), promo (${promo ? 'active' : 'inactive'}), pages (${Object.keys(pages).length}), recognitions (${recognitions.length}), forms (${forms.labs.budgetOptions.length} budget options)`,
   );
 
   if (services.length !== 12) {

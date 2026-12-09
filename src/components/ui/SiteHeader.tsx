@@ -22,7 +22,6 @@ const LIGHT_TOP_PREFIXES = [
   '/contact',
   '/privacy',
   '/terms',
-  '/insights',
 ];
 
 function isLightTopRoute(pathname: string): boolean {

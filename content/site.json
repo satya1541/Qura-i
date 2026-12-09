@@ -47,7 +47,6 @@
     { "label": "About Us", "href": "/about" },
     { "label": "Our Teams", "href": "/team" },
     { "label": "Recognition", "href": "/recognition" },
-    { "label": "Insights", "href": "/insights" },
     { "label": "Blog", "href": "/blog" },
     { "label": "Contact", "href": "/contact" }
   ],
@@ -66,7 +65,6 @@
       { "label": "About Us", "href": "/about" },
       { "label": "Our Teams", "href": "/team" },
       { "label": "Recognition", "href": "/recognition" },
-      { "label": "Insights", "href": "/insights" },
       { "label": "Blog", "href": "/blog" }
     ],
     "socialLinks": [

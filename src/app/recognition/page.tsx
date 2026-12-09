@@ -182,12 +182,20 @@ export default function RecognitionPage() {
                   <div className="font-heading text-base font-medium text-charcoal sm:col-span-5">
                     {item.name}
                   </div>
-                  <div className="font-mono text-xs text-muted-light sm:col-span-3">
-                    {item.expiryDate ? `${item.certificateNumber} · ${item.issueDate}` : 'ID withheld'}
-                  </div>
-                  <div className="text-sm text-muted-light sm:col-span-4 sm:text-right">
-                    {item.issuer}
-                  </div>
+                  {item.expiryDate ? (
+                    <>
+                      <div className="font-mono text-xs text-muted-light sm:col-span-3">
+                        {`${item.certificateNumber} · ${item.issueDate}`}
+                      </div>
+                      <div className="text-sm text-muted-light sm:col-span-4 sm:text-right">
+                        {item.issuer}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="text-sm text-muted-light sm:col-span-7 sm:text-right">
+                      {item.issuer}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

@@ -107,8 +107,8 @@ export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
       data-testid={`cert-marquee-${variant}`}
       className={
         isHero
-          ? 'cert-marquee-wrap relative w-full bg-transparent py-1'
-          : 'cert-marquee-wrap relative w-full border-t border-white/[0.08] py-8'
+          ? 'cert-marquee-wrap relative w-full overflow-hidden bg-transparent py-1'
+          : 'cert-marquee-wrap relative w-full overflow-hidden border-t border-white/[0.08] py-8'
       }
     >
       {!isHero && (
@@ -155,10 +155,10 @@ export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
                     width={160}
                     height={160}
                     loading="eager"
-                    sizes="140px"
+                    sizes="150px"
                     className={
                       isHero
-                        ? 'h-14 w-auto max-w-[116px] object-contain sm:h-16 sm:max-w-[132px]'
+                        ? 'h-14 w-auto max-w-[120px] object-contain sm:h-[68px] lg:h-[74px] sm:max-w-[136px]'
                         : 'h-16 w-auto max-w-[116px] object-contain sm:h-[72px] sm:max-w-[132px]'
                     }
                   />

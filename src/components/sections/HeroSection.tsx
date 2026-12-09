@@ -73,8 +73,8 @@ export function HeroSection({ hero }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Transparent compact badge marquee tucked below CTAs (half-width or less) */}
-        <div className="pointer-events-auto mt-8 w-full max-w-[520px] lg:mt-10">
+        {/* Transparent 50%-width badge marquee aligned beneath left CTAs */}
+        <div className="pointer-events-auto mt-8 w-full max-w-[580px] lg:mt-10 lg:w-1/2 lg:max-w-[600px]">
           <CertificationMarquee variant="hero" />
         </div>
       </div>

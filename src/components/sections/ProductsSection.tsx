@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { HomeContent, ProductContent } from '@/lib/content';
 import { PodVisualShowcase } from './PodVisualShowcase';
-import { RevealBlock } from '@/components/ui/MotionPrimitives';
+import { LedgerItem, MaskedReveal, StaggerGroup } from '@/components/motion/scroll-reveal';
 
 interface ProductsSectionProps {
   section: HomeContent['productsSection'];
@@ -24,10 +24,12 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
   return (
     <section id="products" className="bg-offwhite">
       {/* QurA-I Parent Header Band */}
-      <RevealBlock className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="text-xs font-medium text-electric">{section.eyebrow}</p>
+            <MaskedReveal>
+              <p className="text-xs font-medium text-electric">{section.eyebrow}</p>
+            </MaskedReveal>
             <div className="mt-4">
               <Image
                 src={section.quraLogoLightSrc}
@@ -37,12 +39,16 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
                 className="h-11 w-auto object-contain sm:h-12"
               />
             </div>
-            <h2 className="mt-5 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
-              {section.heading}
-            </h2>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-light">
-              {quraParent?.summary ?? section.description}
-            </p>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-5 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
+                {section.heading}
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-light">
+                {quraParent?.summary ?? section.description}
+              </p>
+            </MaskedReveal>
           </div>
           <div className="lg:col-span-4 lg:text-right">
             <Link
@@ -54,34 +60,40 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
             </Link>
           </div>
         </div>
-      </RevealBlock>
+      </div>
 
       {/* Product 1: QurA-Pod Full-Width Architectural Dark Showcase */}
       {quraPod && (
         <div className="bg-navy py-16 text-white sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-5">
-              <div className="flex items-center gap-3">
-                <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">{quraPod.name}</span>
-                <span className="h-3 w-px bg-white/15" />
-                <span className="text-xs text-muted-dark">{quraPod.parentAssociation}</span>
-              </div>
+              <MaskedReveal>
+                <div className="flex items-center gap-3">
+                  <span className="font-heading text-xs font-medium tracking-wide text-pod-accent">{quraPod.name}</span>
+                  <span className="h-3 w-px bg-white/15" />
+                  <span className="text-xs text-muted-dark">{quraPod.parentAssociation}</span>
+                </div>
+              </MaskedReveal>
 
-              <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-white sm:text-4xl">
-                {quraPod.heroHeadline}
-              </h3>
+              <MaskedReveal delay={0.07}>
+                <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-white sm:text-4xl">
+                  {quraPod.heroHeadline}
+                </h3>
+              </MaskedReveal>
 
-              <p className="mt-4 text-base leading-relaxed text-muted-dark">
-                {quraPod.summary}
-              </p>
+              <MaskedReveal delay={0.14} variant="intro">
+                <p className="mt-4 text-base leading-relaxed text-muted-dark">
+                  {quraPod.summary}
+                </p>
+              </MaskedReveal>
 
-              <ul className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                {quraPod.features.map((feat) => (
-                  <li key={feat} className="py-3 text-sm text-muted-dark">
+              <StaggerGroup as="ul" className="mt-6">
+                {quraPod.features.map((feat, idx) => (
+                  <LedgerItem key={feat} as="li" index={idx} tone="dark" className="py-3 text-sm text-muted-dark">
                     {feat}
-                  </li>
+                  </LedgerItem>
                 ))}
-              </ul>
+              </StaggerGroup>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
                 <Link
@@ -139,27 +151,33 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
             </div>
 
             <div className="order-1 lg:order-2 lg:col-span-5">
-              <div className="flex items-center gap-3">
-                <span className="font-heading text-xs font-medium tracking-wide text-connect-accent">{quraConnect.name}</span>
-                <span className="h-3 w-px bg-charcoal/15" />
-                <span className="text-xs text-muted-light">{quraConnect.parentAssociation}</span>
-              </div>
+              <MaskedReveal>
+                <div className="flex items-center gap-3">
+                  <span className="font-heading text-xs font-medium tracking-wide text-connect-accent">{quraConnect.name}</span>
+                  <span className="h-3 w-px bg-charcoal/15" />
+                  <span className="text-xs text-muted-light">{quraConnect.parentAssociation}</span>
+                </div>
+              </MaskedReveal>
 
-              <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
-                {quraConnect.heroHeadline}
-              </h3>
+              <MaskedReveal delay={0.07}>
+                <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
+                  {quraConnect.heroHeadline}
+                </h3>
+              </MaskedReveal>
 
-              <p className="mt-4 text-base leading-relaxed text-muted-light">
-                {quraConnect.summary}
-              </p>
+              <MaskedReveal delay={0.14} variant="intro">
+                <p className="mt-4 text-base leading-relaxed text-muted-light">
+                  {quraConnect.summary}
+                </p>
+              </MaskedReveal>
 
-              <ul className="mt-6 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-                {quraConnect.features.map((feat) => (
-                  <li key={feat} className="py-3 text-sm text-charcoal">
+              <StaggerGroup as="ul" className="mt-6">
+                {quraConnect.features.map((feat, idx) => (
+                  <LedgerItem key={feat} as="li" index={idx} className="py-3 text-sm text-charcoal">
                     {feat}
-                  </li>
+                  </LedgerItem>
                 ))}
-              </ul>
+              </StaggerGroup>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
                 <Link
@@ -187,27 +205,33 @@ export function ProductsSection({ section, products }: ProductsSectionProps) {
         <div className="bg-offwhite py-16 text-charcoal sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-5">
-              <div className="flex items-center gap-3">
-                <span className="font-heading text-xs font-medium tracking-wide text-electric">{quraMove.name}</span>
-                <span className="h-3 w-px bg-charcoal/15" />
-                <span className="text-xs text-muted-light">{quraMove.parentAssociation}</span>
-              </div>
+              <MaskedReveal>
+                <div className="flex items-center gap-3">
+                  <span className="font-heading text-xs font-medium tracking-wide text-electric">{quraMove.name}</span>
+                  <span className="h-3 w-px bg-charcoal/15" />
+                  <span className="text-xs text-muted-light">{quraMove.parentAssociation}</span>
+                </div>
+              </MaskedReveal>
 
-              <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
-                {quraMove.heroHeadline}
-              </h3>
+              <MaskedReveal delay={0.07}>
+                <h3 className="mt-4 font-heading text-3xl font-medium leading-tight text-charcoal sm:text-4xl">
+                  {quraMove.heroHeadline}
+                </h3>
+              </MaskedReveal>
 
-              <p className="mt-4 text-base leading-relaxed text-muted-light">
-                {quraMove.summary}
-              </p>
+              <MaskedReveal delay={0.14} variant="intro">
+                <p className="mt-4 text-base leading-relaxed text-muted-light">
+                  {quraMove.summary}
+                </p>
+              </MaskedReveal>
 
-              <ul className="mt-6 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-                {quraMove.features.map((feat) => (
-                  <li key={feat} className="py-3 text-sm text-charcoal">
+              <StaggerGroup as="ul" className="mt-6">
+                {quraMove.features.map((feat, idx) => (
+                  <LedgerItem key={feat} as="li" index={idx} className="py-3 text-sm text-charcoal">
                     {feat}
-                  </li>
+                  </LedgerItem>
                 ))}
-              </ul>
+              </StaggerGroup>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
                 <Link

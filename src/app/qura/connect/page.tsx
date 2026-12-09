@@ -14,6 +14,13 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { ConnectTopologyStage } from '@/components/3d/ConnectTopologyStage';
 import { ProductEnquiryForm } from '@/components/forms/ProductEnquiryForm';
+import {
+  LedgerItem,
+  MaskedReveal,
+  RevealRule,
+  StaggerCard,
+  StaggerGroup,
+} from '@/components/motion/scroll-reveal';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = getQuraConnectContent();
@@ -136,54 +143,66 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.overview.eyebrow}</p>
-            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-              {data.overview.heading}
-            </h2>
-            <p className="mt-3 text-base text-muted-light">{data.overview.description}</p>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.overview.eyebrow}</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+                {data.overview.heading}
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-3 text-base text-muted-light">{data.overview.description}</p>
+            </MaskedReveal>
           </div>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            {data.overview.screens.map((screen) => (
-              <figure key={screen.caption} className="space-y-2.5">
-                <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite shadow-[0_8px_24px_rgba(11,22,48,0.06)]">
-                  <Image
-                    src={screen.src}
-                    alt={screen.alt}
-                    width={1400}
-                    height={788}
-                    sizes="(max-width: 1023px) 100vw, 50vw"
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-                <figcaption className="font-mono text-xs text-muted-light">
-                  {screen.caption}
-                </figcaption>
-              </figure>
+          <StaggerGroup className="mt-10 grid gap-8 lg:grid-cols-2">
+            {data.overview.screens.map((screen, idx) => (
+              <StaggerCard key={screen.caption} index={idx}>
+                <figure className="space-y-2.5">
+                  <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-offwhite shadow-[0_8px_24px_rgba(11,22,48,0.06)]">
+                    <Image
+                      src={screen.src}
+                      alt={screen.alt}
+                      width={1400}
+                      height={788}
+                      sizes="(max-width: 1023px) 100vw, 50vw"
+                      className="h-auto w-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="font-mono text-xs text-muted-light">
+                    {screen.caption}
+                  </figcaption>
+                </figure>
+              </StaggerCard>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
       {/* 3. Existing healthcare provider integration */}
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
-            {data.providerIntegration.eyebrow}
-          </p>
-          <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
-            {data.providerIntegration.heading}
-          </h2>
-          <div className="mt-8 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-            {data.providerIntegration.points.map((pt) => (
-              <div key={pt.title} className="grid gap-3 py-5 sm:grid-cols-12">
+          <MaskedReveal>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
+              {data.providerIntegration.eyebrow}
+            </p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.07}>
+            <h2 className="mt-2 max-w-2xl font-heading text-3xl font-medium text-charcoal">
+              {data.providerIntegration.heading}
+            </h2>
+          </MaskedReveal>
+          <StaggerGroup className="mt-8">
+            {data.providerIntegration.points.map((pt, idx) => (
+              <LedgerItem key={pt.title} index={idx} className="grid gap-3 py-5 sm:grid-cols-12">
                 <h3 className="font-heading text-base font-medium text-charcoal sm:col-span-4">
                   {pt.title}
                 </h3>
                 <p className="text-sm text-muted-light sm:col-span-8">{pt.detail}</p>
-              </div>
+              </LedgerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -191,11 +210,17 @@ export default function QuraConnectPage() {
       <section id="api-architecture" className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
-            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.apiArchitecture.eyebrow}</p>
-            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-              {data.apiArchitecture.heading}
-            </h2>
-            <p className="mt-2 text-base text-muted-light">{data.apiArchitecture.description}</p>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.apiArchitecture.eyebrow}</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+                {data.apiArchitecture.heading}
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-2 text-base text-muted-light">{data.apiArchitecture.description}</p>
+            </MaskedReveal>
           </div>
           <ConnectTopologyStage nodes={data.apiArchitecture.nodes} />
         </div>
@@ -205,13 +230,19 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-xl">
-            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
-              {data.interoperability.eyebrow}
-            </p>
-            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-              {data.interoperability.heading}
-            </h2>
-            <p className="mt-3 text-sm text-muted-light">{data.interoperability.warningNote}</p>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
+                {data.interoperability.eyebrow}
+              </p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+                {data.interoperability.heading}
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-3 text-sm text-muted-light">{data.interoperability.warningNote}</p>
+            </MaskedReveal>
           </div>
           <p className="max-w-sm rounded-lg border border-charcoal/10 bg-surface-light px-4 py-3 font-mono text-xs text-charcoal">
             {data.interoperability.verifiedPlatforms}
@@ -222,21 +253,26 @@ export default function QuraConnectPage() {
       {/* 6. Healthcare workflow integration */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
-            {data.workflowIntegration.eyebrow}
-          </p>
-          <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-            {data.workflowIntegration.heading}
-          </h2>
-          <div className="mt-8 grid gap-6 border-t border-charcoal/[0.08] pt-6 sm:grid-cols-2 lg:grid-cols-4">
-            {data.workflowIntegration.steps.map((s) => (
-              <div key={s.step}>
+          <MaskedReveal>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
+              {data.workflowIntegration.eyebrow}
+            </p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.07}>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+              {data.workflowIntegration.heading}
+            </h2>
+          </MaskedReveal>
+          <RevealRule className="mt-8" />
+          <StaggerGroup className="grid gap-6 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            {data.workflowIntegration.steps.map((s, idx) => (
+              <StaggerCard key={s.step} index={idx}>
                 <span className="font-mono text-xs tabular-nums text-connect-accent">{s.step}</span>
                 <h3 className="mt-2 font-heading text-base font-medium text-charcoal">{s.title}</h3>
                 <p className="mt-1.5 text-sm text-muted-light">{s.detail}</p>
-              </div>
+              </StaggerCard>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -244,45 +280,58 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.hybridAi.eyebrow}</p>
-            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-              {data.hybridAi.heading}
-            </h2>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.hybridAi.eyebrow}</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+                {data.hybridAi.heading}
+              </h2>
+            </MaskedReveal>
           </div>
-          <p className="text-base leading-relaxed text-muted-light lg:col-span-7">
-            {data.hybridAi.description}
-          </p>
+          <MaskedReveal delay={0.12} variant="intro" className="lg:col-span-7">
+            <p className="text-base leading-relaxed text-muted-light">
+              {data.hybridAi.description}
+            </p>
+          </MaskedReveal>
         </div>
-        <div className="mx-auto mt-8 flex max-w-7xl flex-wrap gap-6 border-t border-charcoal/[0.08] px-4 pt-6 text-sm sm:px-6 lg:px-8">
-          <Link href="/qura/pod" className="font-heading font-medium text-connect-accent hover:text-charcoal">
-            Hardware pairing: QurA-Pod container unit →
-          </Link>
-          <Link href="/qura/move" className="font-heading font-medium text-connect-accent hover:text-charcoal">
-            Mobile unit: QurA-I Move clinical van →
-          </Link>
-          <Link href="/technology" className="font-heading font-medium text-connect-accent hover:text-charcoal">
-            Review Hybrid AI &amp; cloud engineering capabilities →
-          </Link>
+        <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <RevealRule />
+          <div className="flex flex-wrap gap-6 pt-6 text-sm">
+            <Link href="/qura/pod" className="font-heading font-medium text-connect-accent hover:text-charcoal">
+              Hardware pairing: QurA-Pod container unit →
+            </Link>
+            <Link href="/qura/move" className="font-heading font-medium text-connect-accent hover:text-charcoal">
+              Mobile unit: QurA-I Move clinical van →
+            </Link>
+            <Link href="/technology" className="font-heading font-medium text-connect-accent hover:text-charcoal">
+              Review Hybrid AI &amp; cloud engineering capabilities →
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* 8. Subscription and deployment models */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
-            {data.subscriptionModels.eyebrow}
-          </p>
-          <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-            {data.subscriptionModels.heading}
-          </h2>
-          <div className="mt-8 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-            {data.subscriptionModels.tiers.map((t) => (
-              <div key={t.name} className="grid gap-3 py-4 sm:grid-cols-12 sm:items-center">
+          <MaskedReveal>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">
+              {data.subscriptionModels.eyebrow}
+            </p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.07}>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+              {data.subscriptionModels.heading}
+            </h2>
+          </MaskedReveal>
+          <StaggerGroup className="mt-8">
+            {data.subscriptionModels.tiers.map((t, idx) => (
+              <LedgerItem key={t.name} index={idx} className="grid gap-3 py-4 sm:grid-cols-12 sm:items-center">
                 <span className="font-heading text-base font-medium text-charcoal sm:col-span-5">{t.name}</span>
                 <span className="font-mono text-xs text-muted-light sm:col-span-7 sm:text-right">{t.detail}</span>
-              </div>
+              </LedgerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -290,10 +339,14 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.partnerEcosystem.eyebrow}</p>
-            <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
-              {data.partnerEcosystem.heading}
-            </h2>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.partnerEcosystem.eyebrow}</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
+                {data.partnerEcosystem.heading}
+              </h2>
+            </MaskedReveal>
           </div>
           <p className="rounded-lg border border-connect-accent/25 bg-connect-accent-soft px-4 py-2.5 font-mono text-xs font-medium text-connect-accent">
             {data.partnerEcosystem.status}
@@ -304,20 +357,24 @@ export default function QuraConnectPage() {
       {/* 10. Integration use cases */}
       <section className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.useCases.eyebrow}</p>
-          <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-            {data.useCases.heading}
-          </h2>
-          <div className="mt-8 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-            {data.useCases.items.map((u) => (
-              <div key={u.title} className="grid gap-3 py-4 sm:grid-cols-12">
+          <MaskedReveal>
+            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.useCases.eyebrow}</p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.07}>
+            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+              {data.useCases.heading}
+            </h2>
+          </MaskedReveal>
+          <StaggerGroup className="mt-8">
+            {data.useCases.items.map((u, idx) => (
+              <LedgerItem key={u.title} index={idx} className="grid gap-3 py-4 sm:grid-cols-12">
                 <h3 className="font-heading text-base font-medium text-charcoal sm:col-span-5">
                   {u.title}
                 </h3>
                 <p className="text-sm text-muted-light sm:col-span-7">{u.detail}</p>
-              </div>
+              </LedgerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -325,10 +382,14 @@ export default function QuraConnectPage() {
       <section className="border-b border-charcoal/[0.08] bg-offwhite py-14">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.documentation.eyebrow}</p>
-            <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
-              {data.documentation.heading}
-            </h2>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-connect-accent">{data.documentation.eyebrow}</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-1 font-heading text-2xl font-medium text-charcoal">
+                {data.documentation.heading}
+              </h2>
+            </MaskedReveal>
           </div>
           <p className="rounded-lg border border-charcoal/10 bg-surface-light px-4 py-2.5 font-mono text-xs text-muted-light">
             {data.documentation.status}
@@ -340,11 +401,17 @@ export default function QuraConnectPage() {
       <section id="connect-enquiry" className="bg-connect-accent py-16 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="font-heading text-xs font-medium tracking-wide text-white/85">{data.enquiry.eyebrow}</p>
-            <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
-              {data.enquiry.heading}
-            </h2>
-            <p className="mt-3 text-base text-white/85">{data.enquiry.description}</p>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-white/85">{data.enquiry.eyebrow}</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-white sm:text-4xl">
+                {data.enquiry.heading}
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-3 text-base text-white/85">{data.enquiry.description}</p>
+            </MaskedReveal>
           </div>
           <div className="lg:col-span-7">
             <ProductEnquiryForm track="qura-connect" forms={forms} />

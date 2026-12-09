@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getPagesContent } from '@/lib/content';
 import { buildBreadcrumbListJsonLd, buildPageMetadata, getSiteBaseUrl, getWebsiteId } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
+import { RevealRule, StaggerCard, StaggerGroup } from '@/components/motion/scroll-reveal';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
@@ -41,19 +42,23 @@ export default function TermsPage() {
         }}
       />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <p className="font-heading text-xs font-medium tracking-wide text-electric">{terms.eyebrow}</p>
-        <h1 className="mt-3 font-heading text-3xl font-medium text-charcoal sm:text-4xl">
+        <p className="thynx-curtain-rise font-heading text-xs font-medium tracking-wide text-electric">{terms.eyebrow}</p>
+        <h1 className="thynx-curtain-rise thynx-curtain-d1 mt-3 font-heading text-3xl font-medium text-charcoal sm:text-4xl">
           {terms.heading}
         </h1>
-        <div className="mt-10 space-y-8 border-t border-charcoal/[0.08] pt-8">
-          {terms.sections.map((sec) => (
-            <section key={sec.title}>
-              <h2 className="font-heading text-lg font-medium text-charcoal">{sec.title}</h2>
-              <p className="mt-2 text-base leading-relaxed text-muted-light">{sec.body}</p>
-            </section>
+        <RevealRule className="mt-10" />
+        <StaggerGroup className="space-y-8 pt-8">
+          {terms.sections.map((sec, idx) => (
+            <StaggerCard key={sec.title} index={idx} fast>
+              <section>
+                <h2 className="font-heading text-lg font-medium text-charcoal">{sec.title}</h2>
+                <p className="mt-2 text-base leading-relaxed text-muted-light">{sec.body}</p>
+              </section>
+            </StaggerCard>
           ))}
-        </div>
-        <div className="mt-10 flex flex-wrap gap-6 border-t border-charcoal/[0.08] pt-6 text-sm">
+        </StaggerGroup>
+        <RevealRule className="mt-10" />
+        <div className="flex flex-wrap gap-6 pt-6 text-sm">
           <Link href="/privacy" className="font-heading font-medium text-electric hover:text-charcoal">
             Privacy Policy →
           </Link>

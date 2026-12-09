@@ -16,6 +16,7 @@ import {
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { ContactEnquiryHub } from '@/components/forms/ContactEnquiryHub';
+import { MaskedReveal, RevealRule } from '@/components/motion/scroll-reveal';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
@@ -89,14 +90,17 @@ export default async function ContactPage({
       <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-4 lg:col-span-4">
-            <h2 className="font-heading text-2xl font-medium text-charcoal">
-              {company.legalName}
-            </h2>
+            <MaskedReveal>
+              <h2 className="font-heading text-2xl font-medium text-charcoal">
+                {company.legalName}
+              </h2>
+            </MaskedReveal>
             <p className="text-sm text-muted-light">
               Select the enquiry track matching your requirement. All submissions store your
               reference ID and route internally by division.
             </p>
-            <dl className="space-y-3 border-t border-charcoal/[0.08] pt-4 text-xs">
+            <RevealRule />
+            <dl className="space-y-3 text-xs">
               <div>
                 <dt className="font-heading font-medium text-charcoal">Official email</dt>
                 <dd className="mt-0.5">

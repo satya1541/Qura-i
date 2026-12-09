@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { HomeContent, RecognitionContent } from '@/lib/content';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
-import { RevealBlock } from '@/components/ui/MotionPrimitives';
+import { LedgerItem, MaskedReveal, StaggerGroup } from '@/components/motion/scroll-reveal';
 
 interface RecognitionSectionProps {
   section: HomeContent['recognitionSection'];
@@ -28,15 +28,21 @@ export function RecognitionSection({
       id="recognition"
       className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-20"
     >
-      <RevealBlock className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
-          <p className="text-xs font-medium text-pod-accent-text">{section.eyebrow}</p>
-          <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
-            {section.heading}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
-            {section.description}
-          </p>
+          <MaskedReveal>
+            <p className="text-xs font-medium text-pod-accent-text">{section.eyebrow}</p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.07}>
+            <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
+              {section.heading}
+            </h2>
+          </MaskedReveal>
+          <MaskedReveal delay={0.14} variant="intro">
+            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+              {section.description}
+            </p>
+          </MaskedReveal>
           <div className="mt-5">
             <Link
               href={section.cta.href}
@@ -54,10 +60,11 @@ export function RecognitionSection({
             </div>
           )}
 
-          <div className="divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-            {displayList.map((item) => (
-              <div
+          <StaggerGroup>
+            {displayList.map((item, idx) => (
+              <LedgerItem
                 key={item.name}
+                index={idx}
                 className="flex flex-col gap-1.5 py-3.5 text-sm sm:grid sm:grid-cols-12 sm:items-center sm:gap-4"
               >
                 <div className="font-heading font-medium text-charcoal sm:col-span-5">
@@ -81,11 +88,11 @@ export function RecognitionSection({
                     <PlaceholderBadge label={item.certificateNumber} />
                   </div>
                 )}
-              </div>
+              </LedgerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
-      </RevealBlock>
+      </div>
     </section>
   );
 }

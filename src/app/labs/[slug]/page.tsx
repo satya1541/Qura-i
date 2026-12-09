@@ -13,6 +13,13 @@ import {
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
+import {
+  LedgerItem,
+  MaskedReveal,
+  RevealRule,
+  StaggerCard,
+  StaggerGroup,
+} from '@/components/motion/scroll-reveal';
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -120,79 +127,96 @@ export default async function LabsServiceDetailPage({ params }: ServicePageProps
           <div className="space-y-10 lg:col-span-7">
             {service.overview && (
               <div>
-                <h2 className="font-heading text-2xl font-medium text-charcoal">
-                  Engineering overview &amp; scope
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-muted-light">
-                  {service.overview}
-                </p>
+                <MaskedReveal>
+                  <h2 className="font-heading text-2xl font-medium text-charcoal">
+                    Engineering overview &amp; scope
+                  </h2>
+                </MaskedReveal>
+                <MaskedReveal delay={0.08} variant="intro">
+                  <p className="mt-3 text-base leading-relaxed text-muted-light">
+                    {service.overview}
+                  </p>
+                </MaskedReveal>
               </div>
             )}
 
             <div>
-              <h2 className="font-heading text-xl font-medium text-charcoal">
-                Core technical capabilities
-              </h2>
-              <ul className="mt-4 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-                {service.capabilities.map((cap) => (
-                  <li key={cap} className="py-3 text-sm text-charcoal">
+              <MaskedReveal>
+                <h2 className="font-heading text-xl font-medium text-charcoal">
+                  Core technical capabilities
+                </h2>
+              </MaskedReveal>
+              <StaggerGroup as="ul" className="mt-4">
+                {service.capabilities.map((cap, idx) => (
+                  <LedgerItem key={cap} as="li" index={idx} className="py-3 text-sm text-charcoal">
                     {cap}
-                  </li>
+                  </LedgerItem>
                 ))}
-              </ul>
+              </StaggerGroup>
             </div>
 
             {service.engineeringFocus && service.engineeringFocus.length > 0 && (
               <div>
-                <h2 className="font-heading text-xl font-medium text-charcoal">
-                  Detailed engineering methodology
-                </h2>
-                <ul className="mt-4 space-y-3">
-                  {service.engineeringFocus.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-xl border border-charcoal/[0.08] bg-surface-light px-4 py-3 text-sm leading-relaxed text-muted-light"
-                    >
-                      {item}
+                <MaskedReveal>
+                  <h2 className="font-heading text-xl font-medium text-charcoal">
+                    Detailed engineering methodology
+                  </h2>
+                </MaskedReveal>
+                <StaggerGroup as="ul" className="mt-4 space-y-3">
+                  {service.engineeringFocus.map((item, idx) => (
+                    <li key={item}>
+                      <StaggerCard
+                        index={idx}
+                        className="rounded-xl border border-charcoal/[0.08] bg-surface-light px-4 py-3 text-sm leading-relaxed text-muted-light"
+                      >
+                        {item}
+                      </StaggerCard>
                     </li>
                   ))}
-                </ul>
+                </StaggerGroup>
               </div>
             )}
 
             <div>
-              <h2 className="font-heading text-xl font-medium text-charcoal">
-                Typical project stages
-              </h2>
-              <ol className="mt-4 flex flex-wrap gap-2">
+              <MaskedReveal>
+                <h2 className="font-heading text-xl font-medium text-charcoal">
+                  Typical project stages
+                </h2>
+              </MaskedReveal>
+              <StaggerGroup as="ol" className="mt-4 flex flex-wrap gap-2">
                 {service.stages.map((st, idx) => (
-                  <li
-                    key={st}
-                    className="rounded-lg border border-charcoal/10 bg-surface-light px-3 py-2 font-mono text-xs text-charcoal"
-                  >
-                    0{idx + 1} · {st}
+                  <li key={st}>
+                    <StaggerCard
+                      index={idx}
+                      fast
+                      className="rounded-lg border border-charcoal/10 bg-surface-light px-3 py-2 font-mono text-xs text-charcoal"
+                    >
+                      0{idx + 1} · {st}
+                    </StaggerCard>
                   </li>
                 ))}
-              </ol>
+              </StaggerGroup>
             </div>
 
             {service.faqs && service.faqs.length > 0 && (
               <div>
-                <h2 className="font-heading text-xl font-medium text-charcoal">
-                  Frequently asked engineering questions
-                </h2>
-                <div className="mt-4 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-                  {service.faqs.map((faq) => (
-                    <div key={faq.question} className="py-4">
+                <MaskedReveal>
+                  <h2 className="font-heading text-xl font-medium text-charcoal">
+                    Frequently asked engineering questions
+                  </h2>
+                </MaskedReveal>
+                <StaggerGroup className="mt-4">
+                  {service.faqs.map((faq, idx) => (
+                    <LedgerItem key={faq.question} index={idx} className="py-4">
                       <h3 className="font-heading text-base font-medium text-charcoal">
                         {faq.question}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-muted-light">
                         {faq.answer}
                       </p>
-                    </div>
+                    </LedgerItem>
                   ))}
-                </div>
+                </StaggerGroup>
               </div>
             )}
           </div>
@@ -227,22 +251,25 @@ export default async function LabsServiceDetailPage({ params }: ServicePageProps
             </div>
 
             <div className="rounded-xl border border-charcoal/10 bg-surface-light p-6">
-              <h2 className="font-heading text-base font-medium text-charcoal">
-                Complementary Thynx Labs disciplines
-              </h2>
-              <ul className="mt-3 divide-y divide-charcoal/[0.08]">
-                {siblingServices.map((sib) => (
-                  <li key={sib.slug} className="py-2.5">
+              <MaskedReveal>
+                <h2 className="font-heading text-base font-medium text-charcoal">
+                  Complementary Thynx Labs disciplines
+                </h2>
+              </MaskedReveal>
+              <StaggerGroup as="ul" className="mt-3">
+                {siblingServices.map((sib, idx) => (
+                  <LedgerItem key={sib.slug} as="li" index={idx} drawTopOnFirst={false} className="py-2.5">
                     <Link
                       href={`/labs/${sib.slug}`}
                       className="block font-heading text-sm font-medium text-charcoal hover:text-electric"
                     >
                       {sib.title} →
                     </Link>
-                  </li>
+                  </LedgerItem>
                 ))}
-              </ul>
-              <div className="mt-4 border-t border-charcoal/[0.08] pt-4 text-xs">
+              </StaggerGroup>
+              <RevealRule className="mt-4" />
+              <div className="pt-4 text-xs">
                 <Link href="/technology" className="font-mono text-electric hover:text-charcoal">
                   Review silicon-to-cloud technology stack →
                 </Link>

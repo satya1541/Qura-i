@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Loader2, Newspaper, RotateCcw, Search, X } from 'lucide-react';
+import { StaggerCard, StaggerGroup } from '@/components/motion/scroll-reveal';
 import {
   BLOG_TOPICS,
   type BlogTopicId,
@@ -354,12 +355,13 @@ export function BlogFeedClient({ initialFeed }: BlogFeedClientProps) {
 
             {/* Secondary Stories 3-Column Editorial Grid */}
             {gridArticles.length > 0 && (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {gridArticles.map((article) => (
-                  <article
-                    key={article.id}
-                    className="group flex flex-col justify-between overflow-hidden rounded-xl border border-charcoal/10 bg-surface-light transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md"
-                  >
+              <StaggerGroup
+                key={`${feed.topic}-${feed.query}`}
+                className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+              >
+                {gridArticles.map((article, idx) => (
+                  <StaggerCard key={article.id} index={idx} fast className="flex">
+                    <article className="group flex w-full flex-col justify-between overflow-hidden rounded-xl border border-charcoal/10 bg-surface-light transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md">
                     <div>
                       <div className="aspect-[16/9] w-full overflow-hidden bg-navy">
                         <ArticleThumbnail
@@ -410,9 +412,10 @@ export function BlogFeedClient({ initialFeed }: BlogFeedClientProps) {
                         <ArrowRight strokeWidth={1.6} className="h-3.5 w-3.5" />
                       </a>
                     </div>
-                  </article>
+                    </article>
+                  </StaggerCard>
                 ))}
-              </div>
+              </StaggerGroup>
             )}
 
             {/* Pagination + Publisher Notice */}

@@ -13,7 +13,13 @@ import {
 import { JsonLd } from '@/components/ui/JsonLd';
 import { LabsPcbStage } from '@/components/3d/LabsPcbStage';
 import { LabsEnquiryForm } from '@/components/forms/LabsEnquiryForm';
-import { RevealBlock } from '@/components/ui/MotionPrimitives';
+import {
+  LedgerItem,
+  MaskedReveal,
+  StaggerGroup,
+  StaggerTableBody,
+  StaggerTableRow,
+} from '@/components/motion/scroll-reveal';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Thynx Labs | IoT, PCB & Embedded Engineering — ThynxAI',
@@ -80,11 +86,11 @@ export default function LabsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-heading text-xs font-medium tracking-wide text-pod-accent">{labsSection.divisionBadge}</p>
-              <h1 className="mt-3 font-heading text-4xl font-medium leading-[1.08] text-white sm:text-5xl">
+              <p className="thynx-curtain-rise font-heading text-xs font-medium tracking-wide text-pod-accent">{labsSection.divisionBadge}</p>
+              <h1 className="thynx-curtain-rise thynx-curtain-d1 mt-3 font-heading text-4xl font-medium leading-[1.08] text-white sm:text-5xl">
                 {labsSection.heading}
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-muted-dark">
+              <p className="thynx-curtain-rise thynx-curtain-d2 mt-4 text-base leading-relaxed text-muted-dark">
                 {labsSection.description}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -117,15 +123,21 @@ export default function LabsPage() {
           data-testid="labs-promo-slot"
           className="border-b border-charcoal/[0.08] bg-surface-light py-14"
         >
-          <RevealBlock className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-7">
-              <span className="font-heading text-xs font-medium tracking-wide text-electric">Featured engineering programme</span>
-              <h2 className="mt-1.5 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
-                {promo.heading}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-light sm:text-base">
-                {promo.supportingText}
-              </p>
+              <MaskedReveal>
+                <span className="font-heading text-xs font-medium tracking-wide text-electric">Featured engineering programme</span>
+              </MaskedReveal>
+              <MaskedReveal delay={0.07}>
+                <h2 className="mt-1.5 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
+                  {promo.heading}
+                </h2>
+              </MaskedReveal>
+              <MaskedReveal delay={0.14} variant="intro">
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-light sm:text-base">
+                  {promo.supportingText}
+                </p>
+              </MaskedReveal>
               <div className="mt-5">
                 <Link
                   href={promo.ctaUrl}
@@ -150,7 +162,7 @@ export default function LabsPage() {
                 />
               </div>
             </div>
-          </RevealBlock>
+          </div>
         </section>
       )}
 
@@ -158,44 +170,51 @@ export default function LabsPage() {
       <section id="labs-services" className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="font-heading text-xs font-medium tracking-wide text-electric">Service catalogue (12 disciplines)</p>
-            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-              What engineering services does Thynx Labs deliver?
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-light">
-              Thynx Labs is the dedicated hardware, IoT, PCB design, firmware, and embedded systems
-              engineering division of Thynx AI Private Limited. Teams can engage a single discipline
-              or partner across full-cycle architecture, physical bench prototyping, validation
-              testing, and production readiness handover alongside{' '}
-              <Link href="/technology" className="text-electric underline underline-offset-4 hover:text-charcoal">
-                core platform engineering capabilities
-              </Link>
-              .
-            </p>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-electric">Service catalogue (12 disciplines)</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+                What engineering services does Thynx Labs deliver?
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-3 text-base leading-relaxed text-muted-light">
+                Thynx Labs is the dedicated hardware, IoT, PCB design, firmware, and embedded systems
+                engineering division of Thynx AI Private Limited. Teams can engage a single discipline
+                or partner across full-cycle architecture, physical bench prototyping, validation
+                testing, and production readiness handover alongside{' '}
+                <Link href="/technology" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                  core platform engineering capabilities
+                </Link>
+                .
+              </p>
+            </MaskedReveal>
           </div>
 
-          <div className="mt-10 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
+          <StaggerGroup className="mt-10">
             {services.map((service, idx) => (
-              <Link
-                key={service.slug}
-                href={`/labs/${service.slug}`}
-                className="group grid items-center gap-3 py-5 transition-colors duration-150 hover:bg-surface-light sm:grid-cols-12 sm:px-3"
-              >
-                <div className="flex items-baseline gap-3 sm:col-span-5">
-                  <span className="font-mono text-xs tabular-nums text-electric">
-                    {String(idx + 1).padStart(2, '0')}
+              <LedgerItem key={service.slug} index={idx}>
+                <Link
+                  href={`/labs/${service.slug}`}
+                  className="group grid items-center gap-3 py-5 transition-colors duration-150 hover:bg-surface-light sm:grid-cols-12 sm:px-3"
+                >
+                  <div className="flex items-baseline gap-3 sm:col-span-5">
+                    <span className="font-mono text-xs tabular-nums text-electric">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-heading text-base font-medium text-charcoal group-hover:text-electric">
+                      {service.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-muted-light sm:col-span-5">{service.description}</p>
+                  <span className="font-heading text-xs font-medium tracking-wide text-electric sm:col-span-2 sm:text-right">
+                    Inspect scope →
                   </span>
-                  <h3 className="font-heading text-base font-medium text-charcoal group-hover:text-electric">
-                    {service.title}
-                  </h3>
-                </div>
-                <p className="text-sm text-muted-light sm:col-span-5">{service.description}</p>
-                <span className="font-heading text-xs font-medium tracking-wide text-electric sm:col-span-2 sm:text-right">
-                  Inspect scope →
-                </span>
-              </Link>
+                </Link>
+              </LedgerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -204,27 +223,33 @@ export default function LabsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-heading text-xs font-medium tracking-wide text-electric">Delivery governance</p>
-              <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
-                How projects progress from feasibility to pilot manufacturing
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-muted-light">
-                Every Thynx Labs programme follows gated engineering milestones designed to retire
-                technical, electrical, and supply-chain risk before tooling or pilot runs begin. The
-                same internal rigor powers the hardware nodes inside{' '}
-                <Link href="/qura" className="text-electric underline underline-offset-4 hover:text-charcoal">
-                  QurA-I
-                </Link>
-                ,{' '}
-                <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
-                  QurA-Pod
-                </Link>
-                , and{' '}
-                <Link href="/qura/move" className="text-electric underline underline-offset-4 hover:text-charcoal">
-                  QurA-I Move
-                </Link>
-                .
-              </p>
+              <MaskedReveal>
+                <p className="font-heading text-xs font-medium tracking-wide text-electric">Delivery governance</p>
+              </MaskedReveal>
+              <MaskedReveal delay={0.07}>
+                <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
+                  How projects progress from feasibility to pilot manufacturing
+                </h2>
+              </MaskedReveal>
+              <MaskedReveal delay={0.14} variant="intro">
+                <p className="mt-3 text-base leading-relaxed text-muted-light">
+                  Every Thynx Labs programme follows gated engineering milestones designed to retire
+                  technical, electrical, and supply-chain risk before tooling or pilot runs begin. The
+                  same internal rigor powers the hardware nodes inside{' '}
+                  <Link href="/qura" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                    QurA-I
+                  </Link>
+                  ,{' '}
+                  <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                    QurA-Pod
+                  </Link>
+                  , and{' '}
+                  <Link href="/qura/move" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                    QurA-I Move
+                  </Link>
+                  .
+                </p>
+              </MaskedReveal>
 
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm">
@@ -234,43 +259,47 @@ export default function LabsPage() {
                       <th className="py-2.5 font-normal">Engineering Focus</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-charcoal/[0.08]">
-                    <tr>
+                  <StaggerTableBody className="divide-y divide-charcoal/[0.08]">
+                    <StaggerTableRow index={0}>
                       <td className="py-3 pr-4 font-medium text-charcoal">01 · Discovery &amp; PoC</td>
                       <td className="py-3 text-muted-light">
                         System requirements, BOM feasibility, sensor selection, and risk validation.
                       </td>
-                    </tr>
-                    <tr>
+                    </StaggerTableRow>
+                    <StaggerTableRow index={1}>
                       <td className="py-3 pr-4 font-medium text-charcoal">02 · Schematic &amp; PCB</td>
                       <td className="py-3 text-muted-light">
                         Multi-layer schematic capture, power/RF isolation, layout, and DFM review.
                       </td>
-                    </tr>
-                    <tr>
+                    </StaggerTableRow>
+                    <StaggerTableRow index={2}>
                       <td className="py-3 pr-4 font-medium text-charcoal">03 · Firmware &amp; Edge AI</td>
                       <td className="py-3 text-muted-light">
                         Board bring-up, RTOS or embedded Linux drivers, telemetry stacks, and OTA.
                       </td>
-                    </tr>
-                    <tr>
+                    </StaggerTableRow>
+                    <StaggerTableRow index={3}>
                       <td className="py-3 pr-4 font-medium text-charcoal">04 · Validation &amp; DFM</td>
                       <td className="py-3 text-muted-light">
                         Test harnesses, pre-compliance bench checks, and pilot production handover.
                       </td>
-                    </tr>
-                  </tbody>
+                    </StaggerTableRow>
+                  </StaggerTableBody>
                 </table>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <p className="font-heading text-xs font-medium tracking-wide text-electric">Frequently asked questions</p>
-              <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
-                Common questions about Thynx Labs engagements
-              </h2>
-              <div className="mt-6 divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-                <div className="py-4">
+              <MaskedReveal>
+                <p className="font-heading text-xs font-medium tracking-wide text-electric">Frequently asked questions</p>
+              </MaskedReveal>
+              <MaskedReveal delay={0.07}>
+                <h2 className="mt-2 font-heading text-2xl font-medium text-charcoal sm:text-3xl">
+                  Common questions about Thynx Labs engagements
+                </h2>
+              </MaskedReveal>
+              <StaggerGroup className="mt-6">
+                <LedgerItem index={0} className="py-4">
                   <h3 className="font-heading text-base font-medium text-charcoal">
                     Is Thynx Labs a separate company from Thynx AI Private Limited?
                   </h3>
@@ -282,8 +311,8 @@ export default function LabsPage() {
                     </Link>
                     , sharing unified engineering standards and leadership.
                   </p>
-                </div>
-                <div className="py-4">
+                </LedgerItem>
+                <LedgerItem index={1} className="py-4">
                   <h3 className="font-heading text-base font-medium text-charcoal">
                     Can clients book PCB layout, firmware, or architecture reviews independently?
                   </h3>
@@ -292,8 +321,8 @@ export default function LabsPage() {
                     teams regularly engage Thynx Labs for focused architecture audits, schematic
                     reviews, board bring-up, or manufacturing-readiness consultation.
                   </p>
-                </div>
-                <div className="py-4">
+                </LedgerItem>
+                <LedgerItem index={2} className="py-4">
                   <h3 className="font-heading text-base font-medium text-charcoal">
                     How are project files and NDA preferences handled during scoping?
                   </h3>
@@ -306,8 +335,8 @@ export default function LabsPage() {
                     </Link>
                     .
                   </p>
-                </div>
-              </div>
+                </LedgerItem>
+              </StaggerGroup>
             </div>
           </div>
         </div>
@@ -320,14 +349,20 @@ export default function LabsPage() {
       >
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">
-            <p className="font-heading text-xs font-medium tracking-wide text-electric">Project scoping · 7 steps</p>
-            <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
-              Start a Thynx Labs hardware or embedded programme
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
-              Share your engineering brief, target service discipline, budget envelope, and
-              supporting schematics or specifications. NDA preference is recorded upfront.
-            </p>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium tracking-wide text-electric">Project scoping · 7 steps</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-2 font-heading text-3xl font-medium text-charcoal">
+                Start a Thynx Labs hardware or embedded programme
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+                Share your engineering brief, target service discipline, budget envelope, and
+                supporting schematics or specifications. NDA preference is recorded upfront.
+              </p>
+            </MaskedReveal>
           </div>
           <div className="lg:col-span-8">
             <LabsEnquiryForm forms={forms} services={services} />

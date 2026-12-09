@@ -1,5 +1,5 @@
 import type { HomeContent } from '@/lib/content';
-import { RevealBlock } from '@/components/ui/MotionPrimitives';
+import { LedgerItem, MaskedReveal, StaggerGroup } from '@/components/motion/scroll-reveal';
 
 interface TechnologySectionProps {
   section: HomeContent['technologySection'];
@@ -11,21 +11,28 @@ interface TechnologySectionProps {
 export function TechnologySection({ section }: TechnologySectionProps) {
   return (
     <section className="border-b border-charcoal/[0.08] bg-offwhite py-16 sm:py-24">
-      <RevealBlock className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
-          <p className="text-xs font-medium text-electric">{section.eyebrow}</p>
-          <h2 className="mt-2 font-heading text-2xl font-medium leading-tight text-charcoal sm:text-3xl">
-            {section.heading}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
-            {section.description}
-          </p>
+          <MaskedReveal>
+            <p className="text-xs font-medium text-electric">{section.eyebrow}</p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.07}>
+            <h2 className="mt-2 font-heading text-2xl font-medium leading-tight text-charcoal sm:text-3xl">
+              {section.heading}
+            </h2>
+          </MaskedReveal>
+          <MaskedReveal delay={0.14} variant="intro">
+            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+              {section.description}
+            </p>
+          </MaskedReveal>
         </div>
 
-        <div className="divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08] lg:col-span-8">
+        <StaggerGroup className="lg:col-span-8">
           {section.capabilities.map((cap, idx) => (
-            <article
+            <LedgerItem
               key={cap.title}
+              index={idx}
               className="grid items-baseline gap-2 py-4 sm:grid-cols-12 sm:gap-6"
             >
               <div className="flex items-baseline gap-3 sm:col-span-5">
@@ -39,10 +46,10 @@ export function TechnologySection({ section }: TechnologySectionProps) {
               <p className="text-sm leading-relaxed text-muted-light sm:col-span-7">
                 {cap.summary}
               </p>
-            </article>
+            </LedgerItem>
           ))}
-        </div>
-      </RevealBlock>
+        </StaggerGroup>
+      </div>
     </section>
   );
 }

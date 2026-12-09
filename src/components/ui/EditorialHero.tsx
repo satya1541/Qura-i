@@ -77,21 +77,21 @@ export function EditorialHero({
 
           <div className="max-w-xl">
             <p
-              className={`font-heading text-xs font-medium uppercase tracking-[0.14em] ${
+              className={`thynx-curtain-rise font-heading text-xs font-medium uppercase tracking-[0.14em] ${
                 isDark ? 'text-pod-accent' : 'text-connect-accent'
               }`}
             >
               {eyebrow}
             </p>
             <h1
-              className={`mt-3 font-heading text-3xl font-medium leading-[1.08] sm:text-5xl ${
+              className={`thynx-curtain-rise thynx-curtain-d1 mt-3 font-heading text-3xl font-medium leading-[1.08] sm:text-5xl ${
                 isDark ? 'text-white' : 'text-charcoal'
               }`}
             >
               {heading}
             </h1>
             <p
-              className={`mt-4 text-base leading-relaxed sm:text-lg ${
+              className={`thynx-curtain-rise thynx-curtain-d2 mt-4 text-base leading-relaxed sm:text-lg ${
                 isDark ? 'text-muted-dark' : 'text-muted-light'
               }`}
             >

@@ -13,6 +13,13 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { CertificatesGallery } from '@/components/sections/CertificatesGallery';
+import {
+  LedgerItem,
+  MaskedReveal,
+  RevealRule,
+  StaggerCard,
+  StaggerGroup,
+} from '@/components/motion/scroll-reveal';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
@@ -76,19 +83,25 @@ export default function RecognitionPage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-electric">
-              Accreditations &amp; Certifications
-            </p>
-            <h2
-              id="certificates-heading"
-              className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
-            >
-              Accredited quality, AI governance, security &amp; compliance records
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
-              Independently assessed management system certifications and compliance attestations held
-              by Thynx AI Private Limited. Click any certificate to inspect the full document.
-            </p>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-electric">
+                Accreditations &amp; Certifications
+              </p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2
+                id="certificates-heading"
+                className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
+              >
+                Accredited quality, AI governance, security &amp; compliance records
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+                Independently assessed management system certifications and compliance attestations held
+                by Thynx AI Private Limited. Click any certificate to inspect the full document.
+              </p>
+            </MaskedReveal>
           </div>
 
           <CertificatesGallery certificates={verifiedCertificates} />
@@ -102,62 +115,71 @@ export default function RecognitionPage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-pod-accent-text">
-              {recognition.supportedBy.eyebrow}
-            </p>
-            <h2
-              id="supported-by-heading"
-              className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
-            >
-              {recognition.supportedBy.heading}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
-              {recognition.supportedBy.description}
-            </p>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-pod-accent-text">
+                {recognition.supportedBy.eyebrow}
+              </p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2
+                id="supported-by-heading"
+                className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
+              >
+                {recognition.supportedBy.heading}
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+                {recognition.supportedBy.description}
+              </p>
+            </MaskedReveal>
           </div>
 
-          <div
+          <StaggerGroup
             data-testid="supported-by-grid"
             className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {recognition.supportedBy.items.map((partner) => (
-              <div
-                key={partner.name}
-                className="flex flex-col justify-between rounded-2xl border border-charcoal/10 bg-surface-light p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md"
-              >
-                <div className="flex h-28 items-center justify-center rounded-xl bg-surface-light px-4 py-3">
-                  <Image
-                    src={partner.logoSrc}
-                    alt={partner.logoAlt}
-                    width={partner.width}
-                    height={partner.height}
-                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 280px"
-                    className="max-h-20 w-full max-w-[220px] object-contain"
-                  />
+            {recognition.supportedBy.items.map((partner, idx) => (
+              <StaggerCard key={partner.name} index={idx} className="flex">
+                <div className="flex w-full flex-col justify-between rounded-2xl border border-charcoal/10 bg-surface-light p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md">
+                  <div className="flex h-28 items-center justify-center rounded-xl bg-surface-light px-4 py-3">
+                    <Image
+                      src={partner.logoSrc}
+                      alt={partner.logoAlt}
+                      width={partner.width}
+                      height={partner.height}
+                      sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 280px"
+                      className="max-h-20 w-full max-w-[220px] object-contain"
+                    />
+                  </div>
+                  <div className="mt-6 border-t border-charcoal/[0.07] pt-4">
+                    <h3 className="font-heading text-base font-medium text-charcoal">
+                      {partner.name}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-light">
+                      {partner.subtitle}
+                    </p>
+                  </div>
                 </div>
-                <div className="mt-6 border-t border-charcoal/[0.07] pt-4">
-                  <h3 className="font-heading text-base font-medium text-charcoal">
-                    {partner.name}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-light">
-                    {partner.subtitle}
-                  </p>
-                </div>
-              </div>
+              </StaggerCard>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
-            <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-electric">
-              Association registry
-            </p>
-            <h2 className="mt-2 font-heading text-xl font-medium tracking-tight text-charcoal sm:text-2xl">
-              Confirmed institutional &amp; ecosystem associations
-            </h2>
+            <MaskedReveal>
+              <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-electric">
+                Association registry
+              </p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-2 font-heading text-xl font-medium tracking-tight text-charcoal sm:text-2xl">
+                Confirmed institutional &amp; ecosystem associations
+              </h2>
+            </MaskedReveal>
           </div>
 
           {verified.length === 0 ? (
@@ -173,10 +195,11 @@ export default function RecognitionPage() {
               </div>
             </div>
           ) : (
-            <div className="divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08]">
-              {verified.map((item) => (
-                <div
+            <StaggerGroup>
+              {verified.map((item, idx) => (
+                <LedgerItem
                   key={item.name}
+                  index={idx}
                   className="grid gap-2 py-5 sm:grid-cols-12 sm:items-center sm:gap-4"
                 >
                   <div className="font-heading text-base font-medium text-charcoal sm:col-span-5">
@@ -196,12 +219,13 @@ export default function RecognitionPage() {
                       {item.issuer}
                     </div>
                   )}
-                </div>
+                </LedgerItem>
               ))}
-            </div>
+            </StaggerGroup>
           )}
 
-          <p className="mt-8 border-t border-charcoal/[0.08] pt-6 text-xs leading-relaxed text-muted-light">
+          <RevealRule className="mt-8" />
+          <p className="pt-6 text-xs leading-relaxed text-muted-light">
             {recognition.complianceNote}
           </p>
 

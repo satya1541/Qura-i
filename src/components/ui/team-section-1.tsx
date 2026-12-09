@@ -1,6 +1,7 @@
 import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { MaskedReveal, StaggerCard, StaggerGroup } from '@/components/motion/scroll-reveal';
 import { cn } from '@/lib/utils';
 
 export interface TeamSocialLink {
@@ -52,22 +53,24 @@ function TeamMemberGrid({
   return (
     <div className="mt-12 first:mt-14">
       {heading && (
-        <h2 className="mb-8 text-center font-heading text-xs font-medium uppercase tracking-[0.16em] text-electric">
-          {heading}
-        </h2>
+        <MaskedReveal>
+          <h2 className="mb-8 text-center font-heading text-xs font-medium uppercase tracking-[0.16em] text-electric">
+            {heading}
+          </h2>
+        </MaskedReveal>
       )}
-      <div className={cn('mx-auto grid w-full gap-8 lg:gap-10', gridColumnsForCount(items.length))}>
+      <StaggerGroup className={cn('mx-auto grid w-full gap-8 lg:gap-10', gridColumnsForCount(items.length))}>
         {items.map((member, idx) => {
           const index = offset + idx;
           const tintClass = CARD_TINTS[index % CARD_TINTS.length];
           return (
-            <div
-              key={member.name}
-              className={cn(
-                'group relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-charcoal/[0.08] p-8 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl',
-                tintClass,
-              )}
-            >
+            <StaggerCard key={member.name} index={idx} className="flex">
+              <div
+                className={cn(
+                  'group relative flex w-full flex-col items-center justify-between overflow-hidden rounded-2xl border border-charcoal/[0.08] p-8 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl',
+                  tintClass,
+                )}
+              >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 origin-bottom scale-y-0 rounded-t-full bg-gradient-to-t from-electric/15 to-transparent transition-transform duration-500 ease-out group-hover:scale-y-100"
@@ -117,9 +120,10 @@ function TeamMemberGrid({
                 </div>
               )}
             </div>
+            </StaggerCard>
           );
         })}
-      </div>
+      </StaggerGroup>
     </div>
   );
 }
@@ -179,13 +183,13 @@ export const TeamSection = React.forwardRef<HTMLElement, TeamSectionProps>(
           {/* Header Section */}
           <div className="flex flex-col items-center justify-between gap-6 border-b border-charcoal/[0.08] pb-10 text-center md:flex-row md:items-end md:text-left lg:gap-8">
             <div className="max-w-2xl">
-              <p className="font-heading text-xs font-medium uppercase tracking-[0.16em] text-electric sm:text-sm">
+              <p className="thynx-curtain-rise font-heading text-xs font-medium uppercase tracking-[0.16em] text-electric sm:text-sm">
                 OUR LEADERSHIP &amp; BUILDERS
               </p>
-              <h1 className="mt-2 font-heading text-3xl font-medium tracking-tight text-charcoal sm:text-5xl">
+              <h1 className="thynx-curtain-rise thynx-curtain-d1 mt-2 font-heading text-3xl font-medium tracking-tight text-charcoal sm:text-5xl">
                 {title}
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-muted-light sm:text-lg">
+              <p className="thynx-curtain-rise thynx-curtain-d2 mt-4 text-base leading-relaxed text-muted-light sm:text-lg">
                 {description}
               </p>
             </div>

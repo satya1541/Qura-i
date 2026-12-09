@@ -143,6 +143,29 @@
   animation: thynxMediaFade 240ms var(--token-ease) both;
 }
 
+@keyframes thynxCurtainRise {
+  from {
+    clip-path: inset(0% -4% 100% -4%);
+    transform: translateY(18px);
+  }
+  to {
+    clip-path: inset(-8% -4% -20% -4%);
+    transform: translateY(0);
+  }
+}
+
+.thynx-curtain-rise {
+  animation: thynxCurtainRise 540ms var(--token-ease) both;
+}
+
+.thynx-curtain-d1 {
+  animation-delay: 65ms;
+}
+
+.thynx-curtain-d2 {
+  animation-delay: 130ms;
+}
+
 .thynx-reveal {
   opacity: 0.98;
   transform: translateY(10px);
@@ -168,9 +191,14 @@
   .thynx-page-enter,
   .thynx-drop-enter,
   .thynx-media-fade,
+  .thynx-curtain-rise,
   .reveal-section,
   .cert-marquee-track {
     animation: none;
+  }
+  .thynx-curtain-rise {
+    clip-path: none;
+    transform: none;
   }
   .thynx-reveal {
     opacity: 1;

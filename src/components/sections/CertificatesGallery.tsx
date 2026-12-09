@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Expand, ShieldCheck, X } from 'lucide-react';
 import type { RecognitionContent } from '@/lib/content';
+import { StaggerCard, StaggerGroup } from '@/components/motion/scroll-reveal';
 
 interface CertificatesGalleryProps {
   certificates: RecognitionContent[];
@@ -29,15 +30,13 @@ export function CertificatesGallery({ certificates }: CertificatesGalleryProps) 
 
   return (
     <>
-      <div
+      <StaggerGroup
         data-testid="certificates-gallery-grid"
         className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {certificates.map((cert) => (
-          <article
-            key={cert.certificateNumber}
-            className="flex flex-col overflow-hidden rounded-2xl border border-charcoal/10 bg-surface-light shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md"
-          >
+        {certificates.map((cert, idx) => (
+          <StaggerCard key={cert.certificateNumber} index={idx} className="flex">
+            <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-charcoal/10 bg-surface-light shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md">
             {cert.imageSrc && (
               <button
                 type="button"
@@ -83,9 +82,10 @@ export function CertificatesGallery({ certificates }: CertificatesGalleryProps) 
                 )}
               </div>
             </div>
-          </article>
+            </article>
+          </StaggerCard>
         ))}
-      </div>
+      </StaggerGroup>
 
       {/* Full-size Certificate Lightbox */}
       {selected?.imageSrc && (

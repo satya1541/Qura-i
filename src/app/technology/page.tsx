@@ -10,7 +10,14 @@ import {
 } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
-import { RevealBlock } from '@/components/ui/MotionPrimitives';
+import {
+  LedgerItem,
+  MaskedReveal,
+  RevealRule,
+  StaggerGroup,
+  StaggerTableBody,
+  StaggerTableRow,
+} from '@/components/motion/scroll-reveal';
 
 export async function generateMetadata(): Promise<Metadata> {
   const pages = getPagesContent();
@@ -85,61 +92,67 @@ export default function TechnologyPage() {
       />
 
       <section className="py-16 sm:py-24">
-        <RevealBlock className="mx-auto max-w-7xl divide-y divide-charcoal/[0.08] border-y border-charcoal/[0.08] px-4 sm:px-6 lg:px-8">
-          {technologySection.capabilities.map((cap, idx) => {
-            const linkTarget = CAPABILITY_ROUTES[cap.title];
-            return (
-              <div key={cap.title} className="grid items-baseline gap-4 py-6 sm:grid-cols-12">
-                <div className="flex items-baseline gap-3 sm:col-span-4">
-                  <span className="font-mono text-xs tabular-nums text-electric">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <h2 className="font-heading text-xl font-medium text-charcoal">{cap.title}</h2>
-                </div>
-                <p className="text-base text-muted-light sm:col-span-5">{cap.summary}</p>
-                <div className="sm:col-span-3 sm:text-right">
-                  {linkTarget && (
-                    <Link
-                      href={linkTarget.href}
-                      className="font-mono text-xs text-electric hover:text-charcoal"
-                    >
-                      {linkTarget.label} →
-                    </Link>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </RevealBlock>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <StaggerGroup>
+            {technologySection.capabilities.map((cap, idx) => {
+              const linkTarget = CAPABILITY_ROUTES[cap.title];
+              return (
+                <LedgerItem key={cap.title} index={idx} className="grid items-baseline gap-4 py-6 sm:grid-cols-12">
+                  <div className="flex items-baseline gap-3 sm:col-span-4">
+                    <span className="font-mono text-xs tabular-nums text-electric">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h2 className="font-heading text-xl font-medium text-charcoal">{cap.title}</h2>
+                  </div>
+                  <p className="text-base text-muted-light sm:col-span-5">{cap.summary}</p>
+                  <div className="sm:col-span-3 sm:text-right">
+                    {linkTarget && (
+                      <Link
+                        href={linkTarget.href}
+                        className="font-mono text-xs text-electric hover:text-charcoal"
+                      >
+                        {linkTarget.label} →
+                      </Link>
+                    )}
+                  </div>
+                </LedgerItem>
+              );
+            })}
+          </StaggerGroup>
+        </div>
 
         <div className="mx-auto mt-12 grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <h2 className="font-heading text-2xl font-medium text-charcoal">
-              How silicon, edge compute, and clinical cloud fit together
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-light">
-              Thynx AI Private Limited engineers cohesive hardware-to-cloud stacks rather than
-              isolated prototypes. Low-level electronics, board support packages, deterministic
-              firmware, and local inference run reliably in field conditions inside{' '}
-              <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
-                QurA-Pod
-              </Link>
-              ,{' '}
-              <Link href="/qura/move" className="text-electric underline underline-offset-4 hover:text-charcoal">
-                QurA-I Move
-              </Link>
-              , and custom client hardware built through{' '}
-              <Link href="/labs" className="text-electric underline underline-offset-4 hover:text-charcoal">
-                Thynx Labs
-              </Link>
-              , while clean REST APIs and real-time clinician dashboards synchronize workflows
-              through{' '}
-              <Link href="/qura/connect" className="text-electric underline underline-offset-4 hover:text-charcoal">
-                QurA-Connect
-              </Link>
-              . Across each discipline, teams validate power integrity, thermal limits, fault
-              recovery, and production testability before pilot manufacturing handover.
-            </p>
+            <MaskedReveal>
+              <h2 className="font-heading text-2xl font-medium text-charcoal">
+                How silicon, edge compute, and clinical cloud fit together
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.08} variant="intro">
+              <p className="mt-3 text-base leading-relaxed text-muted-light">
+                Thynx AI Private Limited engineers cohesive hardware-to-cloud stacks rather than
+                isolated prototypes. Low-level electronics, board support packages, deterministic
+                firmware, and local inference run reliably in field conditions inside{' '}
+                <Link href="/qura/pod" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                  QurA-Pod
+                </Link>
+                ,{' '}
+                <Link href="/qura/move" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                  QurA-I Move
+                </Link>
+                , and custom client hardware built through{' '}
+                <Link href="/labs" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                  Thynx Labs
+                </Link>
+                , while clean REST APIs and real-time clinician dashboards synchronize workflows
+                through{' '}
+                <Link href="/qura/connect" className="text-electric underline underline-offset-4 hover:text-charcoal">
+                  QurA-Connect
+                </Link>
+                . Across each discipline, teams validate power integrity, thermal limits, fault
+                recovery, and production testability before pilot manufacturing handover.
+              </p>
+            </MaskedReveal>
           </div>
           <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
             <Link
@@ -156,10 +169,13 @@ export default function TechnologyPage() {
             </Link>
           </div>
 
-          <div className="border-t border-charcoal/[0.08] pt-10 lg:col-span-12">
-            <h2 className="font-heading text-2xl font-medium text-charcoal">
-              Architecture matrix across QurA-I and Thynx Labs
-            </h2>
+          <div className="pt-2 lg:col-span-12">
+            <RevealRule className="mb-10" />
+            <MaskedReveal>
+              <h2 className="font-heading text-2xl font-medium text-charcoal">
+                Architecture matrix across QurA-I and Thynx Labs
+              </h2>
+            </MaskedReveal>
             <div className="mt-5 overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
@@ -169,8 +185,8 @@ export default function TechnologyPage() {
                     <th className="py-2.5 font-normal">Platform Application</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-charcoal/[0.08]">
-                  <tr>
+                <StaggerTableBody className="divide-y divide-charcoal/[0.08]">
+                  <StaggerTableRow index={0}>
                     <td className="py-3 pr-4 font-medium text-charcoal">Electronics &amp; PCB</td>
                     <td className="py-3 pr-4 text-muted-light">
                       Mixed-signal schematic design, multi-layer stackups, surge/ESD protection, and DFM.
@@ -180,8 +196,8 @@ export default function TechnologyPage() {
                         Thynx Labs PCB Engineering
                       </Link>
                     </td>
-                  </tr>
-                  <tr>
+                  </StaggerTableRow>
+                  <StaggerTableRow index={1}>
                     <td className="py-3 pr-4 font-medium text-charcoal">Embedded &amp; Firmware</td>
                     <td className="py-3 pr-4 text-muted-light">
                       SoC/MCU bring-up, RTOS, Embedded Linux, protocol stacks, and dual-bank OTA updates.
@@ -191,8 +207,8 @@ export default function TechnologyPage() {
                         Thynx Labs Firmware &amp; Embedded
                       </Link>
                     </td>
-                  </tr>
-                  <tr>
+                  </StaggerTableRow>
+                  <StaggerTableRow index={2}>
                     <td className="py-3 pr-4 font-medium text-charcoal">Edge Compute &amp; AIoT</td>
                     <td className="py-3 pr-4 text-muted-light">
                       Local vital preprocessing, store-and-forward queuing, and low-latency quantized AI inference.
@@ -206,8 +222,8 @@ export default function TechnologyPage() {
                         QurA-I Move
                       </Link>
                     </td>
-                  </tr>
-                  <tr>
+                  </StaggerTableRow>
+                  <StaggerTableRow index={3}>
                     <td className="py-3 pr-4 font-medium text-charcoal">Cloud &amp; SaaS API</td>
                     <td className="py-3 pr-4 text-muted-light">
                       Schema-validated API ingestion, teleconsultation rooms, and non-disruptive clinic overlays.
@@ -217,8 +233,8 @@ export default function TechnologyPage() {
                         QurA-Connect Ecosystem
                       </Link>
                     </td>
-                  </tr>
-                </tbody>
+                  </StaggerTableRow>
+                </StaggerTableBody>
               </table>
             </div>
           </div>

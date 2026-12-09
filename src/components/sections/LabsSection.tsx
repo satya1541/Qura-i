@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { HomeContent, ServiceContent } from '@/lib/content';
+import { MaskedReveal, RevealRule, StaggerCard, StaggerGroup } from '@/components/motion/scroll-reveal';
 
 interface LabsSectionProps {
   section: HomeContent['labsSection'];
@@ -39,13 +40,19 @@ export function LabsSection({ section, services }: LabsSectionProps) {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-24">
           <div className="max-w-xl">
-            <p className="text-xs font-medium text-pod-accent">{section.eyebrow}</p>
-            <h2 className="mt-3 font-heading text-3xl font-medium leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
-              {section.heading}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-dark">
-              {section.description}
-            </p>
+            <MaskedReveal>
+              <p className="text-xs font-medium text-pod-accent">{section.eyebrow}</p>
+            </MaskedReveal>
+            <MaskedReveal delay={0.07}>
+              <h2 className="mt-3 font-heading text-3xl font-medium leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
+                {section.heading}
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.14} variant="intro">
+              <p className="mt-4 text-base leading-relaxed text-muted-dark">
+                {section.description}
+              </p>
+            </MaskedReveal>
             <p className="mt-3 font-heading text-xs font-medium tracking-wide text-white/75">
               {section.divisionBadge}
             </p>
@@ -63,28 +70,30 @@ export function LabsSection({ section, services }: LabsSectionProps) {
       </div>
 
       {/* Quiet hairline specification index (no uniform rounded box grid) */}
-      <div className="border-t border-white/[0.08]">
-        <div className="mx-auto grid max-w-7xl divide-y divide-white/[0.08] px-4 sm:px-6 md:grid-cols-2 md:divide-y-0 lg:grid-cols-3 lg:px-8">
+      <div>
+        <RevealRule tone="dark" />
+        <StaggerGroup className="mx-auto grid max-w-7xl px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
           {featuredServices.map((service, idx) => (
-            <Link
-              key={service.slug}
-              href={`/labs/${service.slug}`}
-              className="group block border-white/[0.08] py-6 transition-colors duration-150 hover:bg-white/[0.02] md:border-b md:px-4 md:first:pl-0"
-            >
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-xs tabular-nums text-pod-accent">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <h3 className="font-heading text-base font-medium text-white group-hover:text-pod-accent">
-                  {service.title}
-                </h3>
-              </div>
-              <p className="mt-2 pl-7 text-sm leading-relaxed text-muted-dark">
-                {service.description}
-              </p>
-            </Link>
+            <StaggerCard key={service.slug} index={idx} tone="dark" drawBottomRule className="md:px-4 md:first:pl-0">
+              <Link
+                href={`/labs/${service.slug}`}
+                className="group block py-6 transition-colors duration-150 hover:bg-white/[0.02]"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-xs tabular-nums text-pod-accent">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="font-heading text-base font-medium text-white group-hover:text-pod-accent">
+                    {service.title}
+                  </h3>
+                </div>
+                <p className="mt-2 pl-7 text-sm leading-relaxed text-muted-dark">
+                  {service.description}
+                </p>
+              </Link>
+            </StaggerCard>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

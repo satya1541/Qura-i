@@ -107,7 +107,7 @@ export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
       data-testid={`cert-marquee-${variant}`}
       className={
         isHero
-          ? 'cert-marquee-wrap relative w-full py-1.5'
+          ? 'cert-marquee-wrap relative w-full bg-transparent py-1'
           : 'cert-marquee-wrap relative w-full border-t border-white/[0.08] py-8'
       }
     >
@@ -117,13 +117,29 @@ export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
         </p>
       )}
 
-      <div className="cert-marquee-mask mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 lg:px-8">
-        <div className="cert-marquee-track items-center gap-8 sm:gap-10">
+      <div
+        className={
+          isHero
+            ? 'cert-marquee-mask w-full overflow-hidden'
+            : 'cert-marquee-mask mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 lg:px-8'
+        }
+      >
+        <div
+          className={
+            isHero
+              ? 'cert-marquee-track items-center gap-6 sm:gap-7'
+              : 'cert-marquee-track items-center gap-8 sm:gap-10'
+          }
+        >
           {[0, 1].map((dupIndex) => (
             <div
               key={dupIndex}
               aria-hidden={dupIndex === 1}
-              className="flex shrink-0 items-center gap-8 sm:gap-10"
+              className={
+                isHero
+                  ? 'flex shrink-0 items-center gap-6 sm:gap-7'
+                  : 'flex shrink-0 items-center gap-8 sm:gap-10'
+              }
             >
               {BADGE_ITEMS.map((item) => (
                 <Link
@@ -136,14 +152,14 @@ export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
                   <Image
                     src={item.src}
                     alt={`${item.title} (${item.subtitle})`}
-                    width={140}
-                    height={140}
+                    width={160}
+                    height={160}
                     loading="eager"
-                    sizes="96px"
+                    sizes="140px"
                     className={
                       isHero
-                        ? 'h-12 w-auto max-w-[92px] object-contain sm:h-14 sm:max-w-[108px]'
-                        : 'h-14 w-auto max-w-[104px] object-contain sm:h-16 sm:max-w-[120px]'
+                        ? 'h-14 w-auto max-w-[116px] object-contain sm:h-16 sm:max-w-[132px]'
+                        : 'h-16 w-auto max-w-[116px] object-contain sm:h-[72px] sm:max-w-[132px]'
                     }
                   />
                 </Link>

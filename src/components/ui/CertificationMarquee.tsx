@@ -127,7 +127,7 @@ export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
         <div
           className={
             isHero
-              ? 'cert-marquee-track items-center gap-6 sm:gap-7'
+              ? 'cert-marquee-track items-center gap-7 sm:gap-9'
               : 'cert-marquee-track items-center gap-8 sm:gap-10'
           }
         >
@@ -137,7 +137,7 @@ export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
               aria-hidden={dupIndex === 1}
               className={
                 isHero
-                  ? 'flex shrink-0 items-center gap-6 sm:gap-7'
+                  ? 'flex shrink-0 items-center gap-7 sm:gap-9'
                   : 'flex shrink-0 items-center gap-8 sm:gap-10'
               }
             >
@@ -152,13 +152,13 @@ export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
                   <Image
                     src={item.src}
                     alt={`${item.title} (${item.subtitle})`}
-                    width={160}
-                    height={160}
+                    width={200}
+                    height={200}
                     loading="eager"
-                    sizes="150px"
+                    sizes="180px"
                     className={
                       isHero
-                        ? 'h-14 w-auto max-w-[120px] object-contain sm:h-[68px] lg:h-[74px] sm:max-w-[136px]'
+                        ? 'h-16 w-auto max-w-[136px] object-contain sm:h-[80px] sm:max-w-[156px] lg:h-[92px] lg:max-w-[168px]'
                         : 'h-16 w-auto max-w-[116px] object-contain sm:h-[72px] sm:max-w-[132px]'
                     }
                   />

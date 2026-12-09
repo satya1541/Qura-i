@@ -42,7 +42,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
       />
 
       {/* Left editorial text block centered cleanly within full viewport */}
-      <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-8 pt-10 sm:px-6 lg:min-h-[100dvh] lg:px-8 lg:pb-12 lg:pt-24">
+      <div className="pointer-events-none relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-8 pt-10 sm:px-6 lg:min-h-[100dvh] lg:px-8 lg:pb-8 lg:pt-20">
         <div className="pointer-events-auto max-w-md">
           <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-pod-accent">
             {hero.tagline}
@@ -74,7 +74,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
         </div>
 
         {/* Transparent 50%-width badge marquee aligned beneath left CTAs */}
-        <div className="pointer-events-auto mt-8 w-full max-w-[580px] lg:mt-10 lg:w-1/2 lg:max-w-[600px]">
+        <div className="pointer-events-auto mt-7 w-full max-w-[600px] lg:mt-8 lg:w-1/2 lg:max-w-[620px]">
           <CertificationMarquee variant="hero" />
         </div>
       </div>

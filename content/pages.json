@@ -88,6 +88,77 @@
     "eyebrow": "Recognition · Certifications & Governance",
     "heading": "Certifications, accreditations & ecosystem governance",
     "description": "Thynx AI Private Limited holds accredited management system certifications across AI, information security, quality, innovation, and software maturity, alongside startup ecosystem registrations.",
+    "certifications": {
+      "eyebrow": "Accreditations & Certifications",
+      "heading": "Certified management systems & compliance governance",
+      "description": "Verified quality, AI governance, information security, process maturity, and HIPAA compliance emblems held by Thynx AI Private Limited.",
+      "items": [
+        {
+          "name": "ISO/IEC 42001:2023",
+          "subtitle": "AI Management System · AIMS/E97E/1226",
+          "logoSrc": "/certifications/iso-42001.webp",
+          "logoAlt": "ISO/IEC 42001:2023 AI Management System certification emblem",
+          "width": 280,
+          "height": 280
+        },
+        {
+          "name": "ISO/IEC 27001:2022",
+          "subtitle": "Information Security · ISMS/EE84/1226",
+          "logoSrc": "/certifications/iso-27001.webp",
+          "logoAlt": "ISO/IEC 27001:2022 Information Security certification emblem",
+          "width": 280,
+          "height": 280
+        },
+        {
+          "name": "ISO 9001:2015",
+          "subtitle": "Quality Management · QMS/FA2B/1226",
+          "logoSrc": "/certifications/iso-9001.webp",
+          "logoAlt": "ISO 9001:2015 Quality Management System certification emblem",
+          "width": 279,
+          "height": 280
+        },
+        {
+          "name": "ISO 56001:2024",
+          "subtitle": "Innovation Management · IMS/F1FD/1226",
+          "logoSrc": "/certifications/iso-56001.webp",
+          "logoAlt": "ISO 56001:2024 Innovation Management System certification emblem",
+          "width": 227,
+          "height": 280
+        },
+        {
+          "name": "CMMI Maturity Level 3",
+          "subtitle": "Process Maturity · CMMI/FD77/1226",
+          "logoSrc": "/certifications/cmmi-level-3-light.webp",
+          "logoAlt": "CMMI Maturity Level 3 assessment emblem",
+          "width": 280,
+          "height": 209
+        },
+        {
+          "name": "HIPAA Compliance",
+          "subtitle": "Independent Audit · EU/HIPAA/01988",
+          "logoSrc": "/certifications/hipaa-compliant.webp",
+          "logoAlt": "HIPAA compliance independent assessment emblem",
+          "width": 263,
+          "height": 280
+        },
+        {
+          "name": "EU Certification Limited",
+          "subtitle": "European Compliance Body · eucert.co.uk",
+          "logoSrc": "/certifications/eu-cert.webp",
+          "logoAlt": "EU Certification Limited seal",
+          "width": 280,
+          "height": 279
+        },
+        {
+          "name": "UASL UK Accreditation",
+          "subtitle": "United Ackreditering Services Ltd · ISO & CMMI",
+          "logoSrc": "/certifications/uasl-crest.webp",
+          "logoAlt": "UASL UK Accreditation crest",
+          "width": 224,
+          "height": 280
+        }
+      ]
+    },
     "supportedBy": {
       "eyebrow": "Supported by",
       "heading": "National & state ecosystem support",

@@ -204,8 +204,6 @@ export const RecognitionSchema = z.object({
   publicDisplay: z.boolean(),
   notes: z.string().optional(),
   scope: z.string().optional(),
-  imageSrc: z.string().optional(),
-  imageAlt: z.string().optional(),
 });
 
 export const QuraPodPageSchema = z.object({
@@ -517,6 +515,24 @@ export const PromoSchema = z.object({
   endDate: z.string(),
 });
 
+export const LogoShowcaseItemSchema = z.object({
+  name: z.string(),
+  subtitle: z.string(),
+  logoSrc: z.string(),
+  logoAlt: z.string(),
+  width: z.number(),
+  height: z.number(),
+});
+
+export const LogoShowcaseGroupSchema = z.object({
+  eyebrow: z.string(),
+  heading: z.string(),
+  description: z.string(),
+  items: z.array(LogoShowcaseItemSchema),
+});
+
+export type LogoShowcaseGroup = z.infer<typeof LogoShowcaseGroupSchema>;
+
 export const PagesContentSchema = z.object({
   technology: z.object({
     seo: z.object({ title: z.string(), description: z.string() }),
@@ -554,21 +570,8 @@ export const PagesContentSchema = z.object({
     eyebrow: z.string(),
     heading: z.string(),
     description: z.string(),
-    supportedBy: z.object({
-      eyebrow: z.string(),
-      heading: z.string(),
-      description: z.string(),
-      items: z.array(
-        z.object({
-          name: z.string(),
-          subtitle: z.string(),
-          logoSrc: z.string(),
-          logoAlt: z.string(),
-          width: z.number(),
-          height: z.number(),
-        }),
-      ),
-    }),
+    certifications: LogoShowcaseGroupSchema,
+    supportedBy: LogoShowcaseGroupSchema,
     emptyStateTitle: z.string(),
     emptyStateBody: z.string(),
     complianceNote: z.string(),

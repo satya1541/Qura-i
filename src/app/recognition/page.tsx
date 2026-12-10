@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getPagesContent, getVerifiedRecognitions } from '@/lib/content';
+import { getPagesContent, getVerifiedRecognitions, type LogoShowcaseGroup } from '@/lib/content';
 import {
   buildBreadcrumbListJsonLd,
   buildPageMetadata,
@@ -12,7 +12,6 @@ import {
 import { JsonLd } from '@/components/ui/JsonLd';
 import { EditorialHero } from '@/components/ui/EditorialHero';
 import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
-import { CertificatesGallery } from '@/components/sections/CertificatesGallery';
 import {
   LedgerItem,
   MaskedReveal,
@@ -34,6 +33,86 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+function EmblemCardSection({
+  id,
+  headingId,
+  testId,
+  group,
+  surfaceClass,
+  eyebrowClass,
+  wellClass,
+}: {
+  id: string;
+  headingId: string;
+  testId: string;
+  group: LogoShowcaseGroup;
+  surfaceClass: string;
+  eyebrowClass: string;
+  wellClass: string;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={`scroll-mt-20 border-b border-charcoal/[0.08] py-16 sm:py-20 ${surfaceClass}`}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <MaskedReveal>
+            <p className={`font-heading text-xs font-medium uppercase tracking-[0.14em] ${eyebrowClass}`}>
+              {group.eyebrow}
+            </p>
+          </MaskedReveal>
+          <MaskedReveal delay={0.07}>
+            <h2
+              id={headingId}
+              className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
+            >
+              {group.heading}
+            </h2>
+          </MaskedReveal>
+          <MaskedReveal delay={0.14} variant="intro">
+            <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
+              {group.description}
+            </p>
+          </MaskedReveal>
+        </div>
+
+        <StaggerGroup
+          data-testid={testId}
+          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {group.items.map((item, idx) => (
+            <StaggerCard key={item.name} index={idx} className="flex">
+              <div className="flex w-full flex-col justify-between rounded-2xl border border-charcoal/10 bg-surface-light p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md">
+                <div className={`flex h-28 items-center justify-center rounded-xl px-4 py-3 ${wellClass}`}>
+                  <Image
+                    src={item.logoSrc}
+                    alt={item.logoAlt}
+                    width={item.width}
+                    height={item.height}
+                    loading="eager"
+                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 280px"
+                    className="max-h-20 w-full max-w-[220px] object-contain"
+                  />
+                </div>
+                <div className="mt-6 border-t border-charcoal/[0.07] pt-4">
+                  <h3 className="font-heading text-base font-medium text-charcoal">
+                    {item.name}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-light">
+                    {item.subtitle}
+                  </p>
+                </div>
+              </div>
+            </StaggerCard>
+          ))}
+        </StaggerGroup>
+      </div>
+    </section>
+  );
+}
+
 /**
  * Recognition page strictly renders items where verificationStatus === 'Verified' && publicDisplay === true.
  * Pending, Expired, and private items remain excluded from public display (Spec M3).
@@ -41,7 +120,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RecognitionPage() {
   const { recognition } = getPagesContent();
   const verified = getVerifiedRecognitions();
-  const verifiedCertificates = verified.filter((item) => Boolean(item.imageSrc));
   const baseUrl = getSiteBaseUrl();
 
   return (
@@ -76,96 +154,25 @@ export default function RecognitionPage() {
         description={recognition.description}
       />
 
-      <section
-        id="certificates"
-        aria-labelledby="certificates-heading"
-        className="border-b border-charcoal/[0.08] py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <MaskedReveal>
-              <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-electric">
-                Accreditations &amp; Certifications
-              </p>
-            </MaskedReveal>
-            <MaskedReveal delay={0.07}>
-              <h2
-                id="certificates-heading"
-                className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
-              >
-                Accredited quality, AI governance, security &amp; compliance records
-              </h2>
-            </MaskedReveal>
-            <MaskedReveal delay={0.14} variant="intro">
-              <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
-                Independently assessed management system certifications and compliance attestations held
-                by Thynx AI Private Limited. Click any certificate to inspect the full document.
-              </p>
-            </MaskedReveal>
-          </div>
+      <EmblemCardSection
+        id="certifications"
+        headingId="certifications-heading"
+        testId="certifications-grid"
+        group={recognition.certifications}
+        surfaceClass="bg-offwhite"
+        eyebrowClass="text-electric"
+        wellClass="bg-surface-light"
+      />
 
-          <CertificatesGallery certificates={verifiedCertificates} />
-        </div>
-      </section>
-
-      <section
+      <EmblemCardSection
         id="supported-by"
-        aria-labelledby="supported-by-heading"
-        className="border-b border-charcoal/[0.08] bg-surface-light py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <MaskedReveal>
-              <p className="font-heading text-xs font-medium uppercase tracking-[0.14em] text-pod-accent-text">
-                {recognition.supportedBy.eyebrow}
-              </p>
-            </MaskedReveal>
-            <MaskedReveal delay={0.07}>
-              <h2
-                id="supported-by-heading"
-                className="mt-3 font-heading text-2xl font-medium tracking-tight text-charcoal sm:text-3xl"
-              >
-                {recognition.supportedBy.heading}
-              </h2>
-            </MaskedReveal>
-            <MaskedReveal delay={0.14} variant="intro">
-              <p className="mt-3 text-sm leading-relaxed text-muted-light sm:text-base">
-                {recognition.supportedBy.description}
-              </p>
-            </MaskedReveal>
-          </div>
-
-          <StaggerGroup
-            data-testid="supported-by-grid"
-            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {recognition.supportedBy.items.map((partner, idx) => (
-              <StaggerCard key={partner.name} index={idx} className="flex">
-                <div className="flex w-full flex-col justify-between rounded-2xl border border-charcoal/10 bg-surface-light p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-charcoal/20 hover:shadow-md">
-                  <div className="flex h-28 items-center justify-center rounded-xl bg-surface-light px-4 py-3">
-                    <Image
-                      src={partner.logoSrc}
-                      alt={partner.logoAlt}
-                      width={partner.width}
-                      height={partner.height}
-                      sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 280px"
-                      className="max-h-20 w-full max-w-[220px] object-contain"
-                    />
-                  </div>
-                  <div className="mt-6 border-t border-charcoal/[0.07] pt-4">
-                    <h3 className="font-heading text-base font-medium text-charcoal">
-                      {partner.name}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-light">
-                      {partner.subtitle}
-                    </p>
-                  </div>
-                </div>
-              </StaggerCard>
-            ))}
-          </StaggerGroup>
-        </div>
-      </section>
+        headingId="supported-by-heading"
+        testId="supported-by-grid"
+        group={recognition.supportedBy}
+        surfaceClass="bg-surface-light"
+        eyebrowClass="text-pod-accent-text"
+        wellClass="bg-surface-light"
+      />
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

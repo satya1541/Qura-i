@@ -17,77 +17,77 @@ const BADGE_ITEMS: BadgeSpec[] = [
     src: '/certifications/iso-42001.webp',
     title: 'ISO/IEC 42001:2023',
     subtitle: 'AI Management System · AIMS/E97E/1226',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'iso-27001',
     src: '/certifications/iso-27001.webp',
     title: 'ISO/IEC 27001:2022',
     subtitle: 'Information Security · ISMS/EE84/1226',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'iso-9001',
     src: '/certifications/iso-9001.webp',
     title: 'ISO 9001:2015',
     subtitle: 'Quality Management · QMS/FA2B/1226',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'iso-56001',
     src: '/certifications/iso-56001.webp',
     title: 'ISO 56001:2024',
     subtitle: 'Innovation Management · IMS/F1FD/1226',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'cmmi-3',
     src: '/certifications/cmmi-level-3.webp',
     title: 'CMMI Maturity Level 3',
     subtitle: 'Process Maturity · CMMI/FD77/1226',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'hipaa-compliant',
     src: '/certifications/hipaa-compliant.webp',
     title: 'HIPAA Compliant',
     subtitle: 'Independent Audit · EU/HIPAA/01988',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'eu-cert',
     src: '/certifications/eu-cert.webp',
     title: 'EU CERT Accredited',
     subtitle: 'EU Certification Limited',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'quality-control',
     src: '/certifications/quality-control.webp',
     title: 'Quality Control Assurance',
     subtitle: 'Verified Quality Governance',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'quality-certified',
     src: '/certifications/quality-certified.webp',
     title: 'Quality Control Assessed',
     subtitle: 'Management System Compliance',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'qcc-globe',
     src: '/certifications/qcc-globe.webp',
     title: 'Quality Control Certification',
     subtitle: 'ISO Issuing Authority',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
   {
     id: 'uasl-crest',
     src: '/certifications/uasl-crest.webp',
     title: 'UASL UK Accreditation',
     subtitle: 'United Ackreditering Services Ltd',
-    href: '/recognition#certificates',
+    href: '/recognition#certifications',
   },
 ];
 
@@ -96,7 +96,7 @@ interface CertificationMarqueeProps {
 }
 
 /**
- * Infinite horizontal trust & certification marquee linking to /recognition#certificates.
+ * Infinite horizontal trust & certification marquee linking to /recognition#certifications.
  * Renders the owner's transparent badge emblems smoothly across Hero bottom & Footer bands.
  */
 export function CertificationMarquee({ variant }: CertificationMarqueeProps) {
